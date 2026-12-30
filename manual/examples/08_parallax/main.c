@@ -13,7 +13,7 @@ int main(void) {
   for (;;) {
     wait_frame();
     if (pressed(1, PAD_RIGHT) && speed < 6)  speed++;
-    if (pressed(1, PAD_LEFT)  && speed > 0)  speed--;
+    if (pressed(1, PAD_LEFT)  && speed > -6) speed--;
     if (held(1, PAD_UP)   && y > 20)  y -= 2;
     if (held(1, PAD_DOWN) && y < 160) y += 2;
 
@@ -22,6 +22,7 @@ int main(void) {
     scroll_layer(2, camera / 3, 0);     // far: three times slower
     scroll_layer(3, camera / 8, 0);     // very far: eight times slower
 
+    flip_sprite(0, speed < 0, 0);       // going backwards: the ship turns round
     sprite(0, 152, y, sheet);
   }
 }

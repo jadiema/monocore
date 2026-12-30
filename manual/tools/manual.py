@@ -368,11 +368,11 @@ A(table(['Fonction', 'Effet'], [
   [c('load_layer(n, map)'), "affiche un décor sur le plan <i>n</i> (1 à 3)"],
   [c('scroll_layer(n, x, y)'), "fait défiler le plan <i>n</i>, sans toucher aux autres"],
   [c('hide_layer(n)'), "éteint le plan <i>n</i> ; <code>load_layer</code> le rallume"]]))
-A(p("Pour voir un décor à travers un autre, laissez des pixels <b>transparents</b> dans l'image PNG de devant : ici, le ciel au-dessus des collines et des montagnes. Seul le décor du fond remplit toute son image. Les trois images sont nommées dans <code>project.txt</code> (<code>maps = hills.png mountains.png sky.png</code>) ; chacune prend l'une des 8 palettes de couleurs, partagées avec les planches de sprites."))
+A(p("Pour voir un décor à travers un autre, laissez des pixels <b>transparents</b> dans l'image PNG de devant : ici, le ciel au-dessus des collines et des montagnes. Seul le décor du fond remplit toute son image. Les trois images sont nommées dans <code>project.txt</code> (<code>maps = hills.png mountains.png sky.png</code>) ; chacune prend l'une des 8 palettes de couleurs, partagées avec les planches de sprites. Dessinez des décors de 1024 pixels de large dont le bord droit se raccorde au bord gauche ; un décor plus étroit laisse un vide."))
 A('<div style="break-before:page">' + listing(source('08_parallax'), '08_parallax/main.c') + '</div>')
 A(screen('screen_08.png', 'Trois plans de tuiles : le ciel (3), les montagnes (2) et les collines (1), derrière le vaisseau.'))
 A(p("Tout l'effet tient en trois lignes : une seule position, <code>camera</code>, divisée par 1, par 3 et par 8. Quand les collines avancent de 24 pixels, les montagnes avancent de 8 et le ciel de 3."))
-A(box('tip', 'Bonne pratique', p("Laissez <code>camera</code> grandir sans la ramener à 0 après 1024 : les décors bouclent tout seuls, alors qu'un retour à 0 ferait sauter les plans lents. Dessinez des décors de 1024 pixels de large dont le bord droit se raccorde au bord gauche ; un décor plus étroit laisse un vide.")))
+A(box('tip', 'Bonne pratique', p("Laissez <code>camera</code> grandir sans la ramener à 0 après 1024 : les décors bouclent tout seuls, alors qu'un retour à 0 ferait sauter les plans lents.")))
 
 # ---------------------------------------------------------------- 9
 A(chapter(9, 'Projet : ATTRAPE-ÉTOILES', "Un jeu complet : écran titre, score, record, vies, musique et explosions.", 9))
