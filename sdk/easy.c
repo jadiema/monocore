@@ -69,6 +69,7 @@ void init(void) {
   LAYER_CHR(0) = (uint32_t)font_chr;
   LAYER_SCROLLX(0) = 0; LAYER_SCROLLY(0) = 0;
   cls();
+  for (int n = 1; n <= 3; n++) scroll_layer(n, 0, 0);
   // sprites: 64, all hidden
   for (int n = 0; n < 64; n++) { SPRITES[n].attr = 0; spr_pal[n] = SHEET_COLOURS; spr_flip[n] = 0; spr_zoom[n] = 0x100; }
   SPR_COUNT = 64;
@@ -240,11 +241,13 @@ int collide(int a, int b) {
 }
 
 // ---------------------------------------------------------------- map
-void load_map(map_t map) {
+// layers 1-3 have the same priority: the lowest number is in front
+void load_layer(int n, map_t map) {
+  if (n < 1 || n > 3) return;                  // layer 0 is the text
   load_palette((int)map.palette, map.pal);
-  LAYER_CHR(1) = (uint32_t)map.chr;
-  LAYER_CTRL(1) = LC_TILE16 | LC_MAPW(1) | LC_MAPH(1) | LC_PRIO(0);
-  volatile uint32_t *m = TILEMAP(1);
+  LAYER_CHR(n) = (uint32_t)map.chr;
+  LAYER_CTRL(n) = LC_TILE16 | LC_MAPW(1) | LC_MAPH(1) | LC_PRIO(0);
+  volatile uint32_t *m = TILEMAP(n);
   int width = (int)map.width, height = (int)map.height;
   for (int y = 0; y < 64; y++)
     for (int x = 0; x < 64; x++) {
@@ -252,10 +255,18 @@ void load_map(map_t map) {
       if (x < width && y < height) { int i = 2 * (y * width + x); t = map.map[i] | (map.map[i + 1] << 8); }
       m[y * 64 + x] = TILE(t, colour_palette((int)map.palette));
     }
-  DISP_CTRL |= DISP_LAYER(1);
+  DISP_CTRL |= DISP_LAYER(n);
 }
 
-void scroll_map(int x, int y) { LAYER_SCROLLX(1) = (uint32_t)x; LAYER_SCROLLY(1) = (uint32_t)y; }
+void scroll_layer(int n, int x, int y) {
+  if (n < 1 || n > 3) return;
+  LAYER_SCROLLX(n) = (uint32_t)x; LAYER_SCROLLY(n) = (uint32_t)y;
+}
+
+void hide_layer(int n) { if (n >= 1 && n <= 3) DISP_CTRL &= ~DISP_LAYER(n); }
+
+void load_map(map_t map) { load_layer(1, map); }
+void scroll_map(int x, int y) { scroll_layer(1, x, y); }
 
 // ---------------------------------------------------------------- sound
 void tone(int channel, int frequency, int volume) {

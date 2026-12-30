@@ -126,7 +126,7 @@ Simpler still: compose with **MONOTRACKER**, the console's tracker. Pick it in t
 
 ## 7. Going further: the low-level "mc" SDK
 
-This guide reaches the hardware through its registers, and the programmer's manual uses the `easy` library, which is deliberately simple (a text layer, a map, 64 sprites of 16 × 16, 32 × 32 or 64 × 64). In between, the **mc** SDK gives access to the whole console in C, without assembly, for complex games and ports. Just add a line to `project.txt`:
+This guide reaches the hardware through its registers, and the programmer's manual uses the `easy` library, which is deliberately simple (a text layer, three map layers, 64 sprites of 16 × 16, 32 × 32 or 64 × 64). In between, the **mc** SDK gives access to the whole console in C, without assembly, for complex games and ports. Just add a line to `project.txt`:
 
 ```
 library = mc

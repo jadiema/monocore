@@ -1,0 +1,5 @@
+name    = parallax
+title   = PARALLAXE
+sources = main.c
+sprites = sheet.png
+maps    = hills.png mountains.png sky.png

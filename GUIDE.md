@@ -124,7 +124,7 @@ Plus simple encore : composer avec **MONOTRACKER**, le tracker de la console. Ch
 
 ## 7. Aller plus loin : le SDK bas niveau « mc »
 
-Ce guide accède au matériel par ses registres, et le manuel du programmeur utilise la bibliothèque `easy`, volontairement simple (un plan de texte, une carte, 64 sprites de 16 × 16, 32 × 32 ou 64 × 64). Entre les deux, le SDK **mc** donne accès à toute la console en C, sans assembleur, pour les jeux complexes et les portages. Il suffit d'ajouter une ligne dans `project.txt` :
+Ce guide accède au matériel par ses registres, et le manuel du programmeur utilise la bibliothèque `easy`, volontairement simple (un plan de texte, trois plans de décor, 64 sprites de 16 × 16, 32 × 32 ou 64 × 64). Entre les deux, le SDK **mc** donne accès à toute la console en C, sans assembleur, pour les jeux complexes et les portages. Il suffit d'ajouter une ligne dans `project.txt` :
 
 ```
 library = mc

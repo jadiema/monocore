@@ -168,6 +168,56 @@ def landscape(path):
     out.putdata([p + 1 for p in im.get_flattened_data()] if hasattr(im, 'get_flattened_data') else [p + 1 for p in im.getdata()])
     out.save(path)
 
+# ---------------------------------------------------------------- parallax: three 1024 x 240 maps, transparent
+# where the one behind must show. Every wave has a whole number of periods: the maps wrap around.
+def wave_height(x, base, waves):
+    return base + int(sum(a * math.sin(2 * math.pi * n * x / 1024 + ph) for n, a, ph in waves))
+
+def parallax(folder):
+    W, H = 1024, 240
+    # sky: bands, stars, a moon
+    sky = Image.new('RGBA', (W, H))
+    bands = [(12, 12, 48), (20, 20, 72), (36, 28, 96), (64, 40, 120), (104, 56, 136), (160, 80, 136), (216, 120, 120)]
+    for y in range(H):
+        for x in range(W): sky.putpixel((x, y), bands[min(6, y // 24)] + (255,))
+    random.seed(5)
+    for _ in range(70):
+        sky.putpixel((random.randrange(W), random.randrange(90)), (208, 208, 255, 255))
+    for y in range(-18, 19):
+        for x in range(-18, 19):
+            if x * x + y * y <= 324:
+                crater = (x + 6) ** 2 + (y + 5) ** 2 < 16 or (x - 7) ** 2 + (y - 6) ** 2 < 20
+                sky.putpixel((232 + x, 48 + y), ((224, 208, 160) if crater else (255, 240, 200)) + (255,))
+    sky.save(os.path.join(folder, 'sky.png'))
+    # mountains: snow on the peaks
+    far = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for x in range(W):
+        top = wave_height(x, 128, [(4, 20, 0), (11, 14, 1), (29, 6, 2)])
+        for y in range(top, H):
+            if y < 116 and y < top + 9: c = (232, 232, 248)
+            else: c = (80, 64, 128) if y < top + 26 else (64, 48, 104)
+            far.putpixel((x, y), c + (255,))
+    far.save(os.path.join(folder, 'mountains.png'))
+    # hills: grass, earth, fir trees
+    near = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    ground = [wave_height(x, 200, [(3, 8, 0), (7, 5, 2)]) for x in range(W)]
+    for x in range(W):
+        for y in range(ground[x], H):
+            if y < ground[x] + 3: c = (104, 216, 96)
+            elif y < ground[x] + 9: c = (48, 152, 72)
+            else: c = (112, 72, 40) if (x // 8 + y // 8) % 2 else (96, 60, 32)
+            near.putpixel((x, y), c + (255,))
+    for k in range(16):
+        cx, size = k * 64 + random.randrange(12, 52), random.randrange(26, 44)
+        foot = ground[cx] + 2
+        for y in range(6):
+            for x in range(-2, 2): near.putpixel((cx + x, foot - y), (72, 44, 28, 255))
+        for y in range(size):
+            half = (y % 12) // 2 + y // 5 + 1
+            for x in range(-half, half):
+                near.putpixel((cx + x, foot - 5 - size + y), ((24, 96, 64) if x < 0 else (16, 68, 52)) + (255,))
+    near.save(os.path.join(folder, 'hills.png'))
+
 def boom(path, rate=16000):
     random.seed(1)
     n = int(rate * 0.5)
@@ -181,11 +231,12 @@ def boom(path, rate=16000):
     w = wave.open(path, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(frames)); w.close()
 
 if __name__ == '__main__':
-    for d in ('04_sprites', '06_scroll', '07_stars'):
+    for d in ('04_sprites', '06_scroll', '07_stars', '08_parallax'):
         os.makedirs(os.path.join(EX, d), exist_ok=True)
         sheet(os.path.join(EX, d, 'sheet.png'), ORDER)
     landscape(os.path.join(EX, '06_scroll', 'landscape.png'))
     landscape(os.path.join(EX, '07_stars', 'landscape.png'))
+    parallax(os.path.join(EX, '08_parallax'))
     boom(os.path.join(EX, '07_stars', 'boom.wav'))
     os.makedirs(os.path.join(ROOT, 'images'), exist_ok=True)
     preview(os.path.join(EX, '04_sprites', 'sheet.png'), os.path.join(ROOT, 'images', 'sheet_x8.png'))

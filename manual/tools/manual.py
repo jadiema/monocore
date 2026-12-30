@@ -96,9 +96,9 @@ FIG_LAYERS = '''
   <text x="18" y="22" fill="#e8b400" font-family="IBM Plex Mono" font-size="11" font-weight="600">SCORE 000120</text>
  </g>
  <g font-weight="600" fill="#222">
-  <text x="300" y="45">4. le texte (plan 0)</text><text x="300" y="61" font-weight="400" fill="#555">toujours devant</text>
+  <text x="300" y="45">4. le texte</text><text x="300" y="61" font-weight="400" fill="#555">plan de tuiles 0, toujours devant</text>
   <text x="300" y="92">3. les sprites</text><text x="300" y="108" font-weight="400" fill="#555">64 objets mobiles de 16 x 16 à 64 x 64</text>
-  <text x="300" y="139">2. le décor (plan 1)</text><text x="300" y="155" font-weight="400" fill="#555">tuiles de 16 x 16, il défile</text>
+  <text x="300" y="139">2. le décor</text><text x="300" y="155" font-weight="400" fill="#555">plan de tuiles 1 (et 2, 3 : chapitre 8), il défile</text>
   <text x="300" y="186">1. la couleur de fond</text><text x="300" y="202" font-weight="400" fill="#555">là où rien n'est dessiné</text>
  </g>
  <g stroke="#bbb"><line x1="268" y1="40" x2="295" y2="40"/><line x1="268" y1="87" x2="295" y2="87"/><line x1="268" y1="134" x2="295" y2="134"/><line x1="268" y1="181" x2="295" y2="181"/></g>
@@ -179,8 +179,9 @@ A(table(['Élément', 'Caractéristiques'], [
   ['Cartouche', "sur la MiSTer, une ou deux mémoires Flash de 8 Mo branchées sur le port USER"],
 ], 'specs'))
 A(h2("Comment se forme l'image"))
-A(p("L'écran est construit 60 fois par seconde, ligne par ligne, en superposant plusieurs couches. Avec la bibliothèque <b>easy</b> (« facile ») que nous utiliserons dans ce manuel, il y en a quatre :"))
+A(p("L'écran est construit 60 fois par seconde, ligne par ligne, en superposant plusieurs <b>couches</b>. Avec la bibliothèque <b>easy</b> (« facile ») que nous utiliserons dans ce manuel, il y en a quatre :"))
 A(FIG_LAYERS)
+A(box('know', 'Couches et plans', p("Ne confondez pas ces quatre <b>couches</b> avec les quatre <b>plans</b> de la console. Un <b>plan</b> est un circuit qui affiche une carte de tuiles (<i>tilemap</i>) ; il y en a quatre, tous semblables, numérotés de 0 à 3. La couche du texte est le plan 0 : ses tuiles sont des lettres. Celle du décor est le plan 1, derrière lequel on peut ajouter les plans 2 et 3. Les sprites et la couleur de fond ne sont pas des plans : d'autres circuits s'en chargent.")))
 A(p("Pour placer les choses à l'écran, on utilise deux façons de compter. Le texte se range dans une grille de cases de 8 x 8 pixels : 40 colonnes et 30 lignes. Les sprites, eux, se placent au pixel près : x va de 0 (à gauche) à 319 (à droite), y de 0 (en haut) à 239 (en bas). Attention, y grandit vers le <b>bas</b>, comme sur toutes les consoles."))
 A(FIG_SCREEN)
 A(box('know', 'Le saviez-vous ?', p("Une image de la MONOCORE-1 compte 264 lignes, dont 240 visibles. Pendant les 24 lignes invisibles, la <b>pause verticale</b>, rien n'est dessiné : c'est le bon moment pour préparer l'image suivante. La fonction <code>wait_frame()</code> (« attendre l'image ») attend précisément ce moment.")))
@@ -360,7 +361,19 @@ A(ul(["Dessinez une image dont la largeur et la hauteur sont des multiples de 16
 A(listing(source('06_scroll'), '06_scroll/main.c'))
 A(screen('screen_06.png', 'Le paysage de 1024 pixels défile derrière le vaisseau.'))
 A(p("<code>scroll_map(x, y)</code> (« faire défiler le décor ») indique quel point du décor apparaît dans le coin en haut à gauche de l'écran. En augmentant <code>x</code> à chaque image, le décor glisse vers la gauche : on a l'impression d'avancer vers la droite."))
-A(box('know', 'Le saviez-vous ?', p("Les jeux des années 80 donnaient de la profondeur en faisant défiler plusieurs plans à des vitesses différentes : le lointain lentement, le premier plan vite. La MONOCORE-1 a quatre plans, et peut même faire défiler chaque ligne de l'écran différemment (chapitre 10).")))
+A(box('know', 'Le saviez-vous ?', p("Les jeux des années 80 donnaient de la profondeur en faisant défiler plusieurs décors à des vitesses différentes : le lointain lentement, ce qui est proche vite. C'est la <b>parallaxe</b>, comme par la fenêtre d'un train.")))
+A(h2('Trois décors pour la profondeur'))
+A(p("<code>easy</code> peut superposer jusqu'à trois décors, chacun sur son plan de tuiles. Le plan 1 est devant (c'est celui de <code>load_map</code>), le 2 derrière lui, le 3 tout au fond ; les sprites et le texte passent devant les trois."))
+A(table(['Fonction', 'Effet'], [
+  [c('load_layer(n, map)'), "affiche un décor sur le plan <i>n</i> (1 à 3)"],
+  [c('scroll_layer(n, x, y)'), "fait défiler le plan <i>n</i>, sans toucher aux autres"],
+  [c('hide_layer(n)'), "éteint le plan <i>n</i> ; <code>load_layer</code> le rallume"]]))
+A(p("<code>load_map(map)</code> et <code>scroll_map(x, y)</code> sont les raccourcis de <code>load_layer(1, map)</code> et <code>scroll_layer(1, x, y)</code>."))
+A(p("Pour voir un décor à travers un autre, laissez des pixels <b>transparents</b> dans l'image PNG de devant : ici, le ciel au-dessus des collines et des montagnes. Seul le décor du fond remplit toute son image. Les trois images sont nommées dans <code>project.txt</code> (<code>maps = hills.png mountains.png sky.png</code>) ; chacune prend l'une des 8 palettes de couleurs, partagées avec les planches de sprites."))
+A(listing(source('08_parallax'), '08_parallax/main.c'))
+A(screen('screen_08.png', 'Trois plans de tuiles : le ciel (3), les montagnes (2) et les collines (1), derrière le vaisseau.'))
+A(p("Tout l'effet tient en trois lignes : une seule position, <code>camera</code>, divisée par 1, par 3 et par 8. Quand les collines avancent de 24 pixels, les montagnes avancent de 8 et le ciel de 3."))
+A(box('tip', 'Bonne pratique', p("Laissez <code>camera</code> grandir sans la ramener à 0 après 1024 : les décors bouclent tout seuls, alors qu'un retour à 0 ferait sauter les plans lents. Dessinez des décors de 1024 pixels de large dont le bord droit se raccorde au bord gauche ; un décor plus étroit laisse un vide.")))
 
 # ---------------------------------------------------------------- 9
 A(chapter(9, 'Projet : ATTRAPE-ÉTOILES', "Un jeu complet : écran titre, score, record, vies, musique et explosions.", 9))
@@ -392,13 +405,13 @@ A(ol(["Changez les couleurs, la vitesse, le nombre de points par étoile.",
 
 # ---------------------------------------------------------------- 10
 A(chapter(10, 'Sous le capot', "La bibliothèque easy n'est qu'un raccourci : voici ce que la console sait faire d'autre.", 10))
-A(p("Toutes les fonctions de <code>easy</code> écrivent dans des <b>registres</b> : des adresses mémoire spéciales qui commandent les circuits de la console. <code>monocore.h</code> leur donne des noms. Vous pouvez les utiliser à côté de <code>easy</code>, à condition de respecter son rangement (plans 0 et 1, palettes 0 à 15 : les 8 encres puis les 8 palettes de couleurs, sprites 0 à 63) ou de ne pas l'utiliser du tout."))
+A(p("Toutes les fonctions de <code>easy</code> écrivent dans des <b>registres</b> : des adresses mémoire spéciales qui commandent les circuits de la console. <code>monocore.h</code> leur donne des noms. Vous pouvez les utiliser à côté de <code>easy</code>, à condition de respecter son rangement (plan 0 pour le texte, plans 1 à 3 pour les décors, palettes 0 à 15 : les 8 encres puis les 8 palettes de couleurs, sprites 0 à 63) ou de ne pas l'utiliser du tout."))
 A(h2("Changer la taille de l'écran"))
 A(listing("""SCREEN_W = 256;   // from 224 to 384 pixels wide
 SCREEN_H = 224;   // from 192 to 288 lines""", numbers=False))
 A(p("La nouvelle taille prend effet à l'image suivante. Pour un jeu vertical (comme Pac-Man ou Galaga), on choisit 224 x 288 et on demande que l'image soit tournée d'un quart de tour avec <code>DISP_CTRL |= DISP_ROT(1)</code>. La ligne <code>rotation = 1</code> de <code>project.txt</code> inscrit cette orientation dans la ROM, pour que l'écran soit tourné avant même que le jeu démarre. Le simulateur le fait déjà, le core MiSTer le fera dans une prochaine version."))
 A(h2('Les quatre plans'))
-A(p("Les plans 2 et 3, inutilisés par <code>easy</code>, se règlent comme le décor : <code>LAYER_CTRL(n)</code> (taille des tuiles, 4 ou 8 bits par pixel, taille de la carte, priorité), <code>LAYER_CHR(n)</code> (adresse des dessins), <code>LAYER_SCROLLX(n)</code> et <code>LAYER_SCROLLY(n)</code>, et la carte <code>TILEMAP(n)</code>. Il faut ensuite les allumer : <code>DISP_CTRL |= DISP_LAYER(2)</code>."))
+A(p("Les quatre plans de tuiles sont identiques : c'est <code>easy</code> qui réserve le plan 0 au texte et les plans 1 à 3 aux décors. Les plans 2 et 3 restent libres tant que vous n'appelez pas <code>load_layer</code> ; on peut alors les régler soi-même, par exemple en 256 couleurs ou devant les sprites : <code>LAYER_CTRL(n)</code> (taille des tuiles, 4 ou 8 bits par pixel, taille de la carte, priorité), <code>LAYER_CHR(n)</code> (adresse des dessins), <code>LAYER_SCROLLX(n)</code> et <code>LAYER_SCROLLY(n)</code>, et la carte <code>TILEMAP(n)</code>. Il faut ensuite les allumer : <code>DISP_CTRL |= DISP_LAYER(2)</code>. La profondeur d'un plan vient de sa priorité (0 à 3) ; à priorité égale, le plus petit numéro est devant."))
 A(h2('Le défilement ligne par ligne'))
 A(p("Avec l'option <code>LC_LINESCROLL</code>, chaque ligne de l'écran ajoute son propre décalage au défilement du plan : routes de jeux de course, vagues, effets de chaleur."))
 A(listing("""LAYER_CTRL(1) |= LC_LINESCROLL;
@@ -420,10 +433,10 @@ A(box('warn', "Règle d'or", p("Ne comptez jamais sur un nombre de cycles pour r
 
 # ---------------------------------------------------------------- 11
 A(chapter(11, 'Passer au SDK mc', "Quand easy devient trop petit : toute la console, toujours en C, sans assembleur.", 11))
-A(p("La bibliothèque <code>easy</code> range la console d'une façon simple et fixe : un plan de texte, un décor, 64 sprites de 16 x 16, 32 x 32 ou 64 x 64. C'est parfait pour apprendre, mais un jeu plus ambitieux, ou l'adaptation d'un jeu existant, a besoin de tout le reste : les quatre plans, les 512 sprites, les interruptions, la mémoire. Le chapitre 10 a montré qu'on peut tout faire avec les registres ; le SDK <b>mc</b> (pour <i>MONOCORE</i>) donne à ces registres des fonctions pratiques, sans rien cacher."))
+A(p("La bibliothèque <code>easy</code> range la console d'une façon simple et fixe : un plan de texte, trois plans de décor, 64 sprites de 16 x 16, 32 x 32 ou 64 x 64. C'est parfait pour apprendre, mais un jeu plus ambitieux, ou l'adaptation d'un jeu existant, a besoin de tout le reste : les quatre plans, les 512 sprites, les interruptions, la mémoire. Le chapitre 10 a montré qu'on peut tout faire avec les registres ; le SDK <b>mc</b> (pour <i>MONOCORE</i>) donne à ces registres des fonctions pratiques, sans rien cacher."))
 A(table(['', 'easy', 'mc'], [
   ['Pour qui', 'débuter, petits jeux', 'jeux complexes, adaptations'],
-  ['Plans', 'texte (0) et décor (1)', 'les quatre, réglés librement'],
+  ['Plans', 'texte (0) et décors (1 à 3)', 'les quatre, réglés librement'],
   ['Sprites', '64, de 16 x 16, 32 x 32 ou 64 x 64','512, de 8 x 8 à 256 x 256, zoom'],
   ['Interruptions', 'cachées', 'VBLANK, deux timers, effets raster, en C'],
   ['Mémoire', 'variables seulement', '<code>malloc</code>, <code>free</code>, CHR RAM'],
@@ -581,6 +594,9 @@ A(table(['Fonction', 'Traduction', 'Description'], [
   [c('collide(a, b)'), 'se heurter', "vrai si les sprites a et b se touchent"],
   [c('load_map(map)'), 'charger le décor', "remplace le décor affiché par <code>init()</code>"],
   [c('scroll_map(x, y)'), 'faire défiler', "fait défiler le décor"],
+  [c('load_layer(n, map)'), 'charger un plan', "affiche un décor sur le plan n (1 devant, 3 au fond)"],
+  [c('scroll_layer(n, x, y)'), 'faire défiler un plan', "fait défiler le plan n (1 à 3)"],
+  [c('hide_layer(n)'), 'cacher un plan', "éteint le plan n (1 à 3)"],
   [c('tone(channel, freq, volume)'), 'note', "son carré sur un canal"],
   [c('noise(channel, volume)'), 'bruit', "bruit sur un canal"],
   [c('quiet(channel)'), 'silence', "fait taire un canal"],
@@ -594,7 +610,7 @@ A(table(['Réglage', 'Contenu', 'Noms créés pour le programme'], [
   [c('title'), "titre inscrit dans la ROM", ''],
   [c('sources'), "fichiers C du programme", ''],
   [c('sprites'), "planches de sprites (PNG de 16, 32 ou 64 pixels de large)", c('x') + " : numéro de son premier dessin"],
-  [c('maps'), "décors (PNG, tuiles de 16 x 16)", c('x') + " : le décor, pour <code>load_map</code>"],
+  [c('maps'), "décors (PNG, tuiles de 16 x 16)", c('x') + " : le décor, pour <code>load_map</code> et <code>load_layer</code>"],
   [c('sounds'), "sons (WAV)", c('x') + " : le son, pour <code>play_sample</code>"],
   [c('origin'), "origine inscrite dans la ROM (facultatif)", ''],
   [c('rotation'), "orientation de l'écran au démarrage : 0 à 3 quarts de tour (facultatif)", ''],

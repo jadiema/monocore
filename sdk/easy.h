@@ -3,6 +3,7 @@
 // It sets the console up in one simple, fixed way:
 //   - layer 0: text (8 x 8 font, 40 columns x 30 rows in 320 x 240), in front of everything;
 //   - layer 1: the map (16 x 16 tiles), behind the sprites;
+//   - layers 2 and 3: two more maps behind it, off until load_layer() (parallax scrolling);
 //   - 64 sprites of 16 x 16, 32 x 32 or 64 x 64 pixels, drawn from the sprite sheets;
 //   - 8 text inks, and 8 colour palettes (0-7) for the sheets and the maps
 //     (hardware palettes 0-7 and 8-15; the numbers 8-15 are also accepted for the colour palettes).
@@ -72,6 +73,12 @@ int  collide(int a, int b);                          // sprites a and b touch
 // Image cut into 16 x 16 tiles, at most 64 x 64 tiles (1024 x 1024 pixels).
 void load_map(map_t map);                            // changes the map (init() shows the first one)
 void scroll_map(int x, int y);                       // map position of the screen's top-left corner
+// Up to three maps one behind the other, on layers 1 to 3: 1 in front (the one of load_map), 3 at
+// the back, all behind the sprites. Colour 0 (the transparent pixels of the PNG) shows what is
+// behind. Scrolling the far layers more slowly gives depth (parallax).
+void load_layer(int n, map_t map);                   // shows a map on layer n (1-3)
+void scroll_layer(int n, int x, int y);              // scrolls layer n (1-3)
+void hide_layer(int n);                              // turns layer n off; load_layer() shows it again
 
 // ---------------------------------------------------------------- sound
 // channels 0-7, volume 0-255, frequency in hertz
