@@ -77,7 +77,7 @@ void init(void) {
   for (uint32_t k = 0; k < easy_palette_count; k++) load_palette((int)k, easy_palettes[k]);
   for (int c = 0; c < 8; c++) { quiet(c); track[c].on = 0; }
   DISP_CTRL = DISP_ON | DISP_LAYER(0) | DISP_SPRITES;
-  if (easy_first_map) load_map(*easy_first_map);
+  if (easy_first_map) load_layer(1, *easy_first_map);
   IRQ_STATUS = 0x1F;
   IRQ_ENABLE = IRQ_VBLANK;
   irq_global_enable();
@@ -264,9 +264,6 @@ void scroll_layer(int n, int x, int y) {
 }
 
 void hide_layer(int n) { if (n >= 1 && n <= 3) DISP_CTRL &= ~DISP_LAYER(n); }
-
-void load_map(map_t map) { load_layer(1, map); }
-void scroll_map(int x, int y) { scroll_layer(1, x, y); }
 
 // ---------------------------------------------------------------- sound
 void tone(int channel, int frequency, int volume) {

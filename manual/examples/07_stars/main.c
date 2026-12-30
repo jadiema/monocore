@@ -97,7 +97,7 @@ static void title_screen(void) {
     else                             print    (12, 18, "                ");
     for (int i = 0; i < 4; i++)                // four stars dancing under the rules
       sprite(SPR_ITEM + i, 152 + (i - 2) * 50 + 25, 118 + ((frame_count / 3 + i * 3) % 8), STAR);
-    scroll_map(frame_count / 2, 0);
+    scroll_layer(1, frame_count / 2, 0);
     if (pressed(1, PAD_START)) break;
   }
   stop(2);
@@ -125,7 +125,7 @@ static void game(void) {
     }
     if (score > best) best = score;
     show_score();
-    scroll_map(frame_count, 0);
+    scroll_layer(1, frame_count, 0);
   }
 }
 

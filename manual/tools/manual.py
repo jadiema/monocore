@@ -357,20 +357,19 @@ A(chapter(8, 'Le décor', "Un grand paysage en tuiles, qui défile derrière les
 A(p("Le décor (<i>map</i>) est une grande image découpée en <b>tuiles de 16 x 16 pixels</b>. Les tuiles identiques ne sont stockées qu'une fois : un ciel uni ou un sol répétitif ne coûtent presque rien. Le décor peut mesurer jusqu'à <b>1024 x 1024 pixels</b> et il boucle : en défilant au-delà du bord droit, on retrouve le bord gauche."))
 A(ul(["Dessinez une image dont la largeur et la hauteur sont des multiples de 16, en <b>15 couleurs</b> au plus ;",
       "nommez-la dans <code>project.txt</code> : <code>maps = landscape.png</code> ;",
-      "<code>init()</code> l'affiche, avec ses couleurs ; s'il y a plusieurs décors (<code>maps = level1.png level2.png</code>), c'est le premier, et <code>load_map(level2)</code> passe au suivant."]))
+      "<code>init()</code> l'affiche, avec ses couleurs ; s'il y a plusieurs décors (<code>maps = level1.png level2.png</code>), c'est le premier, et <code>load_layer(1, level2)</code> passe au suivant (1 est le numéro du plan de tuiles)."]))
 A(listing(source('06_scroll'), '06_scroll/main.c'))
 A(screen('screen_06.png', 'Le paysage de 1024 pixels défile derrière le vaisseau.'))
-A(p("<code>scroll_map(x, y)</code> (« faire défiler le décor ») indique quel point du décor apparaît dans le coin en haut à gauche de l'écran. En augmentant <code>x</code> à chaque image, le décor glisse vers la gauche : on a l'impression d'avancer vers la droite."))
+A(p("<code>scroll_layer(1, x, y)</code> (« faire défiler le plan 1 ») indique quel point du décor apparaît dans le coin en haut à gauche de l'écran. En augmentant <code>x</code> à chaque image, le décor glisse vers la gauche : on a l'impression d'avancer vers la droite."))
 A(box('know', 'Le saviez-vous ?', p("Les jeux des années 80 donnaient de la profondeur en faisant défiler plusieurs décors à des vitesses différentes : le lointain lentement, ce qui est proche vite. C'est la <b>parallaxe</b>, comme par la fenêtre d'un train.")))
 A(h2('Trois décors pour la profondeur'))
-A(p("<code>easy</code> peut superposer jusqu'à trois décors, chacun sur son plan de tuiles. Le plan 1 est devant (c'est celui de <code>load_map</code>), le 2 derrière lui, le 3 tout au fond ; les sprites et le texte passent devant les trois."))
+A(p("<code>easy</code> peut superposer jusqu'à trois décors, chacun sur son plan de tuiles. Le plan 1 est devant (<code>init()</code> y met le premier décor), le 2 derrière lui, le 3 tout au fond ; les sprites et le texte passent devant les trois."))
 A(table(['Fonction', 'Effet'], [
   [c('load_layer(n, map)'), "affiche un décor sur le plan <i>n</i> (1 à 3)"],
   [c('scroll_layer(n, x, y)'), "fait défiler le plan <i>n</i>, sans toucher aux autres"],
   [c('hide_layer(n)'), "éteint le plan <i>n</i> ; <code>load_layer</code> le rallume"]]))
-A(p("<code>load_map(map)</code> et <code>scroll_map(x, y)</code> sont les raccourcis de <code>load_layer(1, map)</code> et <code>scroll_layer(1, x, y)</code>."))
 A(p("Pour voir un décor à travers un autre, laissez des pixels <b>transparents</b> dans l'image PNG de devant : ici, le ciel au-dessus des collines et des montagnes. Seul le décor du fond remplit toute son image. Les trois images sont nommées dans <code>project.txt</code> (<code>maps = hills.png mountains.png sky.png</code>) ; chacune prend l'une des 8 palettes de couleurs, partagées avec les planches de sprites."))
-A(listing(source('08_parallax'), '08_parallax/main.c'))
+A('<div style="break-before:page">' + listing(source('08_parallax'), '08_parallax/main.c') + '</div>')
 A(screen('screen_08.png', 'Trois plans de tuiles : le ciel (3), les montagnes (2) et les collines (1), derrière le vaisseau.'))
 A(p("Tout l'effet tient en trois lignes : une seule position, <code>camera</code>, divisée par 1, par 3 et par 8. Quand les collines avancent de 24 pixels, les montagnes avancent de 8 et le ciel de 3."))
 A(box('tip', 'Bonne pratique', p("Laissez <code>camera</code> grandir sans la ramener à 0 après 1024 : les décors bouclent tout seuls, alors qu'un retour à 0 ferait sauter les plans lents. Dessinez des décors de 1024 pixels de large dont le bord droit se raccorde au bord gauche ; un décor plus étroit laisse un vide.")))
@@ -592,9 +591,7 @@ A(table(['Fonction', 'Traduction', 'Description'], [
   [c('scale_sprite(n, percent)'), 'mettre à l\'échelle', "agrandit ou réduit le sprite n"],
   [c('sprite_palette(n, palette)'), 'palette du sprite', "change la palette du sprite n (-1 : celle de sa planche)"],
   [c('collide(a, b)'), 'se heurter', "vrai si les sprites a et b se touchent"],
-  [c('load_map(map)'), 'charger le décor', "remplace le décor affiché par <code>init()</code>"],
-  [c('scroll_map(x, y)'), 'faire défiler', "fait défiler le décor"],
-  [c('load_layer(n, map)'), 'charger un plan', "affiche un décor sur le plan n (1 devant, 3 au fond)"],
+  [c('load_layer(n, map)'), 'charger un plan', "affiche un décor sur le plan n (1 devant, 3 au fond) ; <code>init()</code> met le premier sur le plan 1"],
   [c('scroll_layer(n, x, y)'), 'faire défiler un plan', "fait défiler le plan n (1 à 3)"],
   [c('hide_layer(n)'), 'cacher un plan', "éteint le plan n (1 à 3)"],
   [c('tone(channel, freq, volume)'), 'note', "son carré sur un canal"],
@@ -610,7 +607,7 @@ A(table(['Réglage', 'Contenu', 'Noms créés pour le programme'], [
   [c('title'), "titre inscrit dans la ROM", ''],
   [c('sources'), "fichiers C du programme", ''],
   [c('sprites'), "planches de sprites (PNG de 16, 32 ou 64 pixels de large)", c('x') + " : numéro de son premier dessin"],
-  [c('maps'), "décors (PNG, tuiles de 16 x 16)", c('x') + " : le décor, pour <code>load_map</code> et <code>load_layer</code>"],
+  [c('maps'), "décors (PNG, tuiles de 16 x 16)", c('x') + " : le décor, pour <code>load_layer</code>"],
   [c('sounds'), "sons (WAV)", c('x') + " : le son, pour <code>play_sample</code>"],
   [c('origin'), "origine inscrite dans la ROM (facultatif)", ''],
   [c('rotation'), "orientation de l'écran au démarrage : 0 à 3 quarts de tour (facultatif)", ''],

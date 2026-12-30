@@ -14,7 +14,7 @@
 // ---------------------------------------------------------------- files of project.txt
 // build.py turns each file into one name, the file name without its extension:
 //   sprites = hero.png      -> hero       number of the first picture of the sheet: sprite(0, x, y, hero + 2)
-//   maps    = land.png      -> land       a map, for load_map(land)
+//   maps    = land.png      -> land       a map, for load_layer(1, land)
 //   sounds  = boom.wav      -> boom       a sound, for play_sample(0, boom, 200)
 // These names are declared by build.py: there is nothing to write before using them.
 // init() loads all the sheets and the first map, each with its own colour palette, in the order of
@@ -71,13 +71,11 @@ int  collide(int a, int b);                          // sprites a and b touch
 
 // ---------------------------------------------------------------- map
 // Image cut into 16 x 16 tiles, at most 64 x 64 tiles (1024 x 1024 pixels).
-void load_map(map_t map);                            // changes the map (init() shows the first one)
-void scroll_map(int x, int y);                       // map position of the screen's top-left corner
-// Up to three maps one behind the other, on layers 1 to 3: 1 in front (the one of load_map), 3 at
-// the back, all behind the sprites. Colour 0 (the transparent pixels of the PNG) shows what is
-// behind. Scrolling the far layers more slowly gives depth (parallax).
+// Up to three maps one behind the other, on layers 1 to 3: 1 in front, 3 at the back, all behind
+// the sprites. init() shows the first map of project.txt on layer 1. Colour 0 (the transparent
+// pixels of the PNG) shows what is behind. Scrolling the far layers more slowly gives depth (parallax).
 void load_layer(int n, map_t map);                   // shows a map on layer n (1-3)
-void scroll_layer(int n, int x, int y);              // scrolls layer n (1-3)
+void scroll_layer(int n, int x, int y);              // map position of the screen's top-left corner
 void hide_layer(int n);                              // turns layer n off; load_layer() shows it again
 
 // ---------------------------------------------------------------- sound

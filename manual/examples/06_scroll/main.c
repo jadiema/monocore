@@ -16,7 +16,7 @@ int main(void) {
     if (held(1, PAD_DOWN) && y < 160) y += 2;
 
     camera = camera + speed;
-    scroll_map(camera, 0);                // the map is 1024 pixels wide and wraps around by itself
+    scroll_layer(1, camera, 0);    // the map is 1024 pixels wide and wraps around
 
     sprite(0, 152, y, 0);
     print(2, 28, "VITESSE :");
