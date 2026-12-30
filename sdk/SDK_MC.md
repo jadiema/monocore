@@ -47,6 +47,8 @@ des morceaux du tracker MONOTRACKER (`#include "mtrack.h"`, documentation : `MTR
 
 ## Ce que couvre le SDK
 
+Chaque fonction et chacun de ses paramètres sont expliqués dans l'annexe D du manuel du programmeur.
+
 | Domaine | Fonctions | Remarques |
 |---|---|---|
 | Système | `mc_init`, `mc_frame`, `mc_frames`, `mc_cycles`, `mc_micros` | `mc_frame` attend la pause verticale, copie la table de sprites par DMA, lit les manettes et fait avancer la musique |
@@ -59,7 +61,7 @@ des morceaux du tracker MONOTRACKER (`#include "mtrack.h"`, documentation : `MTR
 | Graphismes dynamiques | `mc_chr_upload`, `MC_CHR`, `MC_CHRRAM` | 128 Ko de CHR RAM utilisables par les plans et les sprites, à la place de la ROM |
 | Sprites | `mc_sprite`, `mc_sprite_zoom`, `mc_sprite_flip`, `mc_sprite_8bpp`, `mc_sprite_hide`, `mc_sprites_used`, `MC_SHEETS`, `MC_CELL` | 512 sprites de 8 × 8 à 256 × 256, table fantôme `mc_spr[]` en WRAM ; `MC_CELL(x_chr)` = première cellule de la planche `x` quand `mc_sprite_sheet(MC_SHEETS)` |
 | Texte | `mc_text_layer`, `mc_text`, `mc_text_len`, `mc_text_clear` | police du SDK (8 × 8, 128 glyphes), texte en UTF-8 avec les lettres accentuées du français (voir plus bas) |
-| Son | `mc_pcm_play`, `mc_pcm_stop`, `mc_pcm_pos`, `mc_psg`, `mc_psg_freq16`, `mc_psg_volume`, `mc_master_volume`, `mc_tune`, `mc_tune_wave` | 8 voies PCM (8/16 bits, ADPCM) et 8 voies PSG ; `mc_tune_wave` choisit la forme d'onde d'un canal de `mc_tune` (carré par défaut, triangle pour les basses) |
+| Son | `mc_pcm_play`, `mc_pcm_stop`, `mc_pcm_pos`, `mc_psg`, `mc_psg_freq16`, `mc_psg_volume`, `mc_master_volume`, `mc_tune`, `mc_tune_wave` | 8 voies PCM (8/16 bits, ADPCM) et 8 voies PSG ; `mc_tune_wave` choisit la forme d'onde d'un canal de `mc_tune` (carré par défaut, triangle pour les basses) ; `mc_tune` accepte les dièses (`A#`) mais pas les bémols de `play` |
 | Musique (module `mtrack`) | `mt_init`, `mt_play`, `mt_stop`, `mt_sfx`, `mt_reserve`, `mt_level`… | morceaux de MONOTRACKER : enveloppes, vibrato, arpèges et effets sur les 16 canaux (`MTRACK.md`) |
 | Entrées | `mc_pad`, `mc_pad_pressed`, `mc_pad_released`, `mc_sys`, `mc_dip`, `mc_hw_version` | 4 manettes (joueurs 1 à 4) |
 | Analogique | `mc_stick_x`, `mc_stick_y`, `mc_paddle`, `mc_spinner`, `mc_spinner_delta` | sticks gauche et droit de −127 à +127, paddle 0-255, spinner en position 16 bits |

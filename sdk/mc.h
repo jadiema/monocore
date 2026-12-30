@@ -124,7 +124,7 @@ void mc_psg(int ch, int wave, uint32_t freq_hz, int duty, int vol_l, int vol_r);
 void mc_psg_freq16(int ch, uint32_t freq_1_16hz);
 void mc_psg_volume(int ch, int vol_l, int vol_r);
 void mc_master_volume(int vol);
-// small sequencer (same syntax as play() in easy: "C D E - . C5 ..."), stepped by mc_frame()
+// small sequencer (syntax of play() in easy, sharps only: "C D# E - . C5 ..."), stepped by mc_frame()
 void mc_tune(int ch, const char *notes, int frames_per_beat, int volume);
 void mc_tune_stop(int ch);
 void mc_tune_wave(int ch, int wave, int duty);   // PSG_SQUARE (default, duty 128), PSG_TRIANGLE, PSG_SAW, PSG_NOISE

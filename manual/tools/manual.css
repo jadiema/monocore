@@ -124,6 +124,14 @@ tbody tr:nth-child(even) td { background: rgba(0,0,0,.035); }
 table.specs td:first-child { font-weight: 700; white-space: nowrap; width: 28mm; }
 table.ref td:first-child { white-space: nowrap; }
 table.ref code { font-size: 8pt; }
+/* ---------------- function reference (appendix D) */
+.fn { margin: 0 20mm 3.2mm; break-inside: avoid; }
+.fn-sig { font: 600 8.6pt/1.45 'IBM Plex Mono', monospace; background: #ece3cc; border-left: 3px solid var(--green); padding: 1mm 2.5mm; margin-bottom: 1.2mm; }
+.fn p { margin: 0 0 1mm; font-size: 9.4pt; line-height: 1.4; text-align: left; } .fn code { font-size: 8pt; }
+.fn-par { font-size: 9.2pt; line-height: 1.4; }
+.fn-par div { display: grid; grid-template-columns: 31mm 1fr; border-top: 1px solid var(--rule); padding: .6mm 0; }
+.fn-par div > b { font: 600 8.3pt/1.55 'IBM Plex Mono', monospace; padding-left: 2.5mm; }
+
 .colophon { margin-top: 14mm; font-size: 8.5pt; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 3mm; }
 .mark { font-size: 2px; color: #ffffff; position: absolute; left: 0; top: 0; }
 

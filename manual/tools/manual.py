@@ -683,55 +683,9 @@ A(table(['Symptôme', 'Cause probable et remède'], [
   ['le jeu ralentit', "trop de calculs par image : regardez la charge dans le moniteur"],
   ['rien sur le MiSTer', "barrette SDRAM absente, ou essayer l'option « Lecture SDRAM : Retardée »"]]))
 
-A(chapter('D', 'Le SDK mc', "Toutes les fonctions du SDK bas niveau, d'un coup d'oeil (mc.h).", 4))
-A(table(['Fonction', 'Description'], [
-  [c('mc_init()'), "prépare la console : à appeler une fois, au début"],
-  [c('mc_frame()'), "attend l'image suivante, envoie les sprites, lit les manettes, fait avancer les mélodies"],
-  [c('mc_frames'), "variable : images depuis le démarrage"],
-  [c('mc_cycles() / mc_micros()'), "temps écoulé, en cycles du processeur ou en microsecondes"],
-  [c('mc_on_vblank(f)'), "appelle <i>f</i> au début de chaque pause verticale"],
-  [c('mc_on_timer(t, hz, f)'), "appelle <i>f</i> <i>hz</i> fois par seconde (timer 0 ou 1)"],
-  [c('mc_raster_add(ligne, f)'), "effet raster : <i>f</i> s'applique à partir de cette ligne (64 au plus)"],
-  [c('mc_raster_line / mc_raster_clear()'), "ligne de l'effet en cours ; efface tous les effets"],
-  [c('mc_video_mode(w, h)'), "taille de l'écran, de 224 à 384 x 192 à 288 ; en version 5, jusqu'à 640 de large, et 384 à 512 lignes en entrelacé (chapitre 13)"],
-  [c('mc_screen_w() / mc_screen_h()'), "la taille de l'image (en entrelacé, la hauteur complète)"],
-  [c('mc_interlaced() / mc_field()'), "le mode entrelacé est-il actif ; la parité de la trame en cours"],
-  [c('mc_display(flags)'), "allume l'affichage, les plans et les sprites (<code>DISP_ON | DISP_LAYER(n) | DISP_SPRITES</code>)"],
-  [c('mc_color(i, rgb) / MC_RGB(r, g, b)'), "change la couleur <i>i</i> (0 à 4095)"],
-  [c('mc_palette(p, couleurs, n)'), "charge <i>n</i> couleurs à partir de la palette <i>p</i>"],
-  [c('mc_background(i)'), "choisit la couleur de fond"],
-  [c('mc_layer(n, dessins, flags, w, h, prio)'), "règle le plan <i>n</i> : tuiles 8 ou 16, 4 ou 8 bits, taille de carte, priorité"],
-  [c('mc_layer_scroll(n, x, y)'), "fait défiler le plan <i>n</i>"],
-  [c('mc_layer_linescroll(n, on) / mc_linescroll(n)'), "défilement ligne par ligne et sa table"],
-  [c('mc_tile / mc_tilemap_fill / mc_tilemap_load'), "écrit une case, remplit ou charge la carte d'un plan"],
-  [c('MC_TILE(tuile, palette, flags)'), "une case de carte, avec <code>T_HFLIP</code>, <code>T_VFLIP</code>, <code>T_PRIO</code>"],
-  [c('mc_chr_upload(décalage, source, octets)'), "copie des dessins dans la CHR RAM"],
-  [c('MC_CHR(décalage)'), "adresse de dessins dans la CHR RAM, pour un plan ou les sprites"],
-  [c('mc_sprite_sheet(dessins)'), "choisit la planche des sprites (ROM ou CHR RAM)"],
-  [c('mc_sprite(n, x, y, case, w, h, pal, prio)'), "affiche le sprite <i>n</i> (0 à 511), taille en cases de 8 pixels"],
-  [c('mc_sprite_zoom / mc_sprite_flip / mc_sprite_8bpp'), "agrandit, retourne, passe en 256 couleurs"],
-  [c('mc_sprite_hide / mc_sprites_hide_all'), "cache un sprite, ou tous"],
-  [c('mc_sprites_used(n)'), "nombre d'entrées parcourues par la console"],
-  [c('mc_text_layer(n, prio) / mc_text / mc_text_clear'), "texte avec la police du SDK sur le plan <i>n</i>"],
-  [c('mc_psg(c, forme, hz, rapport, vol_g, vol_d)'), "note sur le canal <i>c</i> (<code>PSG_SQUARE</code>, <code>PSG_TRIANGLE</code>, <code>PSG_SAW</code>, <code>PSG_NOISE</code>)"],
-  [c('mc_psg_volume / mc_psg_freq16'), "volume, fréquence en 1/16 de hertz"],
-  [c('mc_pcm_play(v, données, n, format, hz, boucle, vol_g, vol_d)'), "joue un échantillon sur la voix <i>v</i>"],
-  [c('mc_pcm_stop / mc_pcm_pos / mc_master_volume'), "arrête une voix, sa position, volume général"],
-  [c('mc_tune(c, notes, images, volume) / mc_tune_stop'), "mélodie en boucle, même écriture que <code>play</code> d'easy"],
-  [c('mc_pad(j) / mc_pad_pressed(j) / mc_pad_released(j)'), "boutons tenus, enfoncés ou relâchés à cette image (joueur 1 à 4)"],
-  [c('mc_sys() / mc_dip()'), "boutons système, DIP switches"],
-  [c('mc_hw_version()'), "version du matériel : 2 et plus pour les joueurs 3 et 4, l'analogique et le clavier"],
-  [c('mc_stick_x(j, s) / mc_stick_y(j, s)'), "stick <i>s</i> (0 gauche, 1 droit) du joueur <i>j</i>, de −127 à +127"],
-  [c('mc_paddle(j) / mc_spinner(j) / mc_spinner_delta(j)'), "paddle (0 à 255), position du spinner, son déplacement depuis l'image précédente"],
-  [c('mc_key(k) / mc_key_pressed(k) / mc_key_released(k)'), "touche <code>KEY_xxx</code> tenue, enfoncée ou relâchée à cette image"],
-  [c('mc_key_event()'), "événement clavier suivant (0x200 appui, 0x100 touche étendue, + code), −1 s'il n'y en a plus"],
-  [c('malloc / calloc / realloc / free'), "mémoire du tas ; <code>mc_heap_free()</code> donne ce qui reste"],
-  [c('MC_NVRAM'), "32 Ko de mémoire sauvegardée"],
-  [c('mc_copy / mc_fill'), "copie ou remplissage par DMA"],
-  [c('fix16, FIX(x), fix_mul, fix_div'), "nombres à virgule fixe (16 bits après la virgule)"],
-  [c('mc_sin / mc_cos / mc_atan2 / mc_isqrt'), "trigonométrie (1024 pas par tour) et racine carrée"],
-  [c('mc_rand() / mc_srand(n)'), "nombres au hasard"],
-  [c('mc_debug / printf / puts'), "écriture sur la console de debug du simulateur"]], 'ref'))
+A(chapter('D', 'Le SDK mc', "Toutes les fonctions du SDK bas niveau et tous leurs paramètres (mc.h).", 4))
+from mc_reference import reference
+A(reference(h2, box, listing))
 A(h3('Le fichier project.txt'))
 A(table(['Réglage', 'Contenu', 'Noms créés pour le programme'], [
   [c('library = mc'), "choisit le SDK mc (par défaut : easy)", ''],
