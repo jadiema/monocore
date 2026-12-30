@@ -494,11 +494,12 @@ ROM ready: /home/.../monocore/manual/examples/01_hello/build/hello.mnc</pre></di
 <span class="ln"> 18</span>    camera = camera + speed;
 <span class="ln"> 19</span>    scroll_layer(<span class="c-num">1</span>, camera, <span class="c-num">0</span>);    <span class="c-com">// the map is 1024 pixels wide and wraps around</span>
 <span class="ln"> 20</span> 
-<span class="ln"> 21</span>    sprite(<span class="c-num">0</span>, <span class="c-num">152</span>, y, <span class="c-num">0</span>);
-<span class="ln"> 22</span>    print(<span class="c-num">2</span>, <span class="c-num">28</span>, <span class="c-str">"VITESSE :"</span>);
-<span class="ln"> 23</span>    print_num(<span class="c-num">12</span>, <span class="c-num">28</span>, speed, <span class="c-num">2</span>, <span class="c-num">2</span>);
-<span class="ln"> 24</span>  }
-<span class="ln"> 25</span>}</pre></div>
+<span class="ln"> 21</span>    flip_sprite(<span class="c-num">0</span>, speed &lt; <span class="c-num">0</span>, <span class="c-num">0</span>);         <span class="c-com">// going backwards: the ship turns round</span>
+<span class="ln"> 22</span>    sprite(<span class="c-num">0</span>, <span class="c-num">152</span>, y, <span class="c-num">0</span>);
+<span class="ln"> 23</span>    print(<span class="c-num">2</span>, <span class="c-num">28</span>, <span class="c-str">"VITESSE :"</span>);
+<span class="ln"> 24</span>    print_num(<span class="c-num">12</span>, <span class="c-num">28</span>, speed, <span class="c-num">2</span>, <span class="c-num">2</span>);
+<span class="ln"> 25</span>  }
+<span class="ln"> 26</span>}</pre></div>
 <figure class="tv"><div class="bezel"><img src="images/screen_06.png"></div><figcaption>Le paysage de 1024 pixels défile derrière le vaisseau.</figcaption></figure>
 <p><code>scroll_layer(1, x, y)</code> (« faire défiler le plan 1 ») indique quel point du décor apparaît dans le coin en haut à gauche de l'écran. En augmentant <code>x</code> à chaque image, le décor glisse vers la gauche : on a l'impression d'avancer vers la droite.</p>
 <div class="box know"><div class="box-t">Le saviez-vous ?</div><p>Les jeux des années 80 donnaient de la profondeur en faisant défiler plusieurs décors à des vitesses différentes : le lointain lentement, ce qui est proche vite. C'est la <b>parallaxe</b>, comme par la fenêtre d'un train.</p></div>

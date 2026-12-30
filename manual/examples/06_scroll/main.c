@@ -18,6 +18,7 @@ int main(void) {
     camera = camera + speed;
     scroll_layer(1, camera, 0);    // the map is 1024 pixels wide and wraps around
 
+    flip_sprite(0, speed < 0, 0);         // going backwards: the ship turns round
     sprite(0, 152, y, 0);
     print(2, 28, "VITESSE :");
     print_num(12, 28, speed, 2, 2);
