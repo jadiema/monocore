@@ -81,6 +81,8 @@
       this.regs = new Int32Array(32);
       this.onDebug = null;      // callback(char)
       this.onError = null;      // callback(message)
+      // debugger (sim/debug.js): addresses (Set) where execUntil() returns before the instruction, with hit = true
+      this.stops = null; this.hit = false;
       this.loadRom(romBytes);
     }
 
@@ -609,7 +611,15 @@
     }
 
     // ---------------------------------------------------------------- frame loop
+    // A frame is cut into steps (frameBegin, lineBegin, sliceEnd, sliceDone, lineEnd, frameEnd) so that
+    // the debugger (sim/debug.js) can stop anywhere inside it and go on with exactly the same result.
     runFrame() {
+      const f = this.frameBegin();
+      for (let line = 0; line < f.total; line++) this.runUntil(this.lineBegin(f, line));
+      return this.frameEnd(f);
+    }
+
+    frameBegin() {
       const w = this.gpuDV.getUint32(4, true), h = this.gpuDV.getUint32(8, true);
       const il = ((this.gpuDV.getUint32(0, true) >>> 10) & 1) === 1;
       // field lines: progressive 192..288 (0: 240); interlaced SCREEN_H / 2 in 192..256 (0: 480 lines)
@@ -628,29 +638,35 @@
       const startCycles = this.cycles;
       this.stats.busy = 0;
       const startInstr = this.instret;
-      for (let line = 0; line < total; line++) {
-        this.vcount = line;
-        if (line === 0) {
-          this.inVblank = false;
-          this.sprOverflowCur = false; this.sprPeakCur = 0;
-        }
-        if (line === F) {
-          this.inVblank = true;
-          this.sprOverflow = this.sprOverflowCur; this.sprPeak = this.sprPeakCur;
-          this.frame = (this.frame + 1) >>> 0;
-          this.irqStatus |= 1; this.brk = true;
-        }
-        if (line === this.gpuDV.getUint32(0x10, true)) { this.irqStatus |= 2; }
-        if (line < F) this.renderLine(il ? 2 * line + this.field : line);
-        this.cycleAcc += cpl;
-        const target = Math.round(startCycles + this.cycleAcc); // integer cycle counts
-        this.runUntil(target);
+      return { F, il, total, cpl, startCycles, startInstr };
+    }
+
+    // events and picture of a line; returns the cycle at which the line ends
+    lineBegin(f, line) {
+      const F = f.F;
+      this.vcount = line;
+      if (line === 0) {
+        this.inVblank = false;
+        this.sprOverflowCur = false; this.sprPeakCur = 0;
       }
+      if (line === F) {
+        this.inVblank = true;
+        this.sprOverflow = this.sprOverflowCur; this.sprPeak = this.sprPeakCur;
+        this.frame = (this.frame + 1) >>> 0;
+        this.irqStatus |= 1; this.brk = true;
+      }
+      if (line === this.gpuDV.getUint32(0x10, true)) { this.irqStatus |= 2; }
+      if (line < F) this.renderLine(f.il ? 2 * line + this.field : line);
+      this.cycleAcc += f.cpl;
+      return Math.round(f.startCycles + this.cycleAcc); // integer cycle counts
+    }
+
+    frameEnd(f) {
       this.present();
-      this.cycleAcc -= cpl * total;
-      const fc = cpl * total;
+      const fc = f.cpl * f.total;
+      this.cycleAcc -= fc;
       this.stats.load = Math.min(1, this.stats.busy / fc);
-      this.stats.instr = this.instret - startInstr;
+      this.stats.instr = this.instret - f.startInstr;
       return this.audioN;
     }
 
@@ -721,21 +737,33 @@
     // run CPU (and timers) until absolute cycle target
     runUntil(target) {
       while (this.cycles < target && !this.halted) {
-        // next timer event
-        let stop = Math.min(target, this.nextSample);   // sound samples are mixed at their exact cycle
-        for (const t of this.timers) if (t.on && t.reload > 0) stop = Math.min(stop, this.cycles + Math.max(1, Math.ceil(t.count)));
         const before = this.cycles;
-        this.execUntil(stop);
-        const spent = this.cycles - before;
-        this.catchUpSamples();
-        for (const t of this.timers) {
-          if (!t.on || t.reload <= 0) continue;
-          t.count -= spent;
-          let n = 0;
-          while (t.count <= 0) { t.count += t.reload; n++; }
-          if (n) { this.irqStatus |= (t === this.timers[0]) ? 4 : 8; }
-        }
+        this.execUntil(this.sliceEnd(target));
+        this.sliceDone(before);
       }
+      this.lineEnd(target);
+    }
+
+    // the CPU runs up to the next timer event or sound sample, then these are handled
+    sliceEnd(target) {
+      let stop = Math.min(target, this.nextSample);   // sound samples are mixed at their exact cycle
+      for (const t of this.timers) if (t.on && t.reload > 0) stop = Math.min(stop, this.cycles + Math.max(1, Math.ceil(t.count)));
+      return stop;
+    }
+
+    sliceDone(before) {
+      const spent = this.cycles - before;
+      this.catchUpSamples();
+      for (const t of this.timers) {
+        if (!t.on || t.reload <= 0) continue;
+        t.count -= spent;
+        let n = 0;
+        while (t.count <= 0) { t.count += t.reload; n++; }
+        if (n) { this.irqStatus |= (t === this.timers[0]) ? 4 : 8; }
+      }
+    }
+
+    lineEnd(target) {
       if (this.halted && this.cycles < target) this.cycles = target;
       this.catchUpSamples();
     }
@@ -759,7 +787,7 @@
     }
 
     execUntil(stop) {
-      const x = this.regs;
+      const x = this.regs, stops = this.stops;
       while (this.cycles < stop && !this.halted) {
         const irq = this.irqLine();
         if (irq && (this.mie & 0x800)) {
@@ -773,6 +801,7 @@
         const rom32 = this.rom32, romSize = this.romSize, wram32 = this.wram32;
         let n = 0;
         while (cyc < stop) {
+          if (stops !== null && stops.has(pc)) { this.hit = true; break; }
           let ins;
           if (pc < romSize) ins = rom32[pc >>> 2];
           else if (pc >= WRAM_BASE && pc < WRAM_BASE + WRAM_SIZE) ins = wram32[(pc - WRAM_BASE) >>> 2];
@@ -928,6 +957,7 @@
         }
         if (n >= 0) { this.pc = pc; this.instret += n; this.stats.busy += cyc - busyStart; this.cycles = cyc; }
         else this.cycles = cyc;
+        if (this.hit) return;
       }
     }
 
@@ -968,6 +998,7 @@
   Monocore.CPU_HZ = CPU_HZ;
   Monocore.AUDIO_HZ = AUDIO_HZ;
   Monocore.FPS = FPS;
+  Monocore.crc32 = crc32;
   Monocore.lang = 'fr';     // language of the messages: 'fr' or 'en'
 
   root.Monocore = Monocore;

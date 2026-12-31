@@ -619,6 +619,16 @@ A(listing(source('14_asm_registers', 'main.S'), '14_asm_registers/main.S', lang=
 A(screen('screen_14_registers.png', "show_regs affiche les registres en hexadécimal : s0 contient 37, c'est-à-dire 55.", True))
 A(p("<code>add s0, s0, s1</code> se lit « <code>s0</code> reçoit <code>s0</code> plus <code>s1</code> » : la destination vient toujours en premier. <code>addi</code> ajoute un nombre écrit dans l'instruction (de -2048 à 2047). <code>ble s1, t0, again</code> (<i>branch if less or equal</i>) saute à <code>again</code> si <code>s1</code> est inférieur ou égal à <code>t0</code> ; sinon le processeur passe simplement à la ligne suivante."))
 A(p("<code>show_regs 8</code> n'est pas une instruction du processeur, mais un outil de la bibliothèque : il écrit les registres à partir de la ligne 8 du texte, sur 11 lignes, <b>sans en modifier aucun</b>. Glissez-le n'importe où pour voir ce que fait votre programme. Les valeurs sont en hexadécimal (base 16) : <code>37</code> vaut 3 x 16 + 7 = 55, et <code>0000000B</code>, dans <code>s1</code>, vaut 11, le premier nombre refusé par la boucle. Remarquez <code>t0</code> : nous y avions mis 10, et les appels à <code>print</code> l'ont effacé. <code>pc</code> (<i>program counter</i>) est l'adresse où en est le programme."))
+A(h2('Voir tourner le programme'))
+A(p("Mieux encore que <code>show_regs</code> : le simulateur peut <b>arrêter le temps</b>. Choisissez « Assembleur : les registres » dans la liste des ROM, puis cliquez sur <b>Pas à pas</b>. Le programme s'arrête à la première instruction de <code>main</code>."))
+A(ul(["<b>Pas</b> (F7) exécute une seule instruction. Ce qui vient de changer, registre ou mémoire, passe en vert.",
+      "<b>Dérouler</b> enchaîne les pas tout seul, à la vitesse choisie. <b>Pleine vitesse</b> (F10) fait tourner le programme normalement ; le même bouton l'arrête.",
+      "<b>Pas, sans entrer</b> (F8) exécute d'un coup la fonction appelée ; <b>Sortir</b> (Maj+F8) va jusqu'au <code>ret</code> de la fonction en cours. Les fonctions de <code>easy</code> sont toujours faites d'un coup, sauf si vous cochez <b>entrer dans la bibliothèque</b>.",
+      "Un clic dans la marge, à gauche d'une adresse, pose un <b>point d'arrêt</b> : le programme s'arrêtera là.",
+      "Sous le programme, la <b>mémoire</b> : vos variables par leur nom, puis les octets. La vue suit chaque lecture (cadre bleu) et chaque écriture (cadre rouge). Choisissez « Pile (sp) » pour voir travailler <code>push</code> et <code>pop</code>."]))
+A('<figure class="simshot"><img src="images/debugger.png"><figcaption>La boucle, arrêtée avant une addition : la phrase du haut dit ce que l\'instruction surlignée va faire, avec les vraies valeurs.</figcaption></figure>')
+A(p("À gauche se trouve ce que le processeur exécute vraiment, à droite la ligne que vous avez écrite. On y voit que <code>call print</code> ou <code>la a2, text</code> font deux instructions : une adresse de 32 bits ne tient pas dans une seule."))
+A(box('tip', 'Pour vos propres programmes', p("<code>build.py</code> écrit deux fichiers dans <code>build</code> : la ROM <code>.mnc</code>, et un fichier <code>.dbg</code> qui contient vos étiquettes et votre source. Avec <b>Charger une ROM…</b>, sélectionnez les deux ensemble. Sans le <code>.dbg</code>, tout fonctionne, mais sans les noms. Cela marche aussi avec un programme en C : on découvre ce que clang en a fait.")))
 A(h2('Décider'))
 A(p("Il n'y a ni <code>if</code>, ni <code>else</code>, ni <code>while</code> : seulement des sauts. L'astuce est de sauter <b>par-dessus</b> ce qu'on ne veut pas faire, donc de tester la condition contraire :"))
 A(table(['En C', 'En assembleur'], [
@@ -852,6 +862,7 @@ A(h3('Les outils du SDK'))
 A(table(['Écriture', 'Rôle'], [
   [c('push ra, s0') + ' · ' + c('pop ra, s0'), "sauve des registres sur la pile · les reprend (même liste, même ordre)"],
   [c('show_regs row'), "affiche tous les registres en hexadécimal sur 11 lignes de texte, à partir de la ligne <code>row</code>, sans en modifier aucun (bibliothèque <code>easy</code>)"],
+  ["bouton " + '<b>Pas à pas</b>', "dans le simulateur : F7 un pas, F8 un pas sans entrer dans la fonction, Maj+F8 sortir de la fonction, F10 pleine vitesse ou arrêt ; charger le <code>.dbg</code> avec le <code>.mnc</code> (chapitre 14)"],
   [c('PAD_…') + ' · ' + c('NOTE_…'), "les boutons et les notes de l'annexe A"],
   ["registres du matériel", "les noms de l'annexe B désignent ici des adresses : <code>li t0, SCREEN_W</code> puis <code>sw t1, 0(t0)</code>. Champs des structures : <code>SPRITE_X</code>, <code>PSG_FREQ</code>… (<code>sdk/monocore.inc</code>)"],
   ["fichiers de " + c('project.txt'), "une planche est un nombre (<code>li a3, sheet + 1</code>) ; un décor ou un son, une adresse (<code>la a1, boom</code>)"]], 'ref'))

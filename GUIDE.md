@@ -193,6 +193,22 @@ message:
 
 Toutes les fonctions de `easy` s'appellent avec leurs paramètres dans `a0`, `a1`, `a2`… Les boutons, les notes, les registres du matériel (`sdk/easy.inc`, `sdk/monocore.inc`) et les noms de `project.txt` sont connus d'office. `push` et `pop` sauvent des registres sur la pile, et `show_regs 8` affiche tous les registres à l'écran sans en modifier aucun. Les chapitres 14 et 15 du manuel du programmeur sont une initiation, avec un casse-briques complet (`manual/examples/15_asm_bricks`).
 
+### Pas à pas
+
+Le bouton **Pas à pas** du simulateur arrête la console et montre le programme, les registres et la mémoire. Une phrase explique l'instruction à venir, avec les valeurs du moment.
+
+| Commande | Effet |
+|---|---|
+| Depuis le début | reset, puis arrêt à la première instruction de `main` |
+| Pas (F7) | une instruction ; les fonctions de la bibliothèque sont faites d'un coup, sauf si « entrer dans la bibliothèque » est coché |
+| Pas, sans entrer (F8) | une instruction ; toute fonction appelée est faite d'un coup |
+| Sortir (Maj+F8) | jusqu'à la fin de la fonction en cours |
+| +1 image | jusqu'à la fin de l'image en cours |
+| Dérouler | des pas automatiques, de 1 à 2000 par seconde |
+| Pleine vitesse / Arrêter (F10) | marche normale, jusqu'à un point d'arrêt (clic dans la marge) ou jusqu'à Arrêter |
+
+`build.py` écrit, à côté de la ROM, un fichier `build/<nom>.dbg` avec les étiquettes et le source du programme : charge les deux ensemble (« Charger une ROM… » accepte plusieurs fichiers, le glisser-déposer aussi). Il marche en C comme en assembleur. Il contient ton source : ne le distribue pas avec la ROM si tu veux garder celui-ci pour toi. La liste des ROM intégrées contient quatre exemples en assembleur prêts à dérouler.
+
 ## 9. Sur le MiSTer
 
 Copie le core dans `_Console` et tes fichiers `.mnc` dans `games/MONOCORE` sur la carte SD du MiSTer, lance le core MONOCORE-1, puis choisis la ROM dans le menu OSD (F12 → Charger une ROM). Le framework MiSTer charge la ROM en SDRAM ; le bitstream ne change pas.

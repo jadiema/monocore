@@ -29,6 +29,9 @@ C file of the program includes by itself; assembly files include build/assets.in
 with the constants of easy.h (easy.inc) or, with mc, of monocore.h only (monocore.inc).
 With easy, init() loads the sprite sheets and the first map, each with its own colour palette in the
 order of project.txt (sheets, then maps; 8 at most).
+
+Next to the ROM, build/<name>.dbg holds the labels and the source lines of the program for the
+simulator's debugger (load both files at once); it holds the sources too, and the ROM does not need it.
 """
 import os, struct, subprocess, sys, wave, shutil
 
@@ -174,7 +177,8 @@ open('build/assets.inc', 'w').write('\n'.join(adecl) + '\n')
 open('build/data.S', 'w').write('\n'.join(asm) + '\n')
 open('build/assets.h', 'w').write('\n'.join(decl) + '\n')
 AFLAGS = PCFLAGS + ['-include', os.path.abspath('build/assets.inc'), '-x', 'assembler-with-cpp']
-PCFLAGS += ['-include', os.path.abspath('build/assets.h')]
+PCFLAGS += ['-include', os.path.abspath('build/assets.h'), '-gline-tables-only']   # for the .dbg file (the optimizer may choose slightly differently in a big C file)
+AFLAGS += ['-g']
 
 # ---------------------------------------------------------------- compilation
 objs = []
@@ -193,6 +197,7 @@ else:
         if not os.path.exists(os.path.join(SDK, m + '.c')): fail('SDK module %s not found' % m)
         cc(os.path.join(SDK, m + '.c'), 'build/sdk_%s.o' % m, CFLAGS)
 cc('build/data.S', 'build/data.o', ARCH)
+sdk_objs = len(objs)
 for s in sources:
     cc(s, 'build/%s.o' % ident(s), AFLAGS if is_asm(s) else PCFLAGS)
 open('build/link.txt', 'w').write('\n'.join(os.path.abspath(o) for o in objs) + '\n')   # for tools/mkatelier.py
@@ -200,4 +205,8 @@ run([LD, '-T', os.path.join(SDK, 'link.ld')] + objs + ['-o', 'build/%s.elf' % na
 run([OBJCOPY, '-O', 'binary', 'build/%s.elf' % name, 'build/%s.bin' % name])
 run([sys.executable, os.path.join(SDK, 'mkrom.py'), 'build/%s.bin' % name, 'build/%s.mnc' % name, title, conf.get('origin', 'MONOCORE-1'),
      conf.get('rotation', '0'), conf.get('dip', '0')])   # rotation 0-3 (x 90 degrees), DIP switches by default
+debug = 'build/%s.dbg' % name
+if os.path.exists(debug): os.remove(debug)      # never one of an older ROM
+if subprocess.run([sys.executable, os.path.join(TOOLS, 'dbginfo.py'), 'build/%s.elf' % name, 'build/%s.mnc' % name, debug] + objs[sdk_objs:]).returncode:
+    print('warning: no .dbg file (labels and sources in the debugger); the ROM is complete')
 print('ROM ready: ' + os.path.join(os.getcwd(), 'build', name + '.mnc'))

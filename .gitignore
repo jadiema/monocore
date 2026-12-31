@@ -18,6 +18,14 @@
 !examples/cascade/build/cascade.mnc
 !examples/defender/build/defender.mnc
 !examples/solfege/build/solfege.mnc
+!manual/examples/14_asm_hello/build/asm_hello.mnc
+!manual/examples/14_asm_hello/build/asm_hello.dbg
+!manual/examples/14_asm_registers/build/asm_registers.mnc
+!manual/examples/14_asm_registers/build/asm_registers.dbg
+!manual/examples/14_asm_sprite/build/asm_sprite.mnc
+!manual/examples/14_asm_sprite/build/asm_sprite.dbg
+!manual/examples/15_asm_bricks/build/bricks.mnc
+!manual/examples/15_asm_bricks/build/bricks.dbg
 *.o
 *.elf
 __pycache__/

@@ -199,6 +199,73 @@ kbd {
 }
 .console .err { color: var(--bad); }
 
+/* debugger: opened with its button, it takes the wide column and the screen the narrow one */
+.debugger { display: none; min-width: 0; }
+body.debugging .wrap { max-width: 1760px; }
+body.debugging .debugger { display: block; }
+body.debugging .bench { grid-template-columns: minmax(280px, 25%) minmax(0, 1fr); align-items: start; }
+body.debugging .instruments { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+body.debugging .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.debugging .keys section.sys .keymap { grid-template-columns: auto 1fr; }
+@media (max-width: 920px) { body.debugging .bench { grid-template-columns: minmax(0, 1fr); } body.debugging .keys, body.debugging .nvbar { display: none; } }
+#romSelect { max-width: 100%; min-width: 0; }
+.debugger .transport { margin-top: 0; }
+.debugger .btn { padding: 7px 10px; font-size: 12px; }
+.debugger .btn small { font: 500 11px var(--f-mono); opacity: .75; text-transform: none; }
+.debugger select.btn { text-transform: none; }
+.dbg-explain { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--pad); background: var(--board-2); border-radius: 0 6px 6px 0; min-height: 66px; }
+.dbg-explain b { display: block; font: 500 14px var(--f-mono); color: var(--pad); white-space: pre-wrap; }
+.dbg-explain span { overflow-wrap: anywhere; }
+.dbg-main { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 12px; align-items: start; }
+@media (max-width: 1160px) { .dbg-main { grid-template-columns: minmax(0, 1fr); } }
+.debugger .panel { padding: 10px 12px; margin-bottom: 12px; }
+.dbg-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.dbg-bar h2 { margin: 0; }
+.dbg-bar input[type="text"], .dbg-bar select { font: 500 12px var(--f-mono); color: var(--silk); background: var(--glass); border: 1px solid var(--trace); border-radius: 4px; padding: 4px 6px; max-width: 190px; }
+.dbg-bar label { display: inline-flex; gap: 5px; align-items: center; color: var(--silk-dim); }
+.dbg-code, .dbg-mem { font: 12px/19px var(--f-mono); background: var(--glass); border-radius: 4px; padding: 6px 0; overflow-x: auto; }
+.dbg-code { height: 582px; overflow-y: hidden; }
+.dbg-row { display: grid; grid-template-columns: 20px 54px 68px 178px minmax(200px, 1fr); white-space: pre; min-width: max-content; }
+.dbg-row > :first-child { cursor: pointer; text-align: center; color: transparent; }
+.dbg-row > :first-child:hover { color: color-mix(in srgb, var(--bad) 50%, transparent); }
+.dbg-row.bp > :first-child { color: var(--bad); }
+.dbg-row .ad, .dbg-row .co { color: var(--silk-dim); }
+.dbg-row .co { opacity: .6; }
+.dbg-row .in b { color: #8fd0ff; font-weight: 500; }
+.dbg-row .sr { color: #cfe3f1; padding-right: 12px; }
+.dbg-row .sr i { color: var(--silk-dim); font-style: normal; display: inline-block; width: 26px; text-align: right; margin-right: 10px; opacity: .7; }
+.dbg-row .sr em { color: var(--ok); font-style: normal; opacity: .8; }
+.dbg-row.pc { background: color-mix(in srgb, var(--pad) 26%, transparent); box-shadow: inset 3px 0 0 var(--pad); }
+.dbg-row.lib .in, .dbg-row.lib .in b { color: var(--silk-dim); }
+.dbg-label { padding-left: 142px; color: var(--pad); white-space: pre; }
+@media (max-width: 1400px) { .dbg-row { grid-template-columns: 20px 54px 172px minmax(200px, 1fr); } .dbg-row .co { display: none; } .dbg-label { padding-left: 74px; } }
+.dbg-regs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; font: 12px/19px var(--f-mono); }
+.dbg-regs h3 { font: 500 11px/1.3 var(--f-body); color: var(--silk-dim); margin: 6px 0 2px; }
+.dbg-regs div > div { display: flex; gap: 6px; border-radius: 3px; padding: 0 3px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.dbg-regs div > div:hover { background: var(--trace); }
+.dbg-regs b { width: 30px; color: var(--pad); font-weight: 500; }
+.dbg-regs i { font-style: normal; color: var(--silk-dim); }
+.dbg-regs u { text-decoration: none; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dbg-regs .ch { background: color-mix(in srgb, var(--ok) 28%, transparent); }
+.dbg-regs .ch i, .dbg-regs .ch u { color: #fff; }
+.dbg-facts { font: 12px/1.6 var(--f-mono); color: var(--silk-dim); margin: 8px 0 0; }
+.dbg-mem { padding: 6px 10px; white-space: pre; }
+.dbg-mem .ad { color: var(--silk-dim); }
+.dbg-mem .z { color: color-mix(in srgb, var(--silk-dim) 55%, transparent); }
+.dbg-mem .ch { background: color-mix(in srgb, var(--ok) 35%, transparent); color: #fff; }
+.dbg-mem .rd { outline: 1px solid #8fd0ff; }
+.dbg-mem .wr { outline: 1px solid var(--bad); }
+.dbg-mem .sp { box-shadow: inset 0 -2px 0 var(--pad); }
+.dbg-mem .nm { color: var(--pad); }
+.dbg-vars { font: 12px/19px var(--f-mono); max-height: 180px; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 16px; margin-bottom: 8px; }
+.dbg-vars div { display: flex; gap: 8px; cursor: pointer; padding: 0 3px; border-radius: 3px; min-width: 0; }
+.dbg-vars div:hover { background: var(--trace); }
+.dbg-vars b { color: var(--pad); font-weight: 500; }
+.dbg-vars i { font-style: normal; color: var(--silk-dim); }
+.dbg-vars u { text-decoration: none; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dbg-vars .ch { background: color-mix(in srgb, var(--ok) 28%, transparent); }
+.dbg-hint { font-size: 13px; color: var(--silk-dim); margin: 8px 0 0; }
+
 /* documents */
 .doc { max-width: 860px; margin: 26px auto 0; }
 .doc h1 { font: 700 30px/1.15 var(--f-display); letter-spacing: .02em; text-wrap: balance; margin: 0 0 6px; }
@@ -268,6 +335,7 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
           <div class="transport">
             <button class="btn" id="pauseBtn" aria-pressed="false">Pause</button>
             <button class="btn" id="resetBtn" data-i18n="reset">Reset</button>
+            <button class="btn" id="debugBtn" aria-pressed="false" data-i18n="debugger" data-i18n-title="debuggerTitle">Pas à pas</button>
             <button class="btn" id="muteBtn" aria-pressed="false">Couper le son</button>
             <button class="btn" id="aspectBtn" aria-pressed="false" data-i18n="square">Pixels carrés</button>
             <button class="btn" id="wideBtn" aria-pressed="false" data-i18n-title="wideTitle" title="L'image étirée en 16:9, comme une MiSTer en plein écran sur un écran 16:9">16:9</button>
@@ -278,6 +346,10 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
               <option value="aube" data-i18n="optAube">AUBE (démarrage)</option>
               <option value="test" data-i18n="optTest">ROM de test</option>
               <option value="hello" data-i18n="optHello">Exemple « Bonjour »</option>
+              <option value="asm_hello" data-i18n="optAsmHello">ASM : BONJOUR</option>
+              <option value="asm_registers" data-i18n="optAsmRegisters">ASM : les registres</option>
+              <option value="asm_sprite" data-i18n="optAsmSprite">ASM : le vaisseau</option>
+              <option value="bricks" data-i18n="optBricks">ASM : CASSE-BRIQUES</option>
               <option value="tracker" data-i18n="optTracker">MONOTRACKER (musique, clavier)</option>
               <option value="pixel" data-i18n="optPixel">MONOPIXEL (graphismes, souris)</option>
               <option value="sfx" data-i18n="optSfx">MONOSFX (bruitages, souris)</option>
@@ -289,7 +361,7 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
               <option value="solfege" data-i18n="optSolfege">SOLFEGE (lire les notes, clavier MIDI)</option>
             </select>
             <label class="btn primary" for="romFile" data-i18n="loadRom">Charger une ROM…</label>
-            <input type="file" id="romFile" accept=".mnc,.bin" hidden>
+            <input type="file" id="romFile" accept=".mnc,.bin,.dbg" multiple hidden>
           </div>
           <p class="drop-hint"><span data-i18n-html="dropHint">Tu peux aussi glisser un fichier <code>.mnc</code> sur l'écran.</span> <span class="romname" id="romName"></span></p>
           <div class="transport nvbar crtbar">
@@ -382,6 +454,52 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
           </div>
         </div>
 
+        <section class="debugger" id="debugger" aria-label="Pas à pas" data-i18n-aria="debugger">
+          <div class="transport">
+            <button class="btn" id="dbgRestart" data-i18n="dbgRestart" data-i18n-title="dbgRestartTitle"></button>
+            <button class="btn primary" id="dbgStep" data-i18n-html="dbgStep" data-i18n-title="dbgStepTitle"></button>
+            <button class="btn" id="dbgOver" data-i18n-html="dbgOver" data-i18n-title="dbgOverTitle"></button>
+            <button class="btn" id="dbgOut" data-i18n-html="dbgOut" data-i18n-title="dbgOutTitle"></button>
+            <button class="btn" id="dbgFrame" data-i18n="dbgFrame" data-i18n-title="dbgFrameTitle"></button>
+            <button class="btn" id="dbgAuto" aria-pressed="false" data-i18n="dbgAuto" data-i18n-title="dbgAutoTitle"></button>
+            <select class="btn" id="dbgRate" data-i18n-aria="dbgRate" data-i18n-title="dbgRate"></select>
+            <button class="btn" id="dbgRun" data-i18n-title="dbgRunTitle"></button>
+            <span class="spacer"></span>
+            <span class="pill ok" id="dbgPill"></span>
+          </div>
+          <div class="dbg-explain" aria-live="polite"><b id="dbgInstr"></b><span id="dbgText"></span></div>
+          <div class="dbg-main">
+            <div class="panel">
+              <div class="dbg-bar">
+                <h2 data-i18n="dbgProgram"></h2>
+                <button class="btn" id="dbgHere" data-i18n="dbgHere"></button>
+                <select id="dbgGoto" data-i18n-aria="dbgGoto"></select>
+                <label><input type="checkbox" id="dbgLibrary"> <span data-i18n="dbgLibrary"></span></label>
+              </div>
+              <div class="dbg-code" id="dbgCode"></div>
+              <p class="dbg-hint" id="dbgHint"></p>
+            </div>
+            <div class="panel">
+              <div class="dbg-bar"><h2 data-i18n="dbgRegs"></h2></div>
+              <div class="dbg-regs" id="dbgRegs"></div>
+              <p class="dbg-facts" id="dbgFacts"></p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="dbg-bar">
+              <h2 data-i18n="dbgMem"></h2>
+              <select id="dbgRegion" data-i18n-aria="dbgMem"></select>
+              <input type="text" id="dbgAddr" list="dbgNames" spellcheck="false" autocomplete="off" data-i18n-aria="dbgAddr" data-i18n-title="dbgAddr" placeholder="0x10000000">
+              <datalist id="dbgNames"></datalist>
+              <button class="btn" id="dbgUp" data-i18n-aria="dbgUp">▲</button><button class="btn" id="dbgDown" data-i18n-aria="dbgDown">▼</button>
+              <label><input type="checkbox" id="dbgFollow" checked> <span data-i18n="dbgFollow"></span></label>
+            </div>
+            <div class="dbg-vars" id="dbgVars"></div>
+            <div class="dbg-mem" id="dbgMem"></div>
+            <p class="dbg-hint" data-i18n="dbgLegend"></p>
+          </div>
+        </section>
+
         <aside class="instruments" aria-label="Moniteur matériel" data-i18n-aria="monitor">
           <div class="panel">
             <h2><span data-i18n="cpu">Processeur RV32IM · 50 MHz</span> <span class="pill ok" id="runPill">Prêt</span></h2>
@@ -445,9 +563,14 @@ var kbdPadToo = false;   // keys to the console keyboard AND to the pad (the ate
 __CORE_JS__
 </script>
 <script>
+__DEBUG_JS__
+</script>
+<script>
 (function () {
   'use strict';
   const ROMS = __ROMS_JSON__;
+  const ROM_INFO = __ROM_INFO_JSON__;         // .dbg files of the built-in assembly examples
+  const HARDWARE = __HARDWARE_JSON__;         // address -> register name (sdk/monocore.h)
   const $ = (id) => document.getElementById(id);
 
   // ---------------------------------------------------------------- languages
@@ -584,6 +707,47 @@ __CORE_JS__
     sprLine: ['Sprites sur la ligne la plus chargée', 'Sprites on the busiest line'],
     sound: ['Son · 48 kHz stéréo', 'Sound · 48 kHz stereo'], pcm: ['Voix PCM', 'PCM voices'], psg: ['Canaux PSG', 'PSG channels'],
     debug: ['Console de debug', 'Debug console'],
+    optAsmHello: ['Assembleur : BONJOUR', 'Assembly: BONJOUR'], optAsmRegisters: ['Assembleur : les registres', 'Assembly: the registers'],
+    optAsmSprite: ['Assembleur : le vaisseau', 'Assembly: the ship'], optBricks: ['Assembleur : CASSE-BRIQUES', 'Assembly: brick breaker'],
+    debugger: ['Pas à pas', 'Step by step'],
+    debuggerTitle: ['Dérouler le programme instruction par instruction, avec les registres et la mémoire', 'Run the program one instruction at a time, with the registers and the memory'],
+    dbgRestart: ['Depuis le début', 'From the start'],
+    dbgRestartTitle: ['Remet la console à zéro et s\'arrête à la première instruction de main', 'Resets the console and stops at the first instruction of main'],
+    dbgStep: ['Pas <small>F7</small>', 'Step <small>F7</small>'],
+    dbgStepTitle: ['Exécute une instruction. Un call vers la bibliothèque est fait d\'un coup, sauf si la case « entrer dans la bibliothèque » est cochée', 'Runs one instruction. A call to the library is run at once, unless “enter the library” is ticked'],
+    dbgOver: ['Pas, sans entrer <small>F8</small>', 'Step over <small>F8</small>'],
+    dbgOverTitle: ['Comme Pas, mais toute fonction appelée est exécutée d\'un coup', 'Like Step, but any function called is run at once'],
+    dbgOut: ['Sortir <small>Maj+F8</small>', 'Step out <small>Shift+F8</small>'],
+    dbgOutTitle: ['Continue jusqu\'à la fin de la fonction en cours', 'Goes on to the end of the current function'],
+    dbgFrame: ['+1 image', '+1 frame'], dbgFrameTitle: ['Continue jusqu\'à la fin de l\'image en cours', 'Goes on to the end of the current frame'],
+    dbgAuto: ['Dérouler', 'Play slowly'], dbgAutoTitle: ['Enchaîne les pas tout seul, à la vitesse choisie', 'Chains the steps by itself, at the chosen speed'],
+    dbgRate: ['Vitesse du déroulement', 'Playing speed'], dbgPerSec: ['%1 pas / s', '%1 steps / s'],
+    dbgGo: ['Pleine vitesse <small>F10</small>', 'Full speed <small>F10</small>'], dbgStop: ['Arrêter <small>F10</small>', 'Stop <small>F10</small>'],
+    dbgRunTitle: ['Fait tourner le programme normalement, jusqu\'à un point d\'arrêt ou jusqu\'à Arrêter', 'Runs the program normally, up to a breakpoint or until Stop'],
+    dbgProgram: ['Programme', 'Program'], dbgHere: ['Voir pc', 'Show pc'], dbgGoto: ['Aller à…', 'Go to…'],
+    dbgMine: ['Mon programme', 'My program'], dbgSdk: ['Bibliothèque', 'Library'],
+    dbgLibrary: ['entrer dans la bibliothèque', 'enter the library'],
+    dbgRegs: ['Registres', 'Registers'], dbgMem: ['Mémoire', 'Memory'],
+    dbgSpecial: ['Rôles particuliers', 'Special roles'], dbgArgs: ['a : paramètres, résultat', 'a: parameters, result'],
+    dbgTemps: ['t : temporaires', 't: temporary'], dbgSaved: ['s : gardés par les fonctions', 's: kept by functions'],
+    dbgFacts: ['image %1, ligne %2 sur %3%4', 'frame %1, line %2 of %3%4'], dbgBlank: [' (retour d\'image)', ' (vertical blank)'],
+    dbgCount: ['%1 instructions depuis le reset', '%1 instructions since the reset'],
+    dbgAddr: ['Adresse (0x…) ou nom d\'une étiquette', 'Address (0x…) or name of a label'],
+    dbgUp: ['Adresses plus basses', 'Lower addresses'], dbgDown: ['Adresses plus hautes', 'Higher addresses'],
+    dbgFollow: ['suivre les lectures et les écritures', 'follow reads and writes'],
+    dbgLegend: ['Fond vert : a changé depuis l\'arrêt précédent. Cadre bleu : vient d\'être lu. Cadre rouge : vient d\'être écrit. Souligné : le sommet de la pile (sp).',
+                'Green background: changed since the previous stop. Blue frame: just read. Red frame: just written. Underlined: the top of the stack (sp).'],
+    dbgHintBp: ['Clique dans la marge, à gauche d\'une adresse, pour poser un point d\'arrêt. La molette fait défiler le programme.', 'Click in the margin, left of an address, to set a breakpoint. The wheel scrolls the program.'],
+    dbgHintInfo: ['Pour voir tes étiquettes et ton source, charge aussi le fichier .dbg, à côté du .mnc dans le dossier build (tu peux choisir ou glisser les deux ensemble).',
+                  'To see your labels and your source, also load the .dbg file, next to the .mnc in the build folder (you can choose or drop both together).'],
+    dbgBadInfo: ['%1 ne correspond pas à cette ROM : recompile, puis charge les deux fichiers du même dossier build', '%1 does not match this ROM: build again, then load both files from the same build folder'],
+    dbgInfoOk: ['%1 : étiquettes et source chargés', '%1: labels and source loaded'],
+    dbgRunning: ['Le programme tourne. Arrêter (F10) pour voir où il en est.', 'The program is running. Stop (F10) to see where it is.'],
+    dbgMiddle: ['La machine est arrêtée au milieu d\'une image : clique sur « +1 image », puis sauve l\'état.', 'The machine is stopped in the middle of a frame: click “+1 frame”, then save the state.'],
+    dStopped: ['Arrêté', 'Stopped'], dBreak: ['Point d\'arrêt', 'Breakpoint'], dSlow: ['Déroulement', 'Playing'],
+    rStack: ['Pile (sp)', 'Stack (sp)'], rRam: ['RAM (variables)', 'RAM (variables)'], rRom: ['ROM (programme)', 'ROM (program)'],
+    rSprites: ['Sprites', 'Sprites'], rPalette: ['Palettes', 'Palettes'], rMaps: ['Décors (cartes)', 'Maps'], rChr: ['CHR RAM (dessins)', 'CHR RAM (pictures)'],
+    rGpu: ['Registres vidéo', 'Video registers'], rApu: ['Registres du son', 'Sound registers'], rIo: ['Manettes, timers…', 'Pads, timers…'], rNv: ['NVRAM', 'NVRAM'],
     ready: ['Prêt', 'Ready'], running: ['En marche', 'Running'], halted: ['Arrêt', 'Halted'],
     sprOk: ['Sprites OK', 'Sprites OK'], overflow: ['Débordement', 'Overflow'],
     kb: ['Ko', 'KB'],
@@ -642,6 +806,8 @@ __CORE_JS__
 
   // ---------------------------------------------------------------- machine
   let m = null, romKey = '', running = false, paused = false;
+  let dbg = null, debugging = false;            // debugger: see below the main loop
+  const breakpoints = new Set();
   function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
 
   function nvKey() { return 'monocore-nvram:' + (m ? m.header.title : ''); }
@@ -665,6 +831,9 @@ __CORE_JS__
     try {
       const nm = new Monocore(bytes);
       m = nm;
+      dbg = new MonocoreDebugger(m, null, frameDone);
+      dbg.hardware = HARDWARE;
+      breakpoints.clear();
     } catch (e) {
       log(t('romRejected') + ' (' + label + ')' + sep() + e.message + '\n', 'err');
       return;
@@ -689,6 +858,8 @@ __CORE_JS__
     if (tracker && !$('mouseMode').checked) { $('mouseMode').checked = true; autoMouse = true; }
     else if (!tracker && autoMouse) { $('mouseMode').checked = false; autoMouse = false; }
     mouseHome = true;
+    if (ROM_INFO[label]) dbg.setInfo(ROM_INFO[label]);
+    debugLoaded();
     $('songList').textContent = '';
     $('songTools').hidden = !hasSongs() && !(tracker && !pixel);
     $('bankList').textContent = '';
@@ -877,6 +1048,7 @@ __CORE_JS__
   relabel.push(showStateInfo);
   function stateSave() {
     if (!m) return;
+    if (dbg.middle) { log('— ' + t('dbgMiddle') + '\n', 'err'); return; }
     const slot = stateSlot();
     statePut(slot, { bytes: m.saveState(), frame: m.frame, date: Date.now() });
     log('— ' + fmt('stateSaved', slot, m.frame) + '\n');
@@ -884,7 +1056,8 @@ __CORE_JS__
   }
   function stateApply(bytes, what) {
     try { m.loadState(bytes); } catch (e) { log(t('stateRejected') + sep() + e.message + '\n', 'err'); return false; }
-    saveNv(); kbdRelease(); draw(); updateMonitor();
+    dbg.abort();
+    saveNv(); kbdRelease(); draw(); updateMonitor(); debugShow();
     setPill('runPill', paused ? 'warn' : 'ok', paused ? 'pause' : running ? 'running' : 'ready');
     log('— ' + what + '\n');
     return true;
@@ -926,7 +1099,8 @@ __CORE_JS__
       const b = new Uint8Array(r.result);
       if (b.length < m.nvram.length) { log(t('nvBad') + '\n', 'err'); return; }
       m.nvram.set(b.subarray(0, m.nvram.length)); m.nvDirty = true; saveNv();
-      const dip = m.dip; m.reset(); m.dip = dip;
+      const dip = m.dip; dbg.abort(); m.reset(); m.dip = dip;
+      debugLoaded();
       log('— ' + t('nvImported') + ' (' + f.name + ')\n');
       $('songList').textContent = '';
       if (hasSongs()) $('songTools').hidden = false;
@@ -1004,6 +1178,7 @@ __CORE_JS__
     ctx.imageSmoothingEnabled = false;
     ctx.save();
     ctx.setTransform(kx, 0, 0, ky, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);           // the picture is transparent (black) before the first frame
     ctx.translate(cw / 2, ch / 2);
     ctx.rotate(rot * Math.PI / 2);
     ctx.drawImage(off, -W / 2, -H / 2);
@@ -1429,6 +1604,11 @@ void main() {
     if (down) learnKey(e);
     if (e.target.closest('input, select, textarea') && e.target.id !== 'kbdMode') return;
     if ($('view-sim').hidden || e.metaKey) return;
+    if (debugging && !e.altKey && !e.ctrlKey && DEBUG_KEYS[e.code]) {
+      e.preventDefault();
+      if (down && (!e.repeat || e.code === 'F7')) DEBUG_KEYS[e.code](e.shiftKey);
+      return;
+    }
     if (e.altKey && !e.ctrlKey && /^(KeyS|KeyR|Digit[1-4])$/.test(e.code)) {   // save states
       e.preventDefault();
       if (down && !e.repeat) {
@@ -1595,32 +1775,346 @@ void main() {
   }
 
   // ---------------------------------------------------------------- main loop
-  let acc = 0, last = 0, tick = 0;
-  function step() {
+  let acc = 0, last = 0, tick = 0, audible = false;
+  function readInputs() {
     const pads = pollPads();
     m.inputs[0] = keyState[0] | pads[0] | touchBits;
     m.inputs[1] = keyState[1] | pads[1];
     m.inputs[2] = keyState[2];
     m.inputs[3] = keyState[3] | pads[2]; m.inputs[4] = keyState[4] | pads[3];
     for (let i = 0; i < 4; i++) m.analog[i] = analog[i];
-    mouseStep();
-    const n = m.runFrame();
-    pushAudio(n);
+  }
+  function frameDone(n) {          // called by the debugger at the end of each frame, whatever runs it
+    if (audible) pushAudio(n);     // no sound for frames run one instruction at a time
     frameStats();
+  }
+  function step() {                // one frame, or less when a breakpoint stops it
+    readInputs();
+    mouseStep();
+    audible = true;
+    const why = dbg.run(resume);
+    audible = false; resume = false;
+    if (why !== 'frame') debugStopped(why);
   }
   function loop(ts) {
     requestAnimationFrame(loop);
+    if (debugging && playing && running && paused) { play(ts); last = ts; return; }
     if (!running || paused || !m || m.halted) { last = ts; return; }
     let frames = 0;
     if (ac && !muted && ac.state === 'running') {
       // pace on the audio clock: keep about 70 ms of sound queued
-      while (nextT - ac.currentTime < 0.07 && frames < 4) { step(); frames++; }
+      while (nextT - ac.currentTime < 0.07 && frames < 4 && !paused) { step(); frames++; }
     } else {
       acc += Math.min(100, ts - (last || ts)); last = ts;
-      while (acc >= 1000 / 60 && frames < 4) { step(); frames++; acc -= 1000 / 60; }
+      while (acc >= 1000 / 60 && frames < 4 && !paused) { step(); frames++; acc -= 1000 / 60; }
     }
     last = ts;
-    if (frames) { draw(); if (++tick % 3 === 0) updateMonitor(); if (tick % 120 === 0) saveNv(); }
+    if (frames && !paused) {
+      draw();
+      if (++tick % 3 === 0) updateMonitor();
+      if (tick % 120 === 0) saveNv();
+      if (debugging && tick % 6 === 0) debugShow();
+    }
+  }
+
+  // ---------------------------------------------------------------- debugger (sim/debug.js)
+  // paused is true when the machine is stopped. A step that calls a function may need several frames:
+  // the loop above then runs them (paused false) until dbg.goal is reached. "playing": steps by themselves.
+  let resume = false, playing = false, playAcc = 0, playLast = 0, why = 'dStopped', lastAccess = null;
+  let codeTop = 0x100, memBase = 0x10000000, memRegion = 'rStack';
+  let shownRegs = new Int32Array(33), changedRegs = new Set(), shownBytes = new Map(), changedBytes = new Set(), shownVars = new Map(), changedVars = new Set();
+  const REGIONS = { rStack: null, rRam: 0x10000000, rRom: 0x100, rSprites: 0x20020000, rPalette: 0x20010000, rMaps: 0x20040000,
+    rChr: 0x200C0000, rGpu: 0x20000000, rApu: 0x30000000, rIo: 0x40000000, rNv: 0x18000000 };
+  const CODE_ROWS = 30, MEM_ROWS = 12, hex = MonocoreDebugger.hex;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const num = (v) => (Math.abs(v) < 1e8 ? v.toLocaleString(lang).replace(/[\u202f\u00a0,]/g, '\u2009') : String(v));
+
+  function setPaused(on) {
+    paused = on; $('pauseBtn').setAttribute('aria-pressed', paused); labelButtons();
+    if (m) setPill('runPill', m.halted ? 'bad' : paused ? 'warn' : 'ok', m.halted ? 'halted' : paused ? 'pause' : running ? 'running' : 'ready');
+  }
+  function debugToggle(on) {
+    debugging = on; playing = false;
+    document.body.classList.toggle('debugging', on);
+    $('debugBtn').setAttribute('aria-pressed', on);
+    dbg.breakpoints = on ? breakpoints : new Set();
+    dbg.goal = null;
+    if (on) {
+      if (!running) $('startBtn').click();
+      why = 'dStopped'; lastAccess = null;
+      if (m.instret === 0) dbg.restart();      // nothing has run yet: go to main
+      setPaused(true); follow();
+    } else { resume = true; setPaused(false); }
+    layoutScreen(); debugShow(); if (m) draw();
+  }
+  function debugLoaded() {         // another ROM, or its labels: ready at the first instruction of main
+    dbg.breakpoints = debugging ? breakpoints : new Set();
+    const go = $('dbgGoto'), names = $('dbgNames');
+    go.textContent = ''; names.textContent = '';
+    const first = el('option', '', t('dbgGoto')); first.value = ''; go.appendChild(first);
+    for (const [key, own] of [['dbgMine', true], ['dbgSdk', false]]) {
+      const g = el('optgroup'); g.label = t(key);
+      for (const s of dbg.code) if (s.own === own) { const o = el('option', '', s.name); o.value = s.addr; g.appendChild(o); }
+      if (g.children.length) go.appendChild(g);
+    }
+    for (const s of dbg.data) { const o = el('option'); o.value = s.name; names.appendChild(o); }
+    if (debugging) debugRestart();
+  }
+  relabel.push(() => { if (dbg) { const d = debugging; debugging = false; debugLoaded(); debugging = d; dbg.breakpoints = d ? breakpoints : new Set(); } debugShow(); });
+  function debugRestart() {
+    playing = false; saveNv(); dbg.restart();
+    why = 'dStopped'; lastAccess = null; resume = false;
+    setPaused(true); follow(); debugShow(); draw(); updateMonitor();
+  }
+  function debugStopped(reason) {  // run() came to a stop
+    setPaused(true);
+    if (reason === 'break' || reason === 'halt') playing = false;
+    why = reason === 'break' ? 'dBreak' : 'dStopped';
+    m.present(); draw(); updateMonitor(); follow(); debugShow();
+  }
+  function command(name, arg) {    // stepInto, stepOver, stepOut
+    if (!m || m.halted) return;
+    readInputs();
+    lastAccess = dbg.interrupt() ? null : dbg.access(m.pc);
+    why = 'dStopped';
+    if (!dbg[name](arg)) {
+      const r = dbg.run(true);     // most functions end within the frame
+      if (r === 'frame') { resume = false; setPaused(false); return; }
+      lastAccess = null;
+      if (r === 'break') { playing = false; why = 'dBreak'; }
+    } else if (breakpoints.has(m.pc) && playing) { playing = false; why = 'dBreak'; }
+    if (m.halted) playing = false;
+  }
+  function userStep(name, arg) {
+    if (!m || !paused) { if (m) stopNow(); return; }
+    playing = false;
+    command(name, arg);
+    m.present(); draw(); if (paused) follow(); debugShow(); updateMonitor();
+  }
+  function stopNow() { playing = false; dbg.goal = null; why = 'dStopped'; lastAccess = null; setPaused(true); m.present(); draw(); follow(); debugShow(); }
+  function runOrStop() {
+    if (!m || m.halted) return;
+    if (!paused || playing) { stopNow(); return; }
+    resume = true; setPaused(false); debugShow();
+  }
+  function play(ts) {              // a few steps at each screen refresh, at the chosen speed
+    const rate = +$('dbgRate').value;
+    playAcc = Math.min(rate / 4 + 1, playAcc + (ts - playLast) / 1000 * rate); playLast = ts;
+    if (playAcc < 1) return;
+    while (playAcc >= 1 && playing && paused) { command('stepInto', $('dbgLibrary').checked); playAcc--; }
+    m.present(); draw(); follow(); debugShow(); updateMonitor();
+  }
+  const DEBUG_KEYS = {
+    F7: () => userStep('stepInto', $('dbgLibrary').checked),
+    F8: (shift) => userStep(shift ? 'stepOut' : 'stepOver'),
+    F10: () => runOrStop(),
+  };
+
+  // ---- program
+  function follow() {              // the instruction to come stays in view
+    const pc = m.pc;
+    let rows = 0;
+    for (let a = codeTop; a <= pc && rows < CODE_ROWS; a += 4) rows += 1 + dbg.labels(a).length;
+    if (pc < codeTop || rows > CODE_ROWS - 4) {
+      codeTop = Math.max(0, pc - 24);
+      const s = MonocoreDebugger.lookup(dbg.code, pc);      // from the label above when it is near
+      if (s && pc - s.addr < 80) codeTop = s.addr;
+    }
+    if (lastAccess && $('dbgFollow').checked && (lastAccess.addr < memBase || lastAccess.addr >= memBase + MEM_ROWS * 16)) {
+      memBase = (lastAccess.addr & ~15) >>> 0; memRegion = '';
+    }
+  }
+  function showCode() {
+    const box = $('dbgCode'), live = !paused;
+    box.textContent = '';
+    let rows = 0, shown = '';
+    for (let a = codeTop; rows < CODE_ROWS && a < m.romSize; a += 4) {
+      for (const n of dbg.labels(a)) { box.appendChild(el('div', 'dbg-label', n + ' :')); rows++; }
+      const i = dbg.fetch(a), text = dbg.disassemble(i, a);
+      const row = el('div', 'dbg-row' + (a === m.pc && !live ? ' pc' : '') + (breakpoints.has(a) ? ' bp' : '') + (dbg.own(a) ? '' : ' lib'));
+      const mark = el('span', '', '●'); mark.dataset.addr = a;
+      const ins = el('span', 'in'), sp = text === null ? -1 : text.search(/ |$/);
+      if (text === null) ins.textContent = '.word  ' + hex(i, 8);
+      else ins.append(el('b', '', text.slice(0, sp)), text.slice(sp));
+      const src = el('span', 'sr'), at = dbg.lineAt.get(a), key = at && at.file + ':' + at.line;
+      if (at && key !== shown) {
+        const line = (dbg.sourceLines(at.file)[at.line - 1] || '').replace(/\t/g, '    ').replace(/^ {1,4}/, ''), c = line.indexOf('//');
+        src.append(el('i', '', at.line), c < 0 ? line : line.slice(0, c));
+        if (c >= 0) src.append(el('em', '', line.slice(c)));
+      }
+      if (at) shown = key;
+      row.append(mark, el('span', 'ad', hex(a, 6).slice(2)), el('span', 'co', hex(i, 8).slice(2)), ins, src);
+      box.appendChild(row); rows++;
+    }
+    $('dbgHint').textContent = t(dbg.info ? 'dbgHintBp' : 'dbgHintInfo');
+  }
+  $('dbgCode').addEventListener('click', (e) => {
+    const a = e.target.dataset.addr;
+    if (a === undefined) return;
+    if (!breakpoints.delete(+a)) breakpoints.add(+a);
+    showCode();
+  });
+  $('dbgCode').addEventListener('wheel', (e) => {
+    if (e.shiftKey || !e.deltaY) return;
+    e.preventDefault();
+    codeTop = Math.max(0, Math.min(m.romSize - 16, codeTop + Math.sign(e.deltaY) * 16));
+    showCode();
+  }, { passive: false });
+
+  // ---- registers
+  const GROUPS = [[['dbgSpecial', [32, 0, 1, 2, 3, 4]], ['dbgArgs', [10, 11, 12, 13, 14, 15, 16, 17]]],
+    [['dbgTemps', [5, 6, 7, 28, 29, 30, 31]], ['dbgSaved', [8, 9, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]]]];
+  const regValue = (n) => (n === 32 ? m.pc | 0 : m.regs[n]);
+  function showRegs() {
+    const box = $('dbgRegs');
+    box.textContent = '';
+    for (const column of GROUPS) {
+      const c = el('div');
+      for (const [key, list] of column) {
+        c.appendChild(el('h3', '', t(key)));
+        for (const n of list) {
+          const v = regValue(n), row = el('div', changedRegs.has(n) ? 'ch' : ''), name = n && dbg.name(v), pointer = name && ((v >>> 0) >= 0x10000000 || n === 1 || n === 32);
+          row.append(el('b', '', n === 32 ? 'pc' : MonocoreDebugger.REG[n]), el('i', '', hex(v, 8).slice(2)), el('u', '', pointer ? name : num(v)));
+          row.title = (n === 32 ? 'pc' : MonocoreDebugger.REG[n] + ' = x' + n) + ' : ' + hex(v, 8) + ' = ' + num(v) + (name ? ' = ' + name : '');
+          row.addEventListener('click', () => goMemory(v >>> 0));
+          c.appendChild(row);
+        }
+      }
+      box.appendChild(c);
+    }
+    const lines = (m.interlace ? m.scrH / 2 : m.scrH) + 24;
+    $('dbgFacts').textContent = fmt('dbgFacts', m.frame, m.vcount, lines, m.inVblank ? t('dbgBlank') : '') + '\n' + fmt('dbgCount', num(m.instret));
+    $('dbgFacts').style.whiteSpace = 'pre-line';
+  }
+
+  // ---- memory
+  function goMemory(a) { memBase = (a & ~15) >>> 0; memRegion = ''; $('dbgFollow').checked = false; showMemory(); }
+  function visibleBytes() {
+    if (memRegion === 'rStack') memBase = (m.regs[2] & ~15) >>> 0;
+    const out = [];
+    for (let i = 0; i < MEM_ROWS * 16; i++) { const a = memBase + i; out.push([a, a > 0xFFFFFFFF ? 0 : m.read(a, 1)]); }
+    return out;
+  }
+  function showMemory() {
+    const box = $('dbgMem'), bytes = visibleBytes(), sp = m.regs[2] >>> 0, L = lastAccess;
+    box.textContent = '';
+    $('dbgRegion').value = memRegion;
+    for (let y = 0; y < MEM_ROWS; y++) {
+      const base = memBase + y * 16;
+      if (base > 0xFFFFFFFF) break;
+      box.append(el('span', 'ad', hex(base, 8).slice(2) + '  '));
+      let text = '', plain = '';
+      const names = [];
+      for (let i = 0; i < 16; i++) {
+        const [a, v] = bytes[y * 16 + i];
+        const hit = L && a >= L.addr && a < L.addr + L.size;
+        const cls = [changedBytes.has(a) ? 'ch' : v ? '' : 'z', hit ? (L.write ? 'wr' : 'rd') : '', a >= sp && a < sp + 4 ? 'sp' : ''].join(' ').trim();
+        box.append(el('span', cls, v.toString(16).toUpperCase().padStart(2, '0')), (i & 3) === 3 ? '  ' : ' ');
+        text += v >= 32 && v < 127 ? String.fromCharCode(v) : '·';
+        const n = dbg.name(a);
+        if (n && !n.includes('+')) names.push(n);
+      }
+      box.append(el('span', 'ad', text + '  '), el('span', 'nm', names.slice(0, 4).join(' ')), '\n');
+    }
+    showVars();
+  }
+  function varText(s, k) {         // value of a variable: text, byte, half-word or words
+    const next = dbg.data[dbg.data.indexOf(s) + 1], size = s.size || Math.min(256, next ? next.addr - s.addr : 4);
+    let str = '';
+    for (let i = 0; i < size; i++) { const v = m.read(s.addr + i, 1); if (!v) { if (i > 1) return '"' + new TextDecoder().decode(new Uint8Array(Array.from({ length: i }, (_, j) => m.read(s.addr + j, 1)))) + '"'; break; } if (v < 32) break; str += v; }
+    if (size < 4 || s.addr & 3) return size >= 2 && !(s.addr & 1) && size < 4 ? num(m.read(s.addr, 2)) : num(m.read(s.addr, 1));
+    const words = [];
+    for (let i = 0; i < Math.min(4, size >> 2); i++) words.push(num(m.read(s.addr + 4 * i, 4)));
+    return words.join(' ') + (size > 16 ? ' …' : '');
+  }
+  function showVars() {
+    const box = $('dbgVars');
+    box.textContent = '';
+    for (const s of dbg.data.filter((x) => x.own).slice(0, 60)) {
+      const row = el('div', changedVars.has(s.name) ? 'ch' : '');
+      row.append(el('b', '', s.name), el('i', '', hex(s.addr)), el('u', '', varText(s)));
+      row.addEventListener('click', () => goMemory(s.addr));
+      box.appendChild(row);
+    }
+  }
+  $('dbgMem').addEventListener('wheel', (e) => { if (e.shiftKey || !e.deltaY) return; e.preventDefault(); goMemory(Math.max(0, memBase + Math.sign(e.deltaY) * 48)); }, { passive: false });
+  $('dbgUp').addEventListener('click', () => goMemory(Math.max(0, memBase - MEM_ROWS * 16)));
+  $('dbgDown').addEventListener('click', () => goMemory(memBase + MEM_ROWS * 16));
+  $('dbgRegion').addEventListener('change', (e) => {
+    const k = e.target.value; e.target.blur();
+    if (!k) return;
+    memRegion = k; $('dbgFollow').checked = false;
+    if (REGIONS[k] !== null) memBase = REGIONS[k];
+    showMemory();
+  });
+  $('dbgAddr').addEventListener('change', (e) => {
+    const x = e.target.value.trim(), s = dbg.byName.get(x);
+    let reg = null;
+    for (const a in HARDWARE) if (HARDWARE[a] === x) reg = +a;
+    const a = s ? s.addr : reg !== null ? reg : /^(0x)?[0-9a-f]+$/i.test(x) ? parseInt(x, 16) : NaN;
+    e.target.setAttribute('aria-invalid', isNaN(a)); e.target.style.borderColor = isNaN(a) ? 'var(--bad)' : '';
+    if (!isNaN(a)) goMemory(a >>> 0);
+  });
+
+  // ---- everything
+  function debugShow() {
+    if (!debugging || !m) return;
+    // what changed since the previous stop
+    changedRegs = new Set(); changedBytes = new Set(); changedVars = new Set();
+    for (let n = 0; n < 33; n++) { const v = regValue(n); if (v !== shownRegs[n]) { if (n < 32) changedRegs.add(n); shownRegs[n] = v; } }
+    for (const [a, v] of visibleBytes()) { if (shownBytes.has(a) && shownBytes.get(a) !== v) changedBytes.add(a); shownBytes.set(a, v); }
+    for (const s of dbg.data) if (s.own) { const v = varText(s); if (shownVars.has(s.name) && shownVars.get(s.name) !== v) changedVars.add(s.name); shownVars.set(s.name, v); }
+    const live = !paused, i = dbg.fetch(m.pc);
+    $('dbgInstr').textContent = live ? '' : '▶ ' + (m.wfi ? 'wfi' : dbg.disassemble(i, m.pc) || hex(i, 8)).replace(/ +/, ' ');
+    $('dbgText').textContent = live ? t('dbgRunning') : dbg.explain();
+    showCode(); showRegs(); showMemory();
+    const key = m.halted ? 'halted' : playing ? 'dSlow' : live ? 'running' : why;
+    setPill('dbgPill', m.halted ? 'bad' : live || playing ? 'ok' : 'warn', key);
+    $('dbgRun').innerHTML = t(live || playing ? 'dbgStop' : 'dbgGo');
+    $('dbgAuto').setAttribute('aria-pressed', playing);
+  }
+  $('debugBtn').addEventListener('click', () => debugToggle(!debugging));
+  $('dbgRestart').addEventListener('click', () => { shownBytes.clear(); shownVars.clear(); debugRestart(); });
+  $('dbgStep').addEventListener('click', () => DEBUG_KEYS.F7());
+  $('dbgOver').addEventListener('click', () => DEBUG_KEYS.F8(false));
+  $('dbgOut').addEventListener('click', () => DEBUG_KEYS.F8(true));
+  $('dbgRun').addEventListener('click', runOrStop);
+  $('dbgFrame').addEventListener('click', () => {
+    if (!m || m.halted) return;
+    if (!paused) { stopNow(); return; }
+    playing = false; readInputs(); lastAccess = null; why = 'dStopped';
+    const r = dbg.run(true);
+    if (r === 'break') why = 'dBreak';
+    m.present(); draw(); follow(); debugShow(); updateMonitor();
+  });
+  $('dbgAuto').addEventListener('click', () => {
+    if (!m || m.halted) return;
+    if (playing) { stopNow(); return; }
+    if (!paused) stopNow();
+    playing = true; playAcc = 1; playLast = performance.now(); debugShow();
+  });
+  $('dbgHere').addEventListener('click', () => { codeTop = m.romSize; follow(); showCode(); });
+  $('dbgGoto').addEventListener('change', (e) => { if (e.target.value) { codeTop = +e.target.value; showCode(); } e.target.value = ''; e.target.blur(); });
+  for (const id of ['dbgLibrary', 'dbgFollow', 'dbgRate']) $(id).addEventListener('change', () => $(id).blur());
+  function debugLists() {
+    const rate = $('dbgRate'), old = rate.value || '4';
+    rate.textContent = '';
+    for (const n of [1, 2, 4, 10, 30, 200, 2000]) { const o = el('option', '', fmt('dbgPerSec', n)); o.value = n; rate.appendChild(o); }
+    rate.value = old;
+    const reg = $('dbgRegion');
+    reg.textContent = '';
+    const none = el('option', '', '…'); none.value = ''; reg.appendChild(none);
+    for (const k in REGIONS) { const o = el('option', '', t(k)); o.value = k; reg.appendChild(o); }
+  }
+  relabel.unshift(debugLists);
+  // a .dbg file (build/<name>.dbg, made by sdk/build.py) for the ROM in the machine
+  function loadInfo(bytes, name) {
+    let info = null;
+    try { info = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { /* not JSON */ }
+    if (!info || info.format !== 1 || info.crc !== Monocore.crc32(m.rom)) { log(fmt('dbgBadInfo', name) + '\n', 'err'); return; }
+    dbg.setInfo(info);
+    log('— ' + fmt('dbgInfoOk', name) + '\n');
+    debugLoaded();
   }
 
   // ---------------------------------------------------------------- controls
@@ -1631,11 +2125,8 @@ void main() {
     setPill('runPill', 'ok', 'running');
     canvas.focus && canvas.focus();
   });
-  $('pauseBtn').addEventListener('click', (e) => {
-    paused = !paused; e.currentTarget.setAttribute('aria-pressed', paused); labelButtons();
-    setPill('runPill', paused ? 'warn' : 'ok', paused ? 'pause' : 'running');
-  });
-  $('resetBtn').addEventListener('click', () => { if (m) { saveNv(); const dip = m.dip; m.reset(); m.dip = dip; setPill('runPill', 'ok', running ? 'running' : 'ready'); log('— reset\n'); } });
+  $('pauseBtn').addEventListener('click', () => { if (debugging) runOrStop(); else setPaused(!paused); });
+  $('resetBtn').addEventListener('click', () => { if (m && debugging) { debugRestart(); log('— reset\n'); } else if (m) { saveNv(); const dip = m.dip; dbg.abort(); m.reset(); m.dip = dip; setPill('runPill', 'ok', running ? 'running' : 'ready'); log('— reset\n'); } });
   $('muteBtn').addEventListener('click', (e) => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', muted); labelButtons(); });
   function labelButtons() { $('pauseBtn').textContent = t(paused ? 'resume' : 'pause'); $('muteBtn').textContent = t(muted ? 'unmute' : 'mute'); }
   relabel.push(labelButtons);
@@ -1650,18 +2141,20 @@ void main() {
   });
   $('fsExitBtn').addEventListener('click', () => fakeFs(false));
   $('romSelect').addEventListener('change', (e) => loadRom(b64(ROMS[e.target.value]), e.target.value));
-  function loadFile(f) {
-    if (!f) return;
-    const r = new FileReader();
-    r.onload = () => loadRom(new Uint8Array(r.result), f.name);
-    r.readAsArrayBuffer(f);
+  function loadFiles(list) {       // a ROM, its .dbg file, or both
+    const files = Array.from(list || []);
+    Promise.all(files.map((f) => f.arrayBuffer().then((b) => ({ name: f.name, bytes: new Uint8Array(b), info: /\.dbg$/i.test(f.name) })))).then((all) => {
+      const rom = all.find((f) => !f.info), info = all.find((f) => f.info);
+      if (rom) loadRom(rom.bytes, rom.name);
+      if (info) loadInfo(info.bytes, info.name);
+    });
   }
-  $('romFile').addEventListener('change', (e) => { loadFile(e.target.files[0]); e.target.value = ''; });
+  $('romFile').addEventListener('change', (e) => { loadFiles(e.target.files); e.target.value = ''; });
   window.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('dragging'); });
   window.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.body.classList.remove('dragging'); });
   window.addEventListener('drop', (e) => {
     e.preventDefault(); document.body.classList.remove('dragging');
-    loadFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+    loadFiles(e.dataTransfer.files);
     showTab('sim');
   });
   window.addEventListener('pagehide', saveNv);

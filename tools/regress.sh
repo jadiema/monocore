@@ -40,6 +40,8 @@ echo "== Sauvegardes d'etat du simulateur (sauver, continuer, recharger ailleurs
 for r in rom/build/testrom.mnc tools/vidfuzz/vidfuzz_hr.mnc examples/monotracker/build/monotracker.mnc examples/graviton/build/graviton.mnc; do
   node tools/state_test.js $r 300 200
 done
+echo "== Pas a pas du simulateur (memes images et meme son que l'execution normale)"
+for a in "rom/build/testrom.mnc 40" "examples/graviton/build/graviton.mnc 12" "manual/examples/15_asm_bricks/build/bricks.mnc 60"; do node tools/debug_test.js $a & done; wait
 echo "== Son"
 # register write logs (tools/apu/logs: sessions of the test ROM and random writes), replayed by the
 # simulator's sound engine and by the RTL one; PCM data is read from the current test ROM

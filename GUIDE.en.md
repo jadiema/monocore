@@ -195,6 +195,22 @@ message:
 
 All the `easy` functions are called with their parameters in `a0`, `a1`, `a2`… The buttons, the notes, the hardware registers (`sdk/easy.inc`, `sdk/monocore.inc`) and the names of `project.txt` are known from the start. `push` and `pop` save registers on the stack, and `show_regs 8` shows all the registers on the screen without changing any of them. Chapters 14 and 15 of the programmer's manual (in French) are an introduction, with a complete brick-breaking game (`manual/examples/15_asm_bricks`).
 
+### Step by step
+
+The **Step by step** button of the simulator stops the console and shows the program, the registers and the memory. A sentence explains the instruction to come, with the current values.
+
+| Command | Effect |
+|---|---|
+| From the start | reset, then stop at the first instruction of `main` |
+| Step (F7) | one instruction; the functions of the library are run at once, unless “enter the library” is ticked |
+| Step over (F8) | one instruction; any function called is run at once |
+| Step out (Shift+F8) | up to the end of the current function |
+| +1 frame | up to the end of the current frame |
+| Play slowly | automatic steps, from 1 to 2000 per second |
+| Full speed / Stop (F10) | normal running, up to a breakpoint (click in the margin) or until Stop |
+
+`build.py` writes, next to the ROM, a file `build/<name>.dbg` with the labels and the source of the program: load both together (“Load a ROM…” accepts several files, and so does drag and drop). It works for C as well as assembly. It holds your source: do not hand it out with the ROM if you want to keep that to yourself. The list of built-in ROMs has four assembly examples ready to step through.
+
 ## 9. On the MiSTer
 
 Copy the core into `_Console` and your `.mnc` files into `games/MONOCORE` on the MiSTer's SD card, start the MONOCORE-1 core, then choose the ROM in the OSD menu (F12 → Load a ROM). The MiSTer framework loads the ROM into SDRAM; the bitstream does not change.

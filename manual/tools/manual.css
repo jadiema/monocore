@@ -139,3 +139,8 @@ table.ref code { font-size: 8pt; }
 body.cover-page { background: #121016; }
 @media print { body.cover-page { margin: 0; } }
 table.notes th, table.notes td { text-align: center; }
+
+/* full-width picture of the simulator page */
+figure.simshot { margin-block: 4mm; break-inside: avoid; }
+figure.simshot img { width: 100%; display: block; border-radius: 1.5mm; }
+figure.simshot figcaption { font-size: 8.5pt; margin-top: 1.5mm; }
