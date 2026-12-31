@@ -1,0 +1,3 @@
+name    = asm_registers
+title   = LES REGISTRES
+sources = main.S

@@ -34,9 +34,24 @@ def highlight(code):
     out.append(esc(code[pos:]))
     return ''.join(out)
 
+def highlight_asm(code):
+    """assembly colouring: comments, strings, #define, labels and directives, instructions, registers, numbers, constants"""
+    out, pos = [], 0
+    pat = re.compile(r'(//[^\n]*)|("(?:[^"\\]|\\.)*"|\'[^\']\')|(^#\w+|^\w+:|^[ \t]*\.\w+|(?<=: )[ ]*\.\w+)|((?:^[ \t]+|(?<=^\d:)[ ]+)[a-z]\w*)'
+                     r'|\b(zero|ra|sp|a[0-7]|t[0-6]|s1[01]|s[0-9])\b|(\b0x[0-9A-Fa-f]+\b|\b\d+[bf]?\b)|\b([A-Z][A-Z0-9_]{2,})\b', re.M)
+    for m in pat.finditer(code):
+        out.append(esc(code[pos:m.start()]))
+        t = m.group(0)
+        cls = 'c-' + ('com', 'str', 'pre', 'kw', 'reg', 'num', 'cst')[m.lastindex - 1]
+        lead = len(t) - len(t.lstrip())
+        out.append('%s<span class="%s">%s</span>' % (t[:lead], cls, esc(t[lead:])))
+        pos = m.end()
+    out.append(esc(code[pos:]))
+    return ''.join(out)
+
 def listing(code, caption=None, numbers=True, lang='c'):
     code = code.strip('\n')
-    body = highlight(code) if lang == 'c' else esc(code)
+    body = highlight(code) if lang == 'c' else highlight_asm(code) if lang == 'asm' else esc(code)
     rows = []
     for i, l in enumerate(body.split('\n')):
         num = '<span class="ln">%3d</span>' % (i + 1) if numbers else ''
@@ -162,6 +177,7 @@ box('tip', 'Comment lire ce manuel', ul([
   "Les chapitres 4 à 8 présentent une notion chacun : le langage C, la manette, les sprites, le son, le décor.",
   "Le chapitre 9 assemble tout dans un jeu. Le chapitre 10 ouvre le capot pour les curieux.",
   "Les chapitres 11 et 12 présentent le SDK bas niveau mc, pour les jeux plus ambitieux, avec un shoot'em up complet.",
+  "Les chapitres 14 et 15 sont une initiation en douceur à l'assembleur, le langage du processeur, avec un casse-briques complet. On peut les lire dès la fin du chapitre 6.",
   "Les annexes servent de référence : gardez-les sous la main pendant que vous programmez."])) +
 p("Bon courage, et amusez-vous bien !") + '</section>')
 
@@ -569,6 +585,104 @@ A(ol(["Ajoutez une ligne de règle (les numéros de colonnes) sous la barre de t
       "Changez la police : rendez-en une avec le <code>make_font.py</code> de MONOTRACKER.",
       "Passez CARNET en 640 x 240, sans entrelacement : une seule carte de 128 x 32 tuiles de 8 x 8 couvre alors l'écran, et les caractères redeviennent des cases de 8 x 8."]))
 
+# ---------------------------------------------------------------- 14
+A(chapter(14, "L'assembleur en douceur", "Parler directement au processeur, un petit ordre à la fois, sans perdre les facilités de easy.", 2))
+A(p("Le processeur de la console ne comprend pas le C. Il ne connaît que des ordres minuscules, les <b>instructions</b> : additionner deux nombres, lire une case de la mémoire, sauter plus loin si un nombre est nul. Quand vous construisez une ROM, clang traduit votre C en une longue suite de ces instructions. L'<b>assembleur</b> est le langage où l'on écrit cette suite soi-même : une ligne, une instruction."))
+A(p("À quoi bon ? D'abord à comprendre, enfin, ce qui se passe dans la machine. Ensuite parce que c'est un jeu en soi, celui des programmeurs des consoles d'autrefois. Et ce que vous apprendrez servira ailleurs : la MONOCORE-1 a un processeur <b>RISC-V</b>, une famille récente et ouverte que l'on trouve dans de vraies puces, et dont le jeu d'instructions de base est petit et régulier. Il en suffit d'une vingtaine pour écrire un jeu."))
+A(box('tip', 'Avant de commencer', p("Il est utile d'avoir lu les chapitres 3 à 6 : les fonctions de <code>easy</code> sont les mêmes ici. Chaque exemple donne en commentaire l'équivalent en C.")))
+A(h2('BONJOUR, version processeur'))
+A(p("Un programme en assembleur se range dans un fichier qui finit par <code>.S</code>, nommé dans <code>project.txt</code>. Le reste ne change pas : même commande pour construire, même ROM."))
+A(listing(source('14_asm_hello', 'project.txt'), '14_asm_hello/project.txt', numbers=False, lang='txt'))
+A(listing(source('14_asm_hello', 'main.S'), '14_asm_hello/main.S', lang='asm'))
+A(shell("cd manual/examples/14_asm_hello\npython3 ../../../sdk/build.py"))
+A(screen('screen_14_hello.png', "Le même BONJOUR qu'au chapitre 3, ou presque.", True))
+A(ul(["<b>Une instruction</b> s'écrit en retrait : son nom, puis ce sur quoi elle travaille. <code>li a0, 15</code> (<i>load immediate</i>, charger une valeur) met le nombre 15 dans <code>a0</code>.",
+      "<b>Une étiquette</b> (<i>label</i>), collée à gauche et suivie de deux-points, donne un nom à un endroit du programme. <code>j forever</code> (<i>jump</i>, sauter) y retourne : voilà notre boucle sans fin.",
+      "<code>call print</code> appelle une fonction. Ses paramètres ont été déposés juste avant dans <code>a0</code>, <code>a1</code> et <code>a2</code>, dans l'ordre du C.",
+      "<code>la a2, message</code> (<i>load address</i>, charger une adresse) donne non pas le texte, mais l'endroit de la mémoire où il commence.",
+      "<b>Une directive</b> commence par un point et s'adresse à l'outil, pas au processeur. <code>.globl main</code> rend <code>main</code> visible du reste de la console, <code>.data</code> annonce des données, <code>.asciz</code> range un texte.",
+      "<code>//</code> commence un commentaire, comme en C. N'utilisez pas <code>#</code>, réservé à <code>#define</code>."]))
+A(h2('Les registres'))
+A(p("<code>a0</code>, <code>a1</code>… sont des <b>registres</b> : 32 cases placées dans le processeur même, qui contiennent chacune un nombre de 32 bits. Tous les calculs passent par elles. Elles remplacent les variables du C, mais leurs noms sont fixés, et chacune a son usage :"))
+A(table(['Registres', 'Usage', 'Après un call'], [
+  [c('a0') + ' à ' + c('a7'), "paramètres d'une fonction ; le résultat revient dans <code>a0</code>", '<b>perdus</b>'],
+  [c('t0') + ' à ' + c('t6'), "brouillon, pour un calcul de quelques lignes (<i>temporary</i>)", '<b>perdus</b>'],
+  [c('s0') + ' à ' + c('s11'), "valeurs à garder : position du héros, score… (<i>saved</i>)", 'conservés'],
+  [c('ra'), "adresse de retour : où reprendre après la fonction (<i>return address</i>)", 'remplacé'],
+  [c('sp'), "sommet de la pile (<i>stack pointer</i>) : n'y touchez qu'avec <code>push</code> et <code>pop</code>", 'conservé'],
+  [c('zero'), "vaut toujours 0", '0'],
+  [c('gp') + ' et ' + c('tp'), "réservés : n'y touchez pas", 'conservés']], 'ref'))
+A(box('warn', 'La règle à retenir', p("<b>Un <code>call</code> peut effacer tous les registres <code>a</code> et <code>t</code>.</b> Ce qui doit survivre à un appel va dans un registre <code>s</code>. La plupart des erreurs de débutant viennent de là.")))
+A(h2('Calculer, répéter, regarder'))
+A(p("Ce programme additionne les nombres de 1 à 10, affiche le résultat, puis fait une chose que le C ne permet pas : il montre tous les registres."))
+A(listing(source('14_asm_registers', 'main.S'), '14_asm_registers/main.S', lang='asm'))
+A(screen('screen_14_registers.png', "show_regs affiche les registres en hexadécimal : s0 contient 37, c'est-à-dire 55.", True))
+A(p("<code>add s0, s0, s1</code> se lit « <code>s0</code> reçoit <code>s0</code> plus <code>s1</code> » : la destination vient toujours en premier. <code>addi</code> ajoute un nombre écrit dans l'instruction (de -2048 à 2047). <code>ble s1, t0, again</code> (<i>branch if less or equal</i>) saute à <code>again</code> si <code>s1</code> est inférieur ou égal à <code>t0</code> ; sinon le processeur passe simplement à la ligne suivante."))
+A(p("<code>show_regs 8</code> n'est pas une instruction du processeur, mais un outil de la bibliothèque : il écrit les registres à partir de la ligne 8 du texte, sur 11 lignes, <b>sans en modifier aucun</b>. Glissez-le n'importe où pour voir ce que fait votre programme. Les valeurs sont en hexadécimal (base 16) : <code>37</code> vaut 3 x 16 + 7 = 55, et <code>0000000B</code>, dans <code>s1</code>, vaut 11, le premier nombre refusé par la boucle. Remarquez <code>t0</code> : nous y avions mis 10, et les appels à <code>print</code> l'ont effacé. <code>pc</code> (<i>program counter</i>) est l'adresse où en est le programme."))
+A(h2('Décider'))
+A(p("Il n'y a ni <code>if</code>, ni <code>else</code>, ni <code>while</code> : seulement des sauts. L'astuce est de sauter <b>par-dessus</b> ce qu'on ne veut pas faire, donc de tester la condition contraire :"))
+A(table(['En C', 'En assembleur'], [
+  ['<code>if (a0 != 0) s0 = s0 + 2;</code>', '<code>beqz a0, skip</code><br><code>addi s0, s0, 2</code><br><code>skip:</code>'],
+  ['<code>if (s0 &lt; t0) s1 = 1; else s1 = 5;</code>', '<code>bge s0, t0, other</code><br><code>li s1, 1</code><br><code>j done</code><br><code>other:</code><br><code>li s1, 5</code><br><code>done:</code>'],
+  ['<code>for (s0 = 0; s0 &lt; 8; s0++) { … }</code>', '<code>li s0, 0</code><br><code>loop:</code><br>…<br><code>addi s0, s0, 1</code><br><code>li t0, 8</code><br><code>blt s0, t0, loop</code>']]))
+A(h2('La mémoire'))
+A(p("Douze registres <code>s</code>, c'est peu pour un jeu. Le reste vit en mémoire, et il faut aller l'y chercher : on met l'adresse dans un registre, on lit la valeur, on calcule, on la range."))
+A(listing("""    la   t0, presses        // t0: address of the variable
+    lw   t1, 0(t0)          // load word: read 32 bits at this address
+    addi t1, t1, 1
+    sw   t1, 0(t0)          // store word: write them back""", numbers=False, lang='asm'))
+A(p("Le nombre devant la parenthèse s'ajoute à l'adresse : <code>4(t0)</code> désigne le mot suivant, car un mot de 32 bits occupe 4 octets. <code>lbu</code> et <code>sb</code> lisent et écrivent un seul octet (un caractère, par exemple), <code>lh</code> et <code>sh</code> 16 bits."))
+A(ul(["<code>.data</code> : les variables. <code>.word 0</code> en réserve une de 32 bits, qui vaut 0 au départ.",
+      "<code>.section .rodata</code> : les constantes (textes, tableaux), qui restent dans la ROM et ne se modifient pas.",
+      "<code>.text</code> : le programme. À écrire si des instructions suivent des données."]))
+A(box('warn', 'Les mots aiment les multiples de 4', p("<code>lw</code> et <code>sw</code> demandent une adresse multiple de 4, <code>lh</code> et <code>sh</code> une adresse paire : sinon, la console s'arrête. Placez les <code>.word</code> en premier et les textes à la fin, ou écrivez <code>.balign 4</code> avant un <code>.word</code> qui suit un texte.")))
+A(h2('Un sprite et une fonction'))
+A(p("Voici de quoi piloter un vaisseau. Les noms de <code>project.txt</code> (<code>sheet</code>), les boutons (<code>PAD_LEFT</code>…) et les notes (<code>NOTE_A4</code>…) existent aussi en assembleur, sans rien déclarer."))
+A(listing(source('14_asm_sprite', 'main.S'), '14_asm_sprite/main.S', lang='asm'))
+A(screen('screen_14_sprite.png', "Le bouton 1 compte les appuis et laisse une étoile à la place du vaisseau.", True))
+A(p("<code>count_press</code> est une fonction : une étiquette, des instructions, et <code>ret</code> pour revenir. <code>call</code> note l'endroit du retour dans <code>ra</code>, et <code>ret</code> y saute. Mais <code>count_press</code> appelle à son tour <code>print_num</code>, ce qui remplace <code>ra</code> ! Il faut donc le mettre à l'abri sur la <b>pile</b>, une zone de la mémoire faite pour cela : <code>push ra</code> à l'entrée, <code>pop ra</code> à la sortie. Sans eux, <code>ret</code> tournerait en rond et le jeu se figerait."))
+A(p("Une fonction qui se sert de registres <code>s</code> doit aussi les rendre comme elle les a trouvés : <code>push ra, s0, s1</code>, puis <code>pop ra, s0, s1</code>, avec la même liste dans le même ordre."))
+A(box('know', 'Raccourcis', p("<code>push</code> et <code>pop</code> sont des <b>macros</b> du SDK : des noms qui remplacent plusieurs instructions. <code>push ra</code> devient <code>addi sp, sp, -16</code> puis <code>sw ra, 0(sp)</code>. L'assembleur en a aussi : <code>li</code>, <code>la</code>, <code>call</code> ou <code>mv</code> se traduisent en une ou deux instructions plus simples. <code>mv a1, s0</code> est en réalité <code>addi a1, s0, 0</code>.")))
+A(h2('Mélanger C et assembleur'))
+A(p("On peut n'écrire qu'une fonction en assembleur et garder le reste en C. C'est souvent le meilleur usage, et une façon agréable de s'exercer. Il suffit de nommer les deux fichiers :"))
+A(listing(source('14_asm_mixed', 'project.txt'), '14_asm_mixed/project.txt', numbers=False, lang='txt'))
+A(listing(source('14_asm_mixed', 'mix.S'), '14_asm_mixed/mix.S', lang='asm'))
+A('<div style="break-inside:avoid">' + listing(source('14_asm_mixed'), '14_asm_mixed/main.c') + '</div>')
+A(p("Le C dépose <code>a</code>, <code>b</code> et <code>amount</code> dans <code>a0</code>, <code>a1</code> et <code>a2</code>, et trouve le résultat dans <code>a0</code>. <code>mix</code> n'appelle personne : pas besoin de <code>push ra</code>. <code>srai a1, a1, 8</code> décale les bits de 8 rangs vers la droite, ce qui divise par 256 en une seule instruction. Les fichiers doivent porter des noms différents : <code>main.c</code> et <code>main.S</code> ne peuvent pas aller ensemble."))
+A(h2('Toucher le matériel'))
+A(p("Les registres de la console (chapitre 10, annexe B) sont des adresses comme les autres. Leurs noms sont ceux de <code>monocore.h</code>. Ceci change la couleur du fond sans passer par <code>background</code> :"))
+A(listing("""    li   t0, PALETTE + 2 * 4095     // colour 4095, 2 bytes per colour
+    li   t1, RGB555(0, 0, 120)
+    sh   t1, 0(t0)""", numbers=False, lang='asm'))
+A(h2('À vous de jouer'))
+A(ol(["Dans <code>14_asm_registers</code>, additionnez les nombres de 1 à 100. Que vaut <code>s0</code> en hexadécimal ?",
+      "Remplacez l'addition par <code>mul</code>, en partant de 1, pour calculer 10 x 9 x 8… (élargissez le nombre affiché : 3628800).",
+      "Dans <code>14_asm_sprite</code>, empêchez le vaisseau de sortir de l'écran, avec <code>bltz</code> et <code>ble</code>.",
+      "Faites entendre <code>NOTE_A4</code> à chaque appui, avec <code>tone</code> puis <code>quiet</code>."]))
+A(p("L'annexe E résume les instructions, les directives et les noms utiles."))
+
+# ---------------------------------------------------------------- 15
+A(chapter(15, 'Projet : CASSE-BRIQUES', "Un jeu complet, entièrement en assembleur.", 3))
+A('<div class="pair">' + screen('screen_15_title.png', "L'écran titre.", True) + screen('screen_15_game.png', 'Le mur se vide.', True) + '</div>')
+A(p("Une raquette, une balle, quarante-sept briques : c'est le jeu idéal pour l'assembleur. Il n'emploie que ce que vous avez vu au chapitre 14. GAUCHE et DROITE déplacent la raquette ; l'endroit où elle touche la balle décide de sa direction."))
+A(h2('Organisation du programme'))
+A(p("Comme au chapitre 9, chaque tour de boucle fait une image. <code>play_loop</code> se lit presque comme du français : attendre l'image, déplacer la raquette, déplacer la balle, tester la raquette, tester les briques, dessiner. Chaque étape est une petite fonction, que l'on peut comprendre seule."))
+A(p("Toute la partie tient dans huit registres, de <code>s0</code> (abscisse de la balle) à <code>s7</code> (vies). Les fonctions du programme les modifient exprès : ce sont nos variables globales. Celles de <code>easy</code>, elles, les laissent intacts. <code>s8</code> et <code>s9</code> servent aux boucles, et les fonctions qui les emploient les sauvent d'abord."))
+A(ul(["<b>Rebondir</b>, c'est changer le signe d'une vitesse : <code>neg s3, s3</code>.",
+      "<b>La raquette</b> : l'écart entre le milieu de la balle et celui de la raquette, divisé par 8 (<code>srai</code>), donne la vitesse de côté.",
+      "<b>Les briques</b> sont les sprites 2 à 55. <code>collide</code> teste chacune ; une brique cassée est un sprite caché, qui ne touche plus rien.",
+      "<b>Le mur</b> est un tableau de caractères dans la ROM. <code>build_wall</code> le parcourt octet par octet avec <code>lbu</code>. Le caractère <code>'1'</code> a pour code 49 : en retirant <code>'1'</code>, il reste 0, 1 ou 2, le numéro de la couleur.",
+      "<b>Les étiquettes <code>1:</code>, <code>2:</code>, <code>3:</code></b> sont locales et réutilisables : <code>1b</code> désigne la plus proche en arrière (<i>backward</i>), <code>2f</code> la plus proche en avant (<i>forward</i>)."]))
+A(h2('Le listing complet'))
+A(listing(source('15_asm_bricks', 'project.txt'), '15_asm_bricks/project.txt', numbers=False, lang='txt'))
+A(listing(source('15_asm_bricks', 'main.S'), '15_asm_bricks/main.S', lang='asm'))
+A(h2('Pour aller plus loin'))
+A(ol(["Dessinez votre mur dans la table <code>wall</code> : le jeu compte les briques tout seul.",
+      "Accélérez la balle à chaque nouveau mur.",
+      "Donnez plus de points aux briques rouges : gardez la couleur de chaque brique dans un tableau d'octets.",
+      "Ajoutez un record, dans une variable <code>.word</code>.",
+      "Ajoutez une musique avec <code>play</code> : la mélodie est un simple <code>.asciz</code>."]))
+
 # ---------------------------------------------------------------- appendices
 A(chapter('A', 'La bibliothèque easy', "Toutes les fonctions, d'un coup d'oeil, avec la traduction de leur nom.", 1))
 A(table(['Fonction', 'Traduction', 'Description'], [
@@ -605,7 +719,7 @@ A(h3('Le fichier project.txt'))
 A(table(['Réglage', 'Contenu', 'Noms créés pour le programme'], [
   [c('name'), "nom du fichier produit (<code>build/name.mnc</code>)", ''],
   [c('title'), "titre inscrit dans la ROM", ''],
-  [c('sources'), "fichiers C du programme", ''],
+  [c('sources'), "fichiers du programme : C (<code>.c</code>) ou assembleur (<code>.S</code>, chapitre 14)", ''],
   [c('sprites'), "planches de sprites (PNG de 16, 32 ou 64 pixels de large)", c('x') + " : numéro de son premier dessin"],
   [c('maps'), "décors (PNG, tuiles de 16 x 16)", c('x') + " : le décor, pour <code>load_layer</code>"],
   [c('sounds'), "sons (WAV)", c('x') + " : le son, pour <code>play_sample</code>"],
@@ -677,6 +791,11 @@ A(table(['Symptôme', 'Cause probable et remède'], [
   ['<code>ERROR: … 8 at most</code>', "plus de 8 planches et décors : regroupez des dessins dans une même planche"],
   ['<code>ERROR: tool not found: clang</code>', "LLVM n'est pas installé ou pas dans le chemin (chapitre 2)"],
   ['<code>ERROR: no project.txt file</code>', "la commande n'est pas lancée dans le dossier du programme"],
+  ["<code>unrecognized instruction mnemonic</code>", "en assembleur : instruction mal écrite ; la ligne est indiquée, souvent avec une suggestion"],
+  ["<code>operand must be … in the range [-2048, 2047]</code>", "en assembleur : nombre trop grand pour <code>addi</code> et ses semblables ; mettez-le d'abord dans un registre avec <code>li</code>"],
+  ["<code>undefined symbol: a1</code>", "en assembleur : parenthèses oubliées, <code>lw a0, a1</code> au lieu de <code>lw a0, 0(a1)</code>"],
+  ["<code>undefined symbol: main</code>", "en assembleur : <code>.globl main</code> oublié"],
+  ["le programme en assembleur se fige", "<code>push ra</code> / <code>pop ra</code> oublié dans une fonction qui en appelle une autre, ou <code>lw</code> à une adresse qui n'est pas un multiple de 4 (chapitre 14)"],
   ['écran noir', "<code>init()</code> oublié, ou le programme n'appelle jamais <code>wait_frame()</code>"],
   ['sprite invisible', "numéro de dessin au-delà du dernier, sprite hors de l'écran, ou plus de 64 sprites sur la ligne"],
   ['couleurs bizarres', "plus de 15 couleurs dans l'image : réduisez la palette"],
@@ -692,6 +811,56 @@ A(table(['Réglage', 'Contenu', 'Noms créés pour le programme'], [
   [c('data'), "fichiers bruts, copiés tels quels dans la ROM", c('x_file') + ' ' + c('x_size')],
   [c('maps8'), "décors en 256 couleurs (8 bits par pixel, tuiles de 16 x 16)", c('x_chr') + ' ' + c('x_pal') + ' ' + c('x_map') + '…'],
   [c('cflags'), "options de compilation en plus pour les fichiers du programme (chemins d'inclusion, avertissements)", '']], 'ref'))
+
+A(chapter('E', "L'assembleur", "Les instructions utiles, les directives et les outils du SDK.", 5))
+A(p("Le processeur est un RISC-V 32 bits, jeu d'instructions <b>RV32IM</b>. Dans ces tableaux, <code>d</code> est le registre de destination, <code>a</code> et <code>b</code> des registres, <code>n</code> un nombre, <code>x</code> une étiquette. Un <code>n</code> écrit dans <code>addi</code>, <code>andi</code>, <code>lw</code>… va de -2048 à 2047 ; <code>li</code> accepte tout nombre de 32 bits."))
+A(h3('Copier et calculer'))
+A(table(['Instruction', 'Effet'], [
+  [c('li d, n'), "<code>d = n</code>"],
+  [c('la d, x'), "<code>d</code> = adresse de <code>x</code>"],
+  [c('mv d, a'), "<code>d = a</code>"],
+  [c('add d, a, b') + ' · ' + c('addi d, a, n'), "addition ; pour soustraire un nombre : <code>addi d, a, -n</code>"],
+  [c('sub d, a, b') + ' · ' + c('neg d, a'), "soustraction ; changement de signe"],
+  [c('mul d, a, b'), "multiplication (32 bits de poids faible)"],
+  [c('div d, a, b') + ' · ' + c('rem d, a, b'), "quotient et reste de la division, avec signe (<code>divu</code>, <code>remu</code> : sans signe)"],
+  [c('and') + ' · ' + c('or') + ' · ' + c('xor') + ' · ' + c('andi') + ' · ' + c('ori') + ' · ' + c('xori'), "opérations sur les bits, avec un registre ou un nombre"],
+  [c('slli d, a, n'), "décale à gauche de <code>n</code> bits : multiplie par 2, 4, 8… (<code>sll</code> avec un registre)"],
+  [c('srai d, a, n') + ' · ' + c('srli d, a, n'), "décale à droite : divise par 2, 4, 8…, avec signe ou sans signe"],
+  [c('slt d, a, b'), "<code>d</code> = 1 si <code>a &lt; b</code>, sinon 0"]], 'ref'))
+A(h3('Lire et écrire la mémoire'))
+A(table(['Instruction', 'Effet'], [
+  [c('lw d, n(a)') + ' · ' + c('sw b, n(a)'), "lit ou écrit 32 bits à l'adresse <code>a + n</code> (multiple de 4)"],
+  [c('lh') + ' · ' + c('lhu') + ' · ' + c('sh'), "16 bits (adresse paire) ; <code>lh</code> avec signe, <code>lhu</code> sans signe"],
+  [c('lb') + ' · ' + c('lbu') + ' · ' + c('sb'), "8 bits ; <code>lb</code> avec signe, <code>lbu</code> sans signe"]], 'ref'))
+A(h3('Sauter'))
+A(table(['Instruction', 'Effet'], [
+  [c('j x'), "saute à <code>x</code>"],
+  [c('beq a, b, x') + ' · ' + c('bne a, b, x'), "saute si <code>a</code> et <code>b</code> sont égaux · différents"],
+  [c('blt') + ' · ' + c('ble') + ' · ' + c('bgt') + ' · ' + c('bge'), "saute si <code>a</code> est inférieur · inférieur ou égal · supérieur · supérieur ou égal à <code>b</code> (avec signe)"],
+  [c('beqz a, x') + ' · ' + c('bnez a, x') + ' · ' + c('bltz a, x') + ' · ' + c('bgez a, x'), "compare à zéro : égal · différent · négatif · positif ou nul"],
+  [c('call x') + ' · ' + c('ret'), "appelle la fonction <code>x</code> · revient de la fonction"]], 'ref'))
+A(h3('Directives'))
+A(table(['Directive', 'Rôle'], [
+  [c('.globl x'), "rend l'étiquette <code>x</code> visible des autres fichiers (obligatoire pour <code>main</code>)"],
+  [c('.text') + ' · ' + c('.data') + ' · ' + c('.section .rodata'), "la suite est du programme · des variables · des constantes en ROM"],
+  [c('.word') + ' · ' + c('.half') + ' · ' + c('.byte'), "range des nombres de 32, 16, 8 bits, séparés par des virgules"],
+  [c('.asciz "…"') + ' · ' + c('.ascii "…"'), "range un texte, avec ou sans le zéro final qu'attendent <code>print</code> et <code>play</code>"],
+  [c('.space n'), "réserve <code>n</code> octets à zéro"],
+  [c('.balign 4'), "avance jusqu'à la prochaine adresse multiple de 4"],
+  [c('#define NAME value'), "donne un nom à une valeur, comme en C"]], 'ref'))
+A(h3('Les outils du SDK'))
+A(table(['Écriture', 'Rôle'], [
+  [c('push ra, s0') + ' · ' + c('pop ra, s0'), "sauve des registres sur la pile · les reprend (même liste, même ordre)"],
+  [c('show_regs row'), "affiche tous les registres en hexadécimal sur 11 lignes de texte, à partir de la ligne <code>row</code>, sans en modifier aucun (bibliothèque <code>easy</code>)"],
+  [c('PAD_…') + ' · ' + c('NOTE_…'), "les boutons et les notes de l'annexe A"],
+  ["registres du matériel", "les noms de l'annexe B désignent ici des adresses : <code>li t0, SCREEN_W</code> puis <code>sw t1, 0(t0)</code>. Champs des structures : <code>SPRITE_X</code>, <code>PSG_FREQ</code>… (<code>sdk/monocore.inc</code>)"],
+  ["fichiers de " + c('project.txt'), "une planche est un nombre (<code>li a3, sheet + 1</code>) ; un décor ou un son, une adresse (<code>la a1, boom</code>)"]], 'ref'))
+A(p("Toutes les fonctions de l'annexe A s'appellent ainsi, paramètres dans <code>a0</code>, <code>a1</code>, <code>a2</code>… Par exemple, <code>play_sample(0, boom, 200)</code> :"))
+A(listing("""    li   a0, 0
+    la   a1, boom
+    li   a2, 200
+    call play_sample""", numbers=False, lang='asm'))
+A(p("La variable <code>frame_count</code> se lit en mémoire : <code>la t0, frame_count</code>, puis <code>lw t1, 0(t0)</code>. Avec <code>library = mc</code>, on appelle de la même façon les fonctions de l'annexe D ; les noms du matériel, <code>push</code> et <code>pop</code> sont disponibles, mais pas <code>show_regs</code> ni les constantes propres à <code>mc.h</code>, <code>PAD_</code> et <code>NOTE_</code>."))
 
 A('<section class="colophon">' + p("MONOCORE-1 · Manuel du programmeur · édition 3, octobre 2026.") +
   p("Titres en Press Start 2P (Cody Boisclair), texte en Archivo (Omnibus-Type), listings en IBM Plex Mono : polices sous licence SIL Open Font License.") +

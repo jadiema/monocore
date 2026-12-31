@@ -6,7 +6,7 @@ usage: python3 path/to/sdk/build.py [folder]
 project.txt (one setting per line, # starts a comment):
     name    = stars                 output file: build/stars.mnc
     title   = ATTRAPE-ETOILES       title stored in the ROM header
-    sources = main.c other.c        C files of the program
+    sources = main.c other.S        program files: C (.c) or RISC-V assembly (.S), alone or together
     cflags  = -I../lib -Wno-unused  extra compiler options for these files (optional)
     sprites = sheet.png             sprite sheets (easy: 16, 32, 64 wide) -> sheet_chr, sheet_pal
                                                                     easy: sheet = its first picture
@@ -25,8 +25,10 @@ project.txt (one setting per line, # starts a comment):
                                     ui480 = 640 x 480 editor interface (ui480.h)
 
 The SDK font is always included. The names above are declared in build/assets.h, which every
-C file of the program includes by itself. With easy, init() loads the sprite sheets and the first
-map, each with its own colour palette in the order of project.txt (sheets, then maps; 8 at most).
+C file of the program includes by itself; assembly files include build/assets.inc in the same way,
+with the constants of easy.h (easy.inc) or, with mc, of monocore.h only (monocore.inc).
+With easy, init() loads the sprite sheets and the first map, each with its own colour palette in the
+order of project.txt (sheets, then maps; 8 at most).
 """
 import os, struct, subprocess, sys, wave, shutil
 
@@ -49,6 +51,7 @@ for ln in open('project.txt', encoding='utf-8'):
 name = conf.get('name', 'game')
 title = conf.get('title', name.upper())
 sources = conf.get('sources', 'main.c').split()
+def is_asm(path): return path.lower().endswith(('.s', '.asm'))
 for s in sources:
     if not os.path.exists(s): fail('source file %s not found' % s)
 
@@ -162,18 +165,27 @@ for f in conf.get('data', '').split():
     n = ident(f)
     blob(n + '_file', f)
     word(n + '_size', os.path.getsize(f))
+# assembly sources: the same names. Labels need no declaration; the last lines align the sections, so
+# that a .word at the start of .data or .bss is at a multiple of 4
+adecl = ['// Names made by build.py from project.txt (generated file, do not edit).',
+         '#include "%s.inc"' % ('easy' if easy else 'monocore')] + ['.set %s' % e.replace(' = ', ', ') for e in enum if easy]
+adecl += [ln for sec in ('.data', '.bss', '.section .rodata', '.text') for ln in (sec, '.balign 4')]
+open('build/assets.inc', 'w').write('\n'.join(adecl) + '\n')
 open('build/data.S', 'w').write('\n'.join(asm) + '\n')
 open('build/assets.h', 'w').write('\n'.join(decl) + '\n')
+AFLAGS = PCFLAGS + ['-include', os.path.abspath('build/assets.inc'), '-x', 'assembler-with-cpp']
 PCFLAGS += ['-include', os.path.abspath('build/assets.h')]
 
 # ---------------------------------------------------------------- compilation
 objs = []
 def cc(src, obj, flags):
+    if obj in objs: fail('%s: another file already gives %s, rename it' % (src, obj))
     run([CC] + flags + ['-c', src, '-o', obj]); objs.append(obj)
 cc(os.path.join(SDK, 'crt0.S'), 'build/crt0.o', ARCH)
 cc(os.path.join(SDK, 'mini.c'), 'build/mini.o', CFLAGS)
 if LIBRARY == 'easy':
     cc(os.path.join(SDK, 'easy.c'), 'build/easy.o', CFLAGS)
+    if any(is_asm(s) for s in sources): cc(os.path.join(SDK, 'easy_asm.S'), 'build/easy_asm.o', ARCH)
 else:
     cc(os.path.join(SDK, 'mc.c'), 'build/mc.o', CFLAGS)
     cc(os.path.join(SDK, 'libc.c'), 'build/libc.o', CFLAGS)
@@ -182,7 +194,7 @@ else:
         cc(os.path.join(SDK, m + '.c'), 'build/sdk_%s.o' % m, CFLAGS)
 cc('build/data.S', 'build/data.o', ARCH)
 for s in sources:
-    cc(s, 'build/%s.o' % ident(s), PCFLAGS)
+    cc(s, 'build/%s.o' % ident(s), AFLAGS if is_asm(s) else PCFLAGS)
 open('build/link.txt', 'w').write('\n'.join(os.path.abspath(o) for o in objs) + '\n')   # for tools/mkatelier.py
 run([LD, '-T', os.path.join(SDK, 'link.ld')] + objs + ['-o', 'build/%s.elf' % name])
 run([OBJCOPY, '-O', 'binary', 'build/%s.elf' % name, 'build/%s.bin' % name])

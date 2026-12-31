@@ -168,7 +168,34 @@ The full reference is in `sdk/SDK_MC.md`. These examples use it:
 | `examples/horizon` | a pseudo-3D race: the road is chosen and shifted line by line, objects are zoomed according to their distance |
 | `examples/nebula` | a complete shoot'em up: sprites and scenery generated at start-up, three-layer parallax, perspective ground, 54 raster effects, up to 233 sprites, aimed shots, zoomed particles |
 
-## 8. On the MiSTer
+## 8. In assembly
+
+A `.S` file named in `sources` is assembled (RISC-V, RV32IM), alone or next to C files:
+
+```
+sources = main.S
+```
+
+```asm
+    .globl main
+main:
+    call init
+    li   a0, 15             // print(15, 14, message);
+    li   a1, 14
+    la   a2, message
+    call print
+forever:
+    call wait_frame
+    j    forever
+
+    .data
+message:
+    .asciz "HELLO!"
+```
+
+All the `easy` functions are called with their parameters in `a0`, `a1`, `a2`… The buttons, the notes, the hardware registers (`sdk/easy.inc`, `sdk/monocore.inc`) and the names of `project.txt` are known from the start. `push` and `pop` save registers on the stack, and `show_regs 8` shows all the registers on the screen without changing any of them. Chapters 14 and 15 of the programmer's manual (in French) are an introduction, with a complete brick-breaking game (`manual/examples/15_asm_bricks`).
+
+## 9. On the MiSTer
 
 Copy the core into `_Console` and your `.mnc` files into `games/MONOCORE` on the MiSTer's SD card, start the MONOCORE-1 core, then choose the ROM in the OSD menu (F12 → Load a ROM). The MiSTer framework loads the ROM into SDRAM; the bitstream does not change.
 

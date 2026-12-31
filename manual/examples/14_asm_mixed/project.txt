@@ -1,0 +1,3 @@
+name    = asm_mixed
+title   = C ET ASM
+sources = main.c mix.S

@@ -1,0 +1,4 @@
+name    = bricks
+title   = CASSE-BRIQUES
+sources = main.S
+sprites = blocks.png paddle.png

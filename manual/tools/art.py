@@ -248,8 +248,35 @@ def boom(path, rate=16000):
         frames += struct.pack('<h', v)
     w = wave.open(path, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(frames)); w.close()
 
+# ---------------------------------------------------------------- bricks of chapter 15: ball and three bricks
+# (16 x 16), paddle (32 x 32, drawn at the top of its picture)
+def bricks(folder):
+    im = Image.new('RGBA', (16, 64), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            if (2 * x - 15) ** 2 + (2 * y - 15) ** 2 < 150:
+                light = (2 * x - 11) ** 2 + (2 * y - 11) ** 2 < 20
+                im.putpixel((x, y), ((255, 255, 255) if light else (90, 220, 255)) + (255,))
+    colours = [((255, 150, 130), (230, 60, 50), (140, 30, 40)), ((255, 250, 180), (250, 200, 50), (170, 110, 20)),
+               ((170, 250, 170), (60, 190, 90), (20, 110, 60))]
+    for k, (light, body, dark) in enumerate(colours):
+        for y in range(1, 15):
+            for x in range(1, 15):
+                c = light if x == 1 or y == 1 else dark if x == 14 or y == 14 else body
+                im.putpixel((x, 16 * (k + 1) + y), c + (255,))
+    im.save(os.path.join(folder, 'blocks.png'))
+    im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    for y in range(8):
+        for x in range(32):
+            if x in (0, 31) and y in (0, 7): continue
+            c = (240, 100, 60) if x < 5 or x > 26 else (230, 235, 250) if y < 2 else (150, 160, 190) if y < 6 else (90, 90, 110)
+            im.putpixel((x, y), c + (255,))
+    im.save(os.path.join(folder, 'paddle.png'))
+
 if __name__ == '__main__':
-    for d in ('04_sprites', '06_scroll', '07_stars', '08_parallax'):
+    os.makedirs(os.path.join(EX, '15_asm_bricks'), exist_ok=True)
+    bricks(os.path.join(EX, '15_asm_bricks'))
+    for d in ('04_sprites', '06_scroll', '07_stars', '08_parallax', '14_asm_sprite'):
         os.makedirs(os.path.join(EX, d), exist_ok=True)
         sheet(os.path.join(EX, d, 'sheet.png'), SIDE if d in ('06_scroll', '08_parallax') else ORDER)
     landscape(os.path.join(EX, '06_scroll', 'landscape.png'))

@@ -90,6 +90,7 @@ h3 { font: 700 11pt 'Archivo', sans-serif; text-transform: uppercase; letter-spa
 .c-num { color: #8a3fb0; }
 .c-pre { color: #2f7d3a; }
 .c-cst { color: #8a5a00; }
+.c-reg { color: #0f7a80; }
 .terminal { background: #0f1a12; border-radius: 3mm; margin-top: 2mm; margin-bottom: 4mm; box-shadow: inset 0 0 6mm rgba(0,0,0,.6); break-inside: avoid; }
 .terminal pre { margin: 0; padding: 3mm 4mm; font: 13pt/1.15 'VT323', monospace; color: #7dff8a; white-space: pre-wrap; text-shadow: 0 0 2px rgba(125,255,138,.6); }
 .lst-cap.sh { background: #1d3022; border-radius: 3mm 3mm 0 0; }
@@ -161,12 +162,15 @@ table.notes th, table.notes td { text-align: center; }
 <li><a href="#ch11"><span class="tn">11</span><span class="tt">Passer au SDK mc</span><span class="tp"></span><span class="pg">31</span></a></li>
 <li><a href="#ch12"><span class="tn">12</span><span class="tt">Projet : NEBULA</span><span class="tp"></span><span class="pg">36</span></a></li>
 <li><a href="#ch13"><span class="tn">13</span><span class="tt">La haute résolution</span><span class="tp"></span><span class="pg">47</span></a></li>
-<li><a href="#chA"><span class="tn">A</span><span class="tt">La bibliothèque easy</span><span class="tp"></span><span class="pg">53</span></a></li>
-<li><a href="#chB"><span class="tn">B</span><span class="tt">Carte mémoire et registres</span><span class="tp"></span><span class="pg">55</span></a></li>
-<li><a href="#chC"><span class="tn">C</span><span class="tt">Limites et dépannage</span><span class="tp"></span><span class="pg">57</span></a></li>
-<li><a href="#chD"><span class="tn">D</span><span class="tt">Le SDK mc</span><span class="tp"></span><span class="pg">58</span></a></li>
+<li><a href="#ch14"><span class="tn">14</span><span class="tt">L'assembleur en douceur</span><span class="tp"></span><span class="pg">53</span></a></li>
+<li><a href="#ch15"><span class="tn">15</span><span class="tt">Projet : CASSE-BRIQUES</span><span class="tp"></span><span class="pg">61</span></a></li>
+<li><a href="#chA"><span class="tn">A</span><span class="tt">La bibliothèque easy</span><span class="tp"></span><span class="pg">66</span></a></li>
+<li><a href="#chB"><span class="tn">B</span><span class="tt">Carte mémoire et registres</span><span class="tp"></span><span class="pg">69</span></a></li>
+<li><a href="#chC"><span class="tn">C</span><span class="tt">Limites et dépannage</span><span class="tp"></span><span class="pg">71</span></a></li>
+<li><a href="#chD"><span class="tn">D</span><span class="tt">Le SDK mc</span><span class="tp"></span><span class="pg">73</span></a></li>
+<li><a href="#chE"><span class="tn">E</span><span class="tt">L'assembleur</span><span class="tp"></span><span class="pg">86</span></a></li>
 </ol></section>
-<section class="foreword"><h2>Avant-propos</h2><p>Bienvenue ! Vous avez entre les mains le manuel de la <b>MONOCORE-1</b>, une console de jeu qui n'a jamais existé dans le commerce : elle vit dans le circuit programmable (FPGA) de votre MiSTer. Elle a été conçue pour accueillir des adaptations de jeux d'arcade des années 1978 à 1995, mais aussi, et surtout, <b>vos propres jeux</b>.</p><p>Comme les ordinateurs familiaux de notre enfance, elle s'allume et attend qu'on lui dise quoi faire. Ce manuel vous apprend à le lui dire. <b>Aucune connaissance préalable n'est nécessaire</b> : nous partirons d'un écran vide pour arriver, au chapitre 9, à un jeu complet avec un titre, un score, des vies, de la musique et des explosions.</p><p>Chaque exemple de ce manuel est un vrai programme, fourni dans le dossier <code>manual/examples</code>. Les images d'écran ont été prises en le faisant tourner : ce que vous voyez est ce que vous obtiendrez.</p><div class="box know"><div class="box-t">Une langue pour le code</div><p>Comme dans presque tous les langages de programmation, les noms utilisés dans le code (fonctions, variables, fichiers, réglages) sont en <b>anglais</b> : <code>print</code> pour écrire, <code>wait_frame</code> pour attendre l'image suivante… Chaque nom est expliqué la première fois qu'il apparaît, et l'annexe A les traduit tous. Les textes affichés à l'écran, eux, sont en français.</p></div><div class="box tip"><div class="box-t">Comment lire ce manuel</div><ul><li>Les chapitres 1 à 3 installent l'atelier et font tourner un premier programme. Lisez-les dans l'ordre.</li><li>Les chapitres 4 à 8 présentent une notion chacun : le langage C, la manette, les sprites, le son, le décor.</li><li>Le chapitre 9 assemble tout dans un jeu. Le chapitre 10 ouvre le capot pour les curieux.</li><li>Les chapitres 11 et 12 présentent le SDK bas niveau mc, pour les jeux plus ambitieux, avec un shoot'em up complet.</li><li>Les annexes servent de référence : gardez-les sous la main pendant que vous programmez.</li></ul></div><p>Bon courage, et amusez-vous bien !</p></section>
+<section class="foreword"><h2>Avant-propos</h2><p>Bienvenue ! Vous avez entre les mains le manuel de la <b>MONOCORE-1</b>, une console de jeu qui n'a jamais existé dans le commerce : elle vit dans le circuit programmable (FPGA) de votre MiSTer. Elle a été conçue pour accueillir des adaptations de jeux d'arcade des années 1978 à 1995, mais aussi, et surtout, <b>vos propres jeux</b>.</p><p>Comme les ordinateurs familiaux de notre enfance, elle s'allume et attend qu'on lui dise quoi faire. Ce manuel vous apprend à le lui dire. <b>Aucune connaissance préalable n'est nécessaire</b> : nous partirons d'un écran vide pour arriver, au chapitre 9, à un jeu complet avec un titre, un score, des vies, de la musique et des explosions.</p><p>Chaque exemple de ce manuel est un vrai programme, fourni dans le dossier <code>manual/examples</code>. Les images d'écran ont été prises en le faisant tourner : ce que vous voyez est ce que vous obtiendrez.</p><div class="box know"><div class="box-t">Une langue pour le code</div><p>Comme dans presque tous les langages de programmation, les noms utilisés dans le code (fonctions, variables, fichiers, réglages) sont en <b>anglais</b> : <code>print</code> pour écrire, <code>wait_frame</code> pour attendre l'image suivante… Chaque nom est expliqué la première fois qu'il apparaît, et l'annexe A les traduit tous. Les textes affichés à l'écran, eux, sont en français.</p></div><div class="box tip"><div class="box-t">Comment lire ce manuel</div><ul><li>Les chapitres 1 à 3 installent l'atelier et font tourner un premier programme. Lisez-les dans l'ordre.</li><li>Les chapitres 4 à 8 présentent une notion chacun : le langage C, la manette, les sprites, le son, le décor.</li><li>Le chapitre 9 assemble tout dans un jeu. Le chapitre 10 ouvre le capot pour les curieux.</li><li>Les chapitres 11 et 12 présentent le SDK bas niveau mc, pour les jeux plus ambitieux, avec un shoot'em up complet.</li><li>Les chapitres 14 et 15 sont une initiation en douceur à l'assembleur, le langage du processeur, avec un casse-briques complet. On peut les lire dès la fin du chapitre 6.</li><li>Les annexes servent de référence : gardez-les sous la main pendant que vous programmez.</li></ul></div><p>Bon courage, et amusez-vous bien !</p></section>
 <section class="chap-open c1"><div class="chap-num">1</div><div class="chap-band"></div><h1 id="ch1">La MONOCORE-1 en un coup d'oeil</h1><p class="lead">Ce qu'il y a dans la boîte, et comment l'image et le son sont fabriqués.</p></section>
 <p>La MONOCORE-1 est une console complète : un processeur, une mémoire, un circuit vidéo, un circuit sonore, et jusqu'à quatre manettes et un clavier. Un programme de jeu, une <b>ROM</b>, est un fichier <code>.mnc</code> que l'on charge depuis le menu du MiSTer ou que l'on glisse dans le simulateur.</p>
 <table class="specs"><thead><tr><th>Élément</th><th>Caractéristiques</th></tr></thead><tbody><tr><td>Processeur</td><td>RISC-V 32 bits à 50 MHz, environ 47 millions d'instructions par seconde</td></tr><tr><td>Mémoire</td><td>128 Ko de mémoire de travail, 32 Ko de mémoire sauvegardée, ROM jusqu'à 32 Mo</td></tr><tr><td>Image</td><td>320 x 240 pixels par défaut (de 224 x 192 à 384 x 288), 60 images par seconde, 4096 couleurs à l'écran parmi 32 768</td></tr><tr><td>Plans</td><td>4 plans de tuiles qui défilent, chacun dans sa direction</td></tr><tr><td>Sprites</td><td>512 objets mobiles, agrandis ou réduits à volonté, retournés, jusqu'à 64 par ligne</td></tr><tr><td>Son</td><td>8 voix d'échantillons (dont le format ADPCM des bornes d'arcade), 8 générateurs de notes et de bruit, stéréo 48 kHz</td></tr><tr><td>Commandes</td><td>4 manettes : 4 directions, 6 boutons, START et COIN (pièce), sticks analogiques, paddles et spinners ; un clavier USB</td></tr><tr><td>Cartouche</td><td>sur la MiSTer, une ou deux mémoires Flash de 8 Mo branchées sur le port USER</td></tr></tbody></table>
@@ -1580,11 +1584,486 @@ sources = main.c</pre></div>
 <p>Les sprites se placent en pixels de l'image complète : en 640 x 480, un sprite de 16 x 16 paraît deux fois plus petit qu'en 320 x 240. <code>mc_sprite_zoom</code> le grandit sans dessin supplémentaire ; c'est ce que fait CARNET pour son curseur, une case de 8 x 8 doublée en hauteur. Le budget par ligne ne change pas : 64 sprites et 1280 pixels de sprites.</p>
 <h2>Pour aller plus loin</h2>
 <ol><li>Ajoutez une ligne de règle (les numéros de colonnes) sous la barre de titre.</li><li>Gardez le texte dans la mémoire sauvegardée (NVRAM), pour le retrouver au prochain lancement.</li><li>Changez la police : rendez-en une avec le <code>make_font.py</code> de MONOTRACKER.</li><li>Passez CARNET en 640 x 240, sans entrelacement : une seule carte de 128 x 32 tuiles de 8 x 8 couvre alors l'écran, et les caractères redeviennent des cases de 8 x 8.</li></ol>
+<section class="chap-open c2"><div class="chap-num">14</div><div class="chap-band"></div><h1 id="ch14">L'assembleur en douceur</h1><p class="lead">Parler directement au processeur, un petit ordre à la fois, sans perdre les facilités de easy.</p></section>
+<p>Le processeur de la console ne comprend pas le C. Il ne connaît que des ordres minuscules, les <b>instructions</b> : additionner deux nombres, lire une case de la mémoire, sauter plus loin si un nombre est nul. Quand vous construisez une ROM, clang traduit votre C en une longue suite de ces instructions. L'<b>assembleur</b> est le langage où l'on écrit cette suite soi-même : une ligne, une instruction.</p>
+<p>À quoi bon ? D'abord à comprendre, enfin, ce qui se passe dans la machine. Ensuite parce que c'est un jeu en soi, celui des programmeurs des consoles d'autrefois. Et ce que vous apprendrez servira ailleurs : la MONOCORE-1 a un processeur <b>RISC-V</b>, une famille récente et ouverte que l'on trouve dans de vraies puces, et dont le jeu d'instructions de base est petit et régulier. Il en suffit d'une vingtaine pour écrire un jeu.</p>
+<div class="box tip"><div class="box-t">Avant de commencer</div><p>Il est utile d'avoir lu les chapitres 3 à 6 : les fonctions de <code>easy</code> sont les mêmes ici. Chaque exemple donne en commentaire l'équivalent en C.</p></div>
+<h2>BONJOUR, version processeur</h2>
+<p>Un programme en assembleur se range dans un fichier qui finit par <code>.S</code>, nommé dans <code>project.txt</code>. Le reste ne change pas : même commande pour construire, même ROM.</p>
+<div class="listing nonum"><div class="lst-cap"><span>LISTING</span> 14_asm_hello/project.txt</div><pre>name    = asm_hello
+title   = BONJOUR ASM
+sources = main.S</pre></div>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_hello/main.S</div><pre><span class="ln">  1</span><span class="c-com">// Chapter 14: BONJOUR, in assembly</span>
+<span class="ln">  2</span>    <span class="c-pre">.globl</span> main
+<span class="ln">  3</span><span class="c-pre">main:</span>
+<span class="ln">  4</span>    <span class="c-kw">call</span> init               <span class="c-com">// init();</span>
+<span class="ln">  5</span> 
+<span class="ln">  6</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>              <span class="c-com">// background(0, 0, 120);</span>
+<span class="ln">  7</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">0</span>
+<span class="ln">  8</span>    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-num">120</span>
+<span class="ln">  9</span>    <span class="c-kw">call</span> background
+<span class="ln"> 10</span> 
+<span class="ln"> 11</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">15</span>             <span class="c-com">// print(15, 14, message);</span>
+<span class="ln"> 12</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">14</span>
+<span class="ln"> 13</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, message
+<span class="ln"> 14</span>    <span class="c-kw">call</span> print
+<span class="ln"> 15</span> 
+<span class="ln"> 16</span><span class="c-pre">forever:</span>
+<span class="ln"> 17</span>    <span class="c-kw">call</span> wait_frame         <span class="c-com">// for (;;) wait_frame();</span>
+<span class="ln"> 18</span>    <span class="c-kw">j</span>    forever
+<span class="ln"> 19</span> 
+<span class="ln"> 20</span>    <span class="c-pre">.data</span>
+<span class="ln"> 21</span><span class="c-pre">message:</span>
+<span class="ln"> 22</span>    <span class="c-pre">.asciz</span> <span class="c-str">"BONJOUR !"</span></pre></div>
+<div class="terminal"><pre>cd manual/examples/14_asm_hello
+python3 ../../../sdk/build.py</pre></div>
+<figure class="tv small"><div class="bezel"><img src="images/screen_14_hello.png"></div><figcaption>Le même BONJOUR qu'au chapitre 3, ou presque.</figcaption></figure>
+<ul><li><b>Une instruction</b> s'écrit en retrait : son nom, puis ce sur quoi elle travaille. <code>li a0, 15</code> (<i>load immediate</i>, charger une valeur) met le nombre 15 dans <code>a0</code>.</li><li><b>Une étiquette</b> (<i>label</i>), collée à gauche et suivie de deux-points, donne un nom à un endroit du programme. <code>j forever</code> (<i>jump</i>, sauter) y retourne : voilà notre boucle sans fin.</li><li><code>call print</code> appelle une fonction. Ses paramètres ont été déposés juste avant dans <code>a0</code>, <code>a1</code> et <code>a2</code>, dans l'ordre du C.</li><li><code>la a2, message</code> (<i>load address</i>, charger une adresse) donne non pas le texte, mais l'endroit de la mémoire où il commence.</li><li><b>Une directive</b> commence par un point et s'adresse à l'outil, pas au processeur. <code>.globl main</code> rend <code>main</code> visible du reste de la console, <code>.data</code> annonce des données, <code>.asciz</code> range un texte.</li><li><code>//</code> commence un commentaire, comme en C. N'utilisez pas <code>#</code>, réservé à <code>#define</code>.</li></ul>
+<h2>Les registres</h2>
+<p><code>a0</code>, <code>a1</code>… sont des <b>registres</b> : 32 cases placées dans le processeur même, qui contiennent chacune un nombre de 32 bits. Tous les calculs passent par elles. Elles remplacent les variables du C, mais leurs noms sont fixés, et chacune a son usage :</p>
+<table class="ref"><thead><tr><th>Registres</th><th>Usage</th><th>Après un call</th></tr></thead><tbody><tr><td><code>a0</code> à <code>a7</code></td><td>paramètres d'une fonction ; le résultat revient dans <code>a0</code></td><td><b>perdus</b></td></tr><tr><td><code>t0</code> à <code>t6</code></td><td>brouillon, pour un calcul de quelques lignes (<i>temporary</i>)</td><td><b>perdus</b></td></tr><tr><td><code>s0</code> à <code>s11</code></td><td>valeurs à garder : position du héros, score… (<i>saved</i>)</td><td>conservés</td></tr><tr><td><code>ra</code></td><td>adresse de retour : où reprendre après la fonction (<i>return address</i>)</td><td>remplacé</td></tr><tr><td><code>sp</code></td><td>sommet de la pile (<i>stack pointer</i>) : n'y touchez qu'avec <code>push</code> et <code>pop</code></td><td>conservé</td></tr><tr><td><code>zero</code></td><td>vaut toujours 0</td><td>0</td></tr><tr><td><code>gp</code> et <code>tp</code></td><td>réservés : n'y touchez pas</td><td>conservés</td></tr></tbody></table>
+<div class="box warn"><div class="box-t">La règle à retenir</div><p><b>Un <code>call</code> peut effacer tous les registres <code>a</code> et <code>t</code>.</b> Ce qui doit survivre à un appel va dans un registre <code>s</code>. La plupart des erreurs de débutant viennent de là.</p></div>
+<h2>Calculer, répéter, regarder</h2>
+<p>Ce programme additionne les nombres de 1 à 10, affiche le résultat, puis fait une chose que le C ne permet pas : il montre tous les registres.</p>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_registers/main.S</div><pre><span class="ln">  1</span><span class="c-com">// Chapter 14: a loop, a sum, and the registers shown on the screen</span>
+<span class="ln">  2</span>    <span class="c-pre">.globl</span> main
+<span class="ln">  3</span><span class="c-pre">main:</span>
+<span class="ln">  4</span>    <span class="c-kw">call</span> init
+<span class="ln">  5</span> 
+<span class="ln">  6</span>    <span class="c-kw">li</span>   <span class="c-reg">s0</span>, <span class="c-num">0</span>              <span class="c-com">// s0: the sum</span>
+<span class="ln">  7</span>    <span class="c-kw">li</span>   <span class="c-reg">s1</span>, <span class="c-num">1</span>              <span class="c-com">// s1: the number to add, from 1 to 10</span>
+<span class="ln">  8</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">10</span>
+<span class="ln">  9</span><span class="c-pre">again:</span>
+<span class="ln"> 10</span>    <span class="c-kw">add</span>  <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-reg">s1</span>         <span class="c-com">// sum = sum + number</span>
+<span class="ln"> 11</span>    <span class="c-kw">addi</span> <span class="c-reg">s1</span>, <span class="c-reg">s1</span>, <span class="c-num">1</span>          <span class="c-com">// number = number + 1</span>
+<span class="ln"> 12</span>    <span class="c-kw">ble</span>  <span class="c-reg">s1</span>, <span class="c-reg">t0</span>, again      <span class="c-com">// while number &lt;= 10</span>
+<span class="ln"> 13</span> 
+<span class="ln"> 14</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>              <span class="c-com">// print(1, 3, text);</span>
+<span class="ln"> 15</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">3</span>
+<span class="ln"> 16</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, text
+<span class="ln"> 17</span>    <span class="c-kw">call</span> print
+<span class="ln"> 18</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">21</span>             <span class="c-com">// print_num(21, 3, sum, 3, 1);</span>
+<span class="ln"> 19</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">3</span>
+<span class="ln"> 20</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s0</span>
+<span class="ln"> 21</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">3</span>
+<span class="ln"> 22</span>    <span class="c-kw">li</span>   <span class="c-reg">a4</span>, <span class="c-num">1</span>
+<span class="ln"> 23</span>    <span class="c-kw">call</span> print_num
+<span class="ln"> 24</span> 
+<span class="ln"> 25</span>    <span class="c-kw">show_regs</span> <span class="c-num">8</span>             <span class="c-com">// all the registers, from row 8</span>
+<span class="ln"> 26</span> 
+<span class="ln"> 27</span><span class="c-pre">forever:</span>
+<span class="ln"> 28</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 29</span>    <span class="c-kw">j</span>    forever
+<span class="ln"> 30</span> 
+<span class="ln"> 31</span>    <span class="c-pre">.data</span>
+<span class="ln"> 32</span><span class="c-pre">text:</span>
+<span class="ln"> 33</span>    <span class="c-pre">.asciz</span> <span class="c-str">"SOMME DE 1 À 10 ="</span></pre></div>
+<figure class="tv small"><div class="bezel"><img src="images/screen_14_registers.png"></div><figcaption>show_regs affiche les registres en hexadécimal : s0 contient 37, c'est-à-dire 55.</figcaption></figure>
+<p><code>add s0, s0, s1</code> se lit « <code>s0</code> reçoit <code>s0</code> plus <code>s1</code> » : la destination vient toujours en premier. <code>addi</code> ajoute un nombre écrit dans l'instruction (de -2048 à 2047). <code>ble s1, t0, again</code> (<i>branch if less or equal</i>) saute à <code>again</code> si <code>s1</code> est inférieur ou égal à <code>t0</code> ; sinon le processeur passe simplement à la ligne suivante.</p>
+<p><code>show_regs 8</code> n'est pas une instruction du processeur, mais un outil de la bibliothèque : il écrit les registres à partir de la ligne 8 du texte, sur 11 lignes, <b>sans en modifier aucun</b>. Glissez-le n'importe où pour voir ce que fait votre programme. Les valeurs sont en hexadécimal (base 16) : <code>37</code> vaut 3 x 16 + 7 = 55, et <code>0000000B</code>, dans <code>s1</code>, vaut 11, le premier nombre refusé par la boucle. Remarquez <code>t0</code> : nous y avions mis 10, et les appels à <code>print</code> l'ont effacé. <code>pc</code> (<i>program counter</i>) est l'adresse où en est le programme.</p>
+<h2>Décider</h2>
+<p>Il n'y a ni <code>if</code>, ni <code>else</code>, ni <code>while</code> : seulement des sauts. L'astuce est de sauter <b>par-dessus</b> ce qu'on ne veut pas faire, donc de tester la condition contraire :</p>
+<table class=""><thead><tr><th>En C</th><th>En assembleur</th></tr></thead><tbody><tr><td><code>if (a0 != 0) s0 = s0 + 2;</code></td><td><code>beqz a0, skip</code><br><code>addi s0, s0, 2</code><br><code>skip:</code></td></tr><tr><td><code>if (s0 &lt; t0) s1 = 1; else s1 = 5;</code></td><td><code>bge s0, t0, other</code><br><code>li s1, 1</code><br><code>j done</code><br><code>other:</code><br><code>li s1, 5</code><br><code>done:</code></td></tr><tr><td><code>for (s0 = 0; s0 &lt; 8; s0++) { … }</code></td><td><code>li s0, 0</code><br><code>loop:</code><br>…<br><code>addi s0, s0, 1</code><br><code>li t0, 8</code><br><code>blt s0, t0, loop</code></td></tr></tbody></table>
+<h2>La mémoire</h2>
+<p>Douze registres <code>s</code>, c'est peu pour un jeu. Le reste vit en mémoire, et il faut aller l'y chercher : on met l'adresse dans un registre, on lit la valeur, on calcule, on la range.</p>
+<div class="listing nonum"><pre>    <span class="c-kw">la</span>   <span class="c-reg">t0</span>, presses        <span class="c-com">// t0: address of the variable</span>
+    <span class="c-kw">lw</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)          <span class="c-com">// load word: read 32 bits at this address</span>
+    <span class="c-kw">addi</span> <span class="c-reg">t1</span>, <span class="c-reg">t1</span>, <span class="c-num">1</span>
+    <span class="c-kw">sw</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)          <span class="c-com">// store word: write them back</span></pre></div>
+<p>Le nombre devant la parenthèse s'ajoute à l'adresse : <code>4(t0)</code> désigne le mot suivant, car un mot de 32 bits occupe 4 octets. <code>lbu</code> et <code>sb</code> lisent et écrivent un seul octet (un caractère, par exemple), <code>lh</code> et <code>sh</code> 16 bits.</p>
+<ul><li><code>.data</code> : les variables. <code>.word 0</code> en réserve une de 32 bits, qui vaut 0 au départ.</li><li><code>.section .rodata</code> : les constantes (textes, tableaux), qui restent dans la ROM et ne se modifient pas.</li><li><code>.text</code> : le programme. À écrire si des instructions suivent des données.</li></ul>
+<div class="box warn"><div class="box-t">Les mots aiment les multiples de 4</div><p><code>lw</code> et <code>sw</code> demandent une adresse multiple de 4, <code>lh</code> et <code>sh</code> une adresse paire : sinon, la console s'arrête. Placez les <code>.word</code> en premier et les textes à la fin, ou écrivez <code>.balign 4</code> avant un <code>.word</code> qui suit un texte.</p></div>
+<h2>Un sprite et une fonction</h2>
+<p>Voici de quoi piloter un vaisseau. Les noms de <code>project.txt</code> (<code>sheet</code>), les boutons (<code>PAD_LEFT</code>…) et les notes (<code>NOTE_A4</code>…) existent aussi en assembleur, sans rien déclarer.</p>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_sprite/main.S</div><pre><span class="ln">  1</span><span class="c-com">// Chapter 14: the joypad moves a ship; variables in memory, a function</span>
+<span class="ln">  2</span><span class="c-pre">#define</span> <span class="c-cst">SHIP</span>   (sheet + <span class="c-num">0</span>)
+<span class="ln">  3</span><span class="c-pre">#define</span> <span class="c-cst">STAR</span>   (sheet + <span class="c-num">1</span>)
+<span class="ln">  4</span><span class="c-pre">#define</span> <span class="c-cst">SPEED</span>  <span class="c-num">2</span>
+<span class="ln">  5</span> 
+<span class="ln">  6</span>    <span class="c-pre">.globl</span> main
+<span class="ln">  7</span><span class="c-pre">main:</span>
+<span class="ln">  8</span>    <span class="c-kw">call</span> init
+<span class="ln">  9</span>    <span class="c-kw">li</span>   <span class="c-reg">s0</span>, <span class="c-num">152</span>            <span class="c-com">// s0: x of the ship</span>
+<span class="ln"> 10</span>    <span class="c-kw">li</span>   <span class="c-reg">s1</span>, <span class="c-num">120</span>            <span class="c-com">// s1: y of the ship</span>
+<span class="ln"> 11</span> 
+<span class="ln"> 12</span><span class="c-pre">forever:</span>
+<span class="ln"> 13</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 14</span> 
+<span class="ln"> 15</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>              <span class="c-com">// if (held(1, PAD_LEFT)) x = x - SPEED;</span>
+<span class="ln"> 16</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_LEFT</span>
+<span class="ln"> 17</span>    <span class="c-kw">call</span> held
+<span class="ln"> 18</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, not_left       <span class="c-com">// 0: the button is up, skip the next line</span>
+<span class="ln"> 19</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, -<span class="c-cst">SPEED</span>
+<span class="ln"> 20</span><span class="c-pre">not_left:</span>
+<span class="ln"> 21</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 22</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_RIGHT</span>
+<span class="ln"> 23</span>    <span class="c-kw">call</span> held
+<span class="ln"> 24</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, not_right
+<span class="ln"> 25</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-cst">SPEED</span>
+<span class="ln"> 26</span><span class="c-pre">not_right:</span>
+<span class="ln"> 27</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 28</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_UP</span>
+<span class="ln"> 29</span>    <span class="c-kw">call</span> held
+<span class="ln"> 30</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, not_up
+<span class="ln"> 31</span>    <span class="c-kw">addi</span> <span class="c-reg">s1</span>, <span class="c-reg">s1</span>, -<span class="c-cst">SPEED</span>
+<span class="ln"> 32</span><span class="c-pre">not_up:</span>
+<span class="ln"> 33</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 34</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_DOWN</span>
+<span class="ln"> 35</span>    <span class="c-kw">call</span> held
+<span class="ln"> 36</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, not_down
+<span class="ln"> 37</span>    <span class="c-kw">addi</span> <span class="c-reg">s1</span>, <span class="c-reg">s1</span>, <span class="c-cst">SPEED</span>
+<span class="ln"> 38</span><span class="c-pre">not_down:</span>
+<span class="ln"> 39</span> 
+<span class="ln"> 40</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>              <span class="c-com">// if (pressed(1, PAD_B1)) count_press();</span>
+<span class="ln"> 41</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_B1</span>
+<span class="ln"> 42</span>    <span class="c-kw">call</span> pressed
+<span class="ln"> 43</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, not_b1
+<span class="ln"> 44</span>    <span class="c-kw">call</span> count_press
+<span class="ln"> 45</span><span class="c-pre">not_b1:</span>
+<span class="ln"> 46</span> 
+<span class="ln"> 47</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>              <span class="c-com">// sprite(0, x, y, SHIP);</span>
+<span class="ln"> 48</span>    <span class="c-kw">mv</span>   <span class="c-reg">a1</span>, <span class="c-reg">s0</span>
+<span class="ln"> 49</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s1</span>
+<span class="ln"> 50</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-cst">SHIP</span>
+<span class="ln"> 51</span>    <span class="c-kw">call</span> sprite
+<span class="ln"> 52</span>    <span class="c-kw">j</span>    forever
+<span class="ln"> 53</span> 
+<span class="ln"> 54</span><span class="c-com">// adds 1 to the variable "presses", shows it, and puts a star on the ship</span>
+<span class="ln"> 55</span><span class="c-pre">count_press:</span>
+<span class="ln"> 56</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>                 <span class="c-com">// this function calls others: keep the way back</span>
+<span class="ln"> 57</span> 
+<span class="ln"> 58</span>    <span class="c-kw">la</span>   <span class="c-reg">t0</span>, presses        <span class="c-com">// presses = presses + 1;</span>
+<span class="ln"> 59</span>    <span class="c-kw">lw</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)
+<span class="ln"> 60</span>    <span class="c-kw">addi</span> <span class="c-reg">t1</span>, <span class="c-reg">t1</span>, <span class="c-num">1</span>
+<span class="ln"> 61</span>    <span class="c-kw">sw</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)
+<span class="ln"> 62</span> 
+<span class="ln"> 63</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">2</span>              <span class="c-com">// print_num(2, 1, presses, 4, 1);</span>
+<span class="ln"> 64</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">1</span>
+<span class="ln"> 65</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">t1</span>
+<span class="ln"> 66</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">4</span>
+<span class="ln"> 67</span>    <span class="c-kw">li</span>   <span class="c-reg">a4</span>, <span class="c-num">1</span>
+<span class="ln"> 68</span>    <span class="c-kw">call</span> print_num
+<span class="ln"> 69</span> 
+<span class="ln"> 70</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>              <span class="c-com">// sprite(1, x, y, STAR);</span>
+<span class="ln"> 71</span>    <span class="c-kw">mv</span>   <span class="c-reg">a1</span>, <span class="c-reg">s0</span>
+<span class="ln"> 72</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s1</span>
+<span class="ln"> 73</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-cst">STAR</span>
+<span class="ln"> 74</span>    <span class="c-kw">call</span> sprite
+<span class="ln"> 75</span> 
+<span class="ln"> 76</span>    <span class="c-kw">pop</span>  <span class="c-reg">ra</span>
+<span class="ln"> 77</span>    <span class="c-kw">ret</span>
+<span class="ln"> 78</span> 
+<span class="ln"> 79</span>    <span class="c-pre">.data</span>
+<span class="ln"> 80</span><span class="c-pre">presses:</span>
+<span class="ln"> 81</span>    <span class="c-pre">.word</span> <span class="c-num">0</span>                 <span class="c-com">// a variable: 32 bits, 0 at the start</span></pre></div>
+<figure class="tv small"><div class="bezel"><img src="images/screen_14_sprite.png"></div><figcaption>Le bouton 1 compte les appuis et laisse une étoile à la place du vaisseau.</figcaption></figure>
+<p><code>count_press</code> est une fonction : une étiquette, des instructions, et <code>ret</code> pour revenir. <code>call</code> note l'endroit du retour dans <code>ra</code>, et <code>ret</code> y saute. Mais <code>count_press</code> appelle à son tour <code>print_num</code>, ce qui remplace <code>ra</code> ! Il faut donc le mettre à l'abri sur la <b>pile</b>, une zone de la mémoire faite pour cela : <code>push ra</code> à l'entrée, <code>pop ra</code> à la sortie. Sans eux, <code>ret</code> tournerait en rond et le jeu se figerait.</p>
+<p>Une fonction qui se sert de registres <code>s</code> doit aussi les rendre comme elle les a trouvés : <code>push ra, s0, s1</code>, puis <code>pop ra, s0, s1</code>, avec la même liste dans le même ordre.</p>
+<div class="box know"><div class="box-t">Raccourcis</div><p><code>push</code> et <code>pop</code> sont des <b>macros</b> du SDK : des noms qui remplacent plusieurs instructions. <code>push ra</code> devient <code>addi sp, sp, -16</code> puis <code>sw ra, 0(sp)</code>. L'assembleur en a aussi : <code>li</code>, <code>la</code>, <code>call</code> ou <code>mv</code> se traduisent en une ou deux instructions plus simples. <code>mv a1, s0</code> est en réalité <code>addi a1, s0, 0</code>.</p></div>
+<h2>Mélanger C et assembleur</h2>
+<p>On peut n'écrire qu'une fonction en assembleur et garder le reste en C. C'est souvent le meilleur usage, et une façon agréable de s'exercer. Il suffit de nommer les deux fichiers :</p>
+<div class="listing nonum"><div class="lst-cap"><span>LISTING</span> 14_asm_mixed/project.txt</div><pre>name    = asm_mixed
+title   = C ET ASM
+sources = main.c mix.S</pre></div>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_mixed/mix.S</div><pre><span class="ln">  1</span><span class="c-com">// int mix(int a, int b, int amount): from a (amount 0) to b (amount 256)</span>
+<span class="ln">  2</span>    <span class="c-pre">.globl</span> mix
+<span class="ln">  3</span><span class="c-pre">mix:</span>
+<span class="ln">  4</span>    <span class="c-kw">sub</span>  <span class="c-reg">a1</span>, <span class="c-reg">a1</span>, <span class="c-reg">a0</span>         <span class="c-com">// b - a</span>
+<span class="ln">  5</span>    <span class="c-kw">mul</span>  <span class="c-reg">a1</span>, <span class="c-reg">a1</span>, <span class="c-reg">a2</span>         <span class="c-com">// times amount</span>
+<span class="ln">  6</span>    <span class="c-kw">srai</span> <span class="c-reg">a1</span>, <span class="c-reg">a1</span>, <span class="c-num">8</span>          <span class="c-com">// divided by 256</span>
+<span class="ln">  7</span>    <span class="c-kw">add</span>  <span class="c-reg">a0</span>, <span class="c-reg">a0</span>, <span class="c-reg">a1</span>         <span class="c-com">// plus a: the result goes back in a0</span>
+<span class="ln">  8</span>    <span class="c-kw">ret</span></pre></div>
+<div style="break-inside:avoid"><div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_mixed/main.c</div><pre><span class="ln">  1</span><span class="c-pre">#include "easy.h"</span>
+<span class="ln">  2</span> 
+<span class="ln">  3</span><span class="c-com">// written in assembly, in mix.S</span>
+<span class="ln">  4</span><span class="c-kw">int</span> mix(<span class="c-kw">int</span> a, <span class="c-kw">int</span> b, <span class="c-kw">int</span> amount);
+<span class="ln">  5</span> 
+<span class="ln">  6</span><span class="c-kw">int</span> main(<span class="c-kw">void</span>) {
+<span class="ln">  7</span>  init();
+<span class="ln">  8</span>  print(<span class="c-num">4</span>, <span class="c-num">14</span>, <span class="c-str">"FONDU CALCULÉ EN ASSEMBLEUR"</span>);
+<span class="ln">  9</span>  <span class="c-kw">for</span> (;;) {
+<span class="ln"> 10</span>    wait_frame();
+<span class="ln"> 11</span>    <span class="c-kw">int</span> amount = frame_count % <span class="c-num">512</span>;               <span class="c-com">// 0 to 255, then back to 0</span>
+<span class="ln"> 12</span>    <span class="c-kw">if</span> (amount &gt; <span class="c-num">255</span>) amount = <span class="c-num">511</span> - amount;
+<span class="ln"> 13</span>    background(mix(<span class="c-num">0</span>, <span class="c-num">200</span>, amount), mix(<span class="c-num">20</span>, <span class="c-num">60</span>, amount), mix(<span class="c-num">120</span>, <span class="c-num">0</span>, amount));
+<span class="ln"> 14</span>  }
+<span class="ln"> 15</span>}</pre></div></div>
+<p>Le C dépose <code>a</code>, <code>b</code> et <code>amount</code> dans <code>a0</code>, <code>a1</code> et <code>a2</code>, et trouve le résultat dans <code>a0</code>. <code>mix</code> n'appelle personne : pas besoin de <code>push ra</code>. <code>srai a1, a1, 8</code> décale les bits de 8 rangs vers la droite, ce qui divise par 256 en une seule instruction. Les fichiers doivent porter des noms différents : <code>main.c</code> et <code>main.S</code> ne peuvent pas aller ensemble.</p>
+<h2>Toucher le matériel</h2>
+<p>Les registres de la console (chapitre 10, annexe B) sont des adresses comme les autres. Leurs noms sont ceux de <code>monocore.h</code>. Ceci change la couleur du fond sans passer par <code>background</code> :</p>
+<div class="listing nonum"><pre>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-cst">PALETTE</span> + <span class="c-num">2</span> * <span class="c-num">4095</span>     <span class="c-com">// colour 4095, 2 bytes per colour</span>
+    <span class="c-kw">li</span>   <span class="c-reg">t1</span>, <span class="c-cst">RGB555</span>(<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">120</span>)
+    <span class="c-kw">sh</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)</pre></div>
+<h2>À vous de jouer</h2>
+<ol><li>Dans <code>14_asm_registers</code>, additionnez les nombres de 1 à 100. Que vaut <code>s0</code> en hexadécimal ?</li><li>Remplacez l'addition par <code>mul</code>, en partant de 1, pour calculer 10 x 9 x 8… (élargissez le nombre affiché : 3628800).</li><li>Dans <code>14_asm_sprite</code>, empêchez le vaisseau de sortir de l'écran, avec <code>bltz</code> et <code>ble</code>.</li><li>Faites entendre <code>NOTE_A4</code> à chaque appui, avec <code>tone</code> puis <code>quiet</code>.</li></ol>
+<p>L'annexe E résume les instructions, les directives et les noms utiles.</p>
+<section class="chap-open c3"><div class="chap-num">15</div><div class="chap-band"></div><h1 id="ch15">Projet : CASSE-BRIQUES</h1><p class="lead">Un jeu complet, entièrement en assembleur.</p></section>
+<div class="pair"><figure class="tv small"><div class="bezel"><img src="images/screen_15_title.png"></div><figcaption>L'écran titre.</figcaption></figure><figure class="tv small"><div class="bezel"><img src="images/screen_15_game.png"></div><figcaption>Le mur se vide.</figcaption></figure></div>
+<p>Une raquette, une balle, quarante-sept briques : c'est le jeu idéal pour l'assembleur. Il n'emploie que ce que vous avez vu au chapitre 14. GAUCHE et DROITE déplacent la raquette ; l'endroit où elle touche la balle décide de sa direction.</p>
+<h2>Organisation du programme</h2>
+<p>Comme au chapitre 9, chaque tour de boucle fait une image. <code>play_loop</code> se lit presque comme du français : attendre l'image, déplacer la raquette, déplacer la balle, tester la raquette, tester les briques, dessiner. Chaque étape est une petite fonction, que l'on peut comprendre seule.</p>
+<p>Toute la partie tient dans huit registres, de <code>s0</code> (abscisse de la balle) à <code>s7</code> (vies). Les fonctions du programme les modifient exprès : ce sont nos variables globales. Celles de <code>easy</code>, elles, les laissent intacts. <code>s8</code> et <code>s9</code> servent aux boucles, et les fonctions qui les emploient les sauvent d'abord.</p>
+<ul><li><b>Rebondir</b>, c'est changer le signe d'une vitesse : <code>neg s3, s3</code>.</li><li><b>La raquette</b> : l'écart entre le milieu de la balle et celui de la raquette, divisé par 8 (<code>srai</code>), donne la vitesse de côté.</li><li><b>Les briques</b> sont les sprites 2 à 55. <code>collide</code> teste chacune ; une brique cassée est un sprite caché, qui ne touche plus rien.</li><li><b>Le mur</b> est un tableau de caractères dans la ROM. <code>build_wall</code> le parcourt octet par octet avec <code>lbu</code>. Le caractère <code>'1'</code> a pour code 49 : en retirant <code>'1'</code>, il reste 0, 1 ou 2, le numéro de la couleur.</li><li><b>Les étiquettes <code>1:</code>, <code>2:</code>, <code>3:</code></b> sont locales et réutilisables : <code>1b</code> désigne la plus proche en arrière (<i>backward</i>), <code>2f</code> la plus proche en avant (<i>forward</i>).</li></ul>
+<h2>Le listing complet</h2>
+<div class="listing nonum"><div class="lst-cap"><span>LISTING</span> 15_asm_bricks/project.txt</div><pre>name    = bricks
+title   = CASSE-BRIQUES
+sources = main.S
+sprites = blocks.png paddle.png</pre></div>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 15_asm_bricks/main.S</div><pre><span class="ln">  1</span><span class="c-com">// Chapter 15: CASSE-BRIQUES, a complete game in assembly</span>
+<span class="ln">  2</span><span class="c-pre">#define</span> <span class="c-cst">BALL</span>         (blocks + <span class="c-num">0</span>)     <span class="c-com">// pictures</span>
+<span class="ln">  3</span><span class="c-pre">#define</span> <span class="c-cst">BRICK</span>        (blocks + <span class="c-num">1</span>)     <span class="c-com">// three colours: 1, 2, 3</span>
+<span class="ln">  4</span><span class="c-pre">#define</span> <span class="c-cst">PADDLE</span>       (paddle + <span class="c-num">0</span>)
+<span class="ln">  5</span> 
+<span class="ln">  6</span><span class="c-pre">#define</span> <span class="c-cst">BALL_SPRITE</span>    <span class="c-num">0</span>              <span class="c-com">// sprites</span>
+<span class="ln">  7</span><span class="c-pre">#define</span> <span class="c-cst">PADDLE_SPRITE</span>  <span class="c-num">1</span>
+<span class="ln">  8</span><span class="c-pre">#define</span> <span class="c-cst">FIRST_BRICK</span>    <span class="c-num">2</span>
+<span class="ln">  9</span> 
+<span class="ln"> 10</span><span class="c-pre">#define</span> <span class="c-cst">COLUMNS</span>      <span class="c-num">18</span>
+<span class="ln"> 11</span><span class="c-pre">#define</span> <span class="c-cst">ROWS</span>         <span class="c-num">3</span>
+<span class="ln"> 12</span><span class="c-pre">#define</span> <span class="c-cst">BRICKS</span>       (<span class="c-cst">COLUMNS</span> * <span class="c-cst">ROWS</span>)
+<span class="ln"> 13</span><span class="c-pre">#define</span> <span class="c-cst">PADDLE_Y</span>     <span class="c-num">212</span>
+<span class="ln"> 14</span><span class="c-pre">#define</span> <span class="c-cst">PADDLE_SPEED</span> <span class="c-num">4</span>
+<span class="ln"> 15</span> 
+<span class="ln"> 16</span><span class="c-com">// The state of the game stays in the s registers, which easy does not change:</span>
+<span class="ln"> 17</span><span class="c-com">//   s0 ball x    s1 ball y    s2 speed in x    s3 speed in y</span>
+<span class="ln"> 18</span><span class="c-com">//   s4 paddle x  s5 bricks left  s6 score      s7 lives</span>
+<span class="ln"> 19</span> 
+<span class="ln"> 20</span>    <span class="c-pre">.globl</span> main
+<span class="ln"> 21</span><span class="c-pre">main:</span>
+<span class="ln"> 22</span>    <span class="c-kw">call</span> init
+<span class="ln"> 23</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">10</span>
+<span class="ln"> 24</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">10</span>
+<span class="ln"> 25</span>    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-num">40</span>
+<span class="ln"> 26</span>    <span class="c-kw">call</span> background
+<span class="ln"> 27</span> 
+<span class="ln"> 28</span><span class="c-com">// ------------------------- title</span>
+<span class="ln"> 29</span><span class="c-pre">title:</span>
+<span class="ln"> 30</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">13</span>
+<span class="ln"> 31</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">14</span>
+<span class="ln"> 32</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, text_title
+<span class="ln"> 33</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">1</span>
+<span class="ln"> 34</span>    <span class="c-kw">call</span> print_ink
+<span class="ln"> 35</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">11</span>
+<span class="ln"> 36</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">17</span>
+<span class="ln"> 37</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, text_start
+<span class="ln"> 38</span>    <span class="c-kw">call</span> print
+<span class="ln"> 39</span><span class="c-pre">wait_start:</span>
+<span class="ln"> 40</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 41</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 42</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_START</span>
+<span class="ln"> 43</span>    <span class="c-kw">call</span> pressed
+<span class="ln"> 44</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, wait_start
+<span class="ln"> 45</span> 
+<span class="ln"> 46</span>    <span class="c-kw">call</span> cls
+<span class="ln"> 47</span>    <span class="c-kw">li</span>   <span class="c-reg">s6</span>, <span class="c-num">0</span>
+<span class="ln"> 48</span>    <span class="c-kw">li</span>   <span class="c-reg">s7</span>, <span class="c-num">3</span>
+<span class="ln"> 49</span>    <span class="c-kw">li</span>   <span class="c-reg">s4</span>, <span class="c-num">144</span>
+<span class="ln"> 50</span><span class="c-pre">new_wall:</span>
+<span class="ln"> 51</span>    <span class="c-kw">call</span> build_wall
+<span class="ln"> 52</span><span class="c-pre">new_ball:</span>
+<span class="ln"> 53</span>    <span class="c-kw">li</span>   <span class="c-reg">s0</span>, <span class="c-num">152</span>
+<span class="ln"> 54</span>    <span class="c-kw">li</span>   <span class="c-reg">s1</span>, <span class="c-num">120</span>
+<span class="ln"> 55</span>    <span class="c-kw">li</span>   <span class="c-reg">s2</span>, <span class="c-num">1</span>
+<span class="ln"> 56</span>    <span class="c-kw">li</span>   <span class="c-reg">s3</span>, <span class="c-num">2</span>
+<span class="ln"> 57</span>    <span class="c-kw">call</span> show_score
+<span class="ln"> 58</span> 
+<span class="ln"> 59</span><span class="c-com">// ------------------------- one turn = one frame</span>
+<span class="ln"> 60</span><span class="c-pre">play_loop:</span>
+<span class="ln"> 61</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 62</span>    <span class="c-kw">call</span> move_paddle
+<span class="ln"> 63</span>    <span class="c-kw">call</span> move_ball
+<span class="ln"> 64</span>    <span class="c-kw">call</span> hit_paddle
+<span class="ln"> 65</span>    <span class="c-kw">call</span> hit_bricks
+<span class="ln"> 66</span> 
+<span class="ln"> 67</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-cst">BALL_SPRITE</span>
+<span class="ln"> 68</span>    <span class="c-kw">mv</span>   <span class="c-reg">a1</span>, <span class="c-reg">s0</span>
+<span class="ln"> 69</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s1</span>
+<span class="ln"> 70</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-cst">BALL</span>
+<span class="ln"> 71</span>    <span class="c-kw">call</span> sprite
+<span class="ln"> 72</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-cst">PADDLE_SPRITE</span>
+<span class="ln"> 73</span>    <span class="c-kw">mv</span>   <span class="c-reg">a1</span>, <span class="c-reg">s4</span>
+<span class="ln"> 74</span>    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-cst">PADDLE_Y</span>
+<span class="ln"> 75</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-cst">PADDLE</span>
+<span class="ln"> 76</span>    <span class="c-kw">call</span> sprite
+<span class="ln"> 77</span> 
+<span class="ln"> 78</span>    <span class="c-kw">beqz</span> <span class="c-reg">s5</span>, new_wall               <span class="c-com">// no brick left: another wall</span>
+<span class="ln"> 79</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">240</span>
+<span class="ln"> 80</span>    <span class="c-kw">blt</span>  <span class="c-reg">s1</span>, <span class="c-reg">t0</span>, play_loop          <span class="c-com">// the ball is still on the screen</span>
+<span class="ln"> 81</span> 
+<span class="ln"> 82</span>    <span class="c-com">// ball lost</span>
+<span class="ln"> 83</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 84</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">150</span>
+<span class="ln"> 85</span>    <span class="c-kw">call</span> noise
+<span class="ln"> 86</span>    <span class="c-kw">li</span>   <span class="c-reg">s8</span>, <span class="c-num">30</span>                     <span class="c-com">// half a second</span>
+<span class="ln"> 87</span><span class="c-pre">lost_wait:</span>
+<span class="ln"> 88</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 89</span>    <span class="c-kw">addi</span> <span class="c-reg">s8</span>, <span class="c-reg">s8</span>, -<span class="c-num">1</span>
+<span class="ln"> 90</span>    <span class="c-kw">bnez</span> <span class="c-reg">s8</span>, lost_wait
+<span class="ln"> 91</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln"> 92</span>    <span class="c-kw">call</span> quiet
+<span class="ln"> 93</span>    <span class="c-kw">addi</span> <span class="c-reg">s7</span>, <span class="c-reg">s7</span>, -<span class="c-num">1</span>
+<span class="ln"> 94</span>    <span class="c-kw">bnez</span> <span class="c-reg">s7</span>, new_ball
+<span class="ln"> 95</span>    <span class="c-kw">call</span> show_score
+<span class="ln"> 96</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">14</span>
+<span class="ln"> 97</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">12</span>
+<span class="ln"> 98</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, text_over
+<span class="ln"> 99</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">4</span>
+<span class="ln">100</span>    <span class="c-kw">call</span> print_ink
+<span class="ln">101</span>    <span class="c-kw">j</span>    title
+<span class="ln">102</span> 
+<span class="ln">103</span><span class="c-com">// ------------------------- paddle: left and right, from 0 to 288</span>
+<span class="ln">104</span><span class="c-pre">move_paddle:</span>
+<span class="ln">105</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>
+<span class="ln">106</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln">107</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_LEFT</span>
+<span class="ln">108</span>    <span class="c-kw">call</span> held
+<span class="ln">109</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, <span class="c-num">1f</span>
+<span class="ln">110</span>    <span class="c-kw">addi</span> <span class="c-reg">s4</span>, <span class="c-reg">s4</span>, -<span class="c-cst">PADDLE_SPEED</span>
+<span class="ln">111</span>    <span class="c-kw">bgez</span> <span class="c-reg">s4</span>, <span class="c-num">1f</span>
+<span class="ln">112</span>    <span class="c-kw">li</span>   <span class="c-reg">s4</span>, <span class="c-num">0</span>
+<span class="ln">113</span><span class="c-pre">1:</span>  <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln">114</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_RIGHT</span>
+<span class="ln">115</span>    <span class="c-kw">call</span> held
+<span class="ln">116</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, <span class="c-num">2f</span>
+<span class="ln">117</span>    <span class="c-kw">addi</span> <span class="c-reg">s4</span>, <span class="c-reg">s4</span>, <span class="c-cst">PADDLE_SPEED</span>
+<span class="ln">118</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">288</span>
+<span class="ln">119</span>    <span class="c-kw">ble</span>  <span class="c-reg">s4</span>, <span class="c-reg">t0</span>, <span class="c-num">2f</span>
+<span class="ln">120</span>    <span class="c-kw">mv</span>   <span class="c-reg">s4</span>, <span class="c-reg">t0</span>
+<span class="ln">121</span><span class="c-pre">2:</span>  <span class="c-kw">pop</span>  <span class="c-reg">ra</span>
+<span class="ln">122</span>    <span class="c-kw">ret</span>
+<span class="ln">123</span> 
+<span class="ln">124</span><span class="c-com">// ------------------------- ball: moves, bounces on three edges</span>
+<span class="ln">125</span><span class="c-pre">move_ball:</span>
+<span class="ln">126</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>
+<span class="ln">127</span>    <span class="c-kw">add</span>  <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-reg">s2</span>
+<span class="ln">128</span>    <span class="c-kw">add</span>  <span class="c-reg">s1</span>, <span class="c-reg">s1</span>, <span class="c-reg">s3</span>
+<span class="ln">129</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">304</span>
+<span class="ln">130</span>    <span class="c-kw">bltz</span> <span class="c-reg">s0</span>, <span class="c-num">1f</span>                     <span class="c-com">// left edge</span>
+<span class="ln">131</span>    <span class="c-kw">ble</span>  <span class="c-reg">s0</span>, <span class="c-reg">t0</span>, <span class="c-num">2f</span>                 <span class="c-com">// not at the right edge</span>
+<span class="ln">132</span><span class="c-pre">1:</span>  <span class="c-kw">neg</span>  <span class="c-reg">s2</span>, <span class="c-reg">s2</span>
+<span class="ln">133</span>    <span class="c-kw">add</span>  <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-reg">s2</span>
+<span class="ln">134</span><span class="c-pre">2:</span>  <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">16</span>
+<span class="ln">135</span>    <span class="c-kw">bge</span>  <span class="c-reg">s1</span>, <span class="c-reg">t0</span>, <span class="c-num">3f</span>                 <span class="c-com">// not at the top (the score is above)</span>
+<span class="ln">136</span>    <span class="c-kw">neg</span>  <span class="c-reg">s3</span>, <span class="c-reg">s3</span>
+<span class="ln">137</span>    <span class="c-kw">add</span>  <span class="c-reg">s1</span>, <span class="c-reg">s1</span>, <span class="c-reg">s3</span>
+<span class="ln">138</span><span class="c-pre">3:</span>  <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>
+<span class="ln">139</span>    <span class="c-kw">call</span> quiet                      <span class="c-com">// ends the bip of the frame before</span>
+<span class="ln">140</span>    <span class="c-kw">pop</span>  <span class="c-reg">ra</span>
+<span class="ln">141</span>    <span class="c-kw">ret</span>
+<span class="ln">142</span> 
+<span class="ln">143</span><span class="c-com">// ------------------------- paddle: the ball goes up again</span>
+<span class="ln">144</span><span class="c-pre">hit_paddle:</span>
+<span class="ln">145</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>
+<span class="ln">146</span>    <span class="c-kw">bltz</span> <span class="c-reg">s3</span>, <span class="c-num">1f</span>                     <span class="c-com">// already going up</span>
+<span class="ln">147</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-cst">BALL_SPRITE</span>
+<span class="ln">148</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PADDLE_SPRITE</span>
+<span class="ln">149</span>    <span class="c-kw">call</span> collide
+<span class="ln">150</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, <span class="c-num">1f</span>
+<span class="ln">151</span>    <span class="c-kw">neg</span>  <span class="c-reg">s3</span>, <span class="c-reg">s3</span>
+<span class="ln">152</span>    <span class="c-kw">addi</span> <span class="c-reg">t0</span>, <span class="c-reg">s0</span>, <span class="c-num">8</span>                  <span class="c-com">// middle of the ball - middle of the paddle...</span>
+<span class="ln">153</span>    <span class="c-kw">addi</span> <span class="c-reg">t1</span>, <span class="c-reg">s4</span>, <span class="c-num">16</span>
+<span class="ln">154</span>    <span class="c-kw">sub</span>  <span class="c-reg">t0</span>, <span class="c-reg">t0</span>, <span class="c-reg">t1</span>
+<span class="ln">155</span>    <span class="c-kw">srai</span> <span class="c-reg">s2</span>, <span class="c-reg">t0</span>, <span class="c-num">3</span>                  <span class="c-com">// ...divided by 8: sideways speed, from -3 to 3</span>
+<span class="ln">156</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>
+<span class="ln">157</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">NOTE_C4</span>
+<span class="ln">158</span>    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-num">120</span>
+<span class="ln">159</span>    <span class="c-kw">call</span> tone
+<span class="ln">160</span><span class="c-pre">1:</span>  <span class="c-kw">pop</span>  <span class="c-reg">ra</span>
+<span class="ln">161</span>    <span class="c-kw">ret</span>
+<span class="ln">162</span> 
+<span class="ln">163</span><span class="c-com">// ------------------------- bricks: at most one per frame</span>
+<span class="ln">164</span><span class="c-pre">hit_bricks:</span>
+<span class="ln">165</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>, <span class="c-reg">s8</span>
+<span class="ln">166</span>    <span class="c-kw">li</span>   <span class="c-reg">s8</span>, <span class="c-cst">FIRST_BRICK</span>            <span class="c-com">// s8: sprite of the brick</span>
+<span class="ln">167</span><span class="c-pre">1:</span>  <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-cst">BALL_SPRITE</span>
+<span class="ln">168</span>    <span class="c-kw">mv</span>   <span class="c-reg">a1</span>, <span class="c-reg">s8</span>
+<span class="ln">169</span>    <span class="c-kw">call</span> collide
+<span class="ln">170</span>    <span class="c-kw">bnez</span> <span class="c-reg">a0</span>, <span class="c-num">2f</span>
+<span class="ln">171</span>    <span class="c-kw">addi</span> <span class="c-reg">s8</span>, <span class="c-reg">s8</span>, <span class="c-num">1</span>
+<span class="ln">172</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-cst">FIRST_BRICK</span> + <span class="c-cst">BRICKS</span>
+<span class="ln">173</span>    <span class="c-kw">blt</span>  <span class="c-reg">s8</span>, <span class="c-reg">t0</span>, <span class="c-num">1b</span>
+<span class="ln">174</span>    <span class="c-kw">j</span>    <span class="c-num">3f</span>                         <span class="c-com">// no brick touched</span>
+<span class="ln">175</span><span class="c-pre">2:</span>  <span class="c-kw">mv</span>   <span class="c-reg">a0</span>, <span class="c-reg">s8</span>
+<span class="ln">176</span>    <span class="c-kw">call</span> hide_sprite                <span class="c-com">// a hidden sprite touches nothing any more</span>
+<span class="ln">177</span>    <span class="c-kw">neg</span>  <span class="c-reg">s3</span>, <span class="c-reg">s3</span>
+<span class="ln">178</span>    <span class="c-kw">addi</span> <span class="c-reg">s5</span>, <span class="c-reg">s5</span>, -<span class="c-num">1</span>
+<span class="ln">179</span>    <span class="c-kw">addi</span> <span class="c-reg">s6</span>, <span class="c-reg">s6</span>, <span class="c-num">10</span>
+<span class="ln">180</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>
+<span class="ln">181</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">NOTE_C5</span>
+<span class="ln">182</span>    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-num">120</span>
+<span class="ln">183</span>    <span class="c-kw">call</span> tone
+<span class="ln">184</span>    <span class="c-kw">call</span> show_score
+<span class="ln">185</span><span class="c-pre">3:</span>  <span class="c-kw">pop</span>  <span class="c-reg">ra</span>, <span class="c-reg">s8</span>
+<span class="ln">186</span>    <span class="c-kw">ret</span>
+<span class="ln">187</span> 
+<span class="ln">188</span><span class="c-com">// ------------------------- wall: one brick per digit of the table</span>
+<span class="ln">189</span><span class="c-pre">build_wall:</span>
+<span class="ln">190</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>, <span class="c-reg">s8</span>, <span class="c-reg">s9</span>
+<span class="ln">191</span>    <span class="c-kw">li</span>   <span class="c-reg">s5</span>, <span class="c-num">0</span>
+<span class="ln">192</span>    <span class="c-kw">li</span>   <span class="c-reg">s8</span>, <span class="c-num">0</span>                      <span class="c-com">// s8: number of the brick, from 0 to BRICKS - 1</span>
+<span class="ln">193</span>    <span class="c-kw">la</span>   <span class="c-reg">s9</span>, wall                   <span class="c-com">// s9: address of its digit</span>
+<span class="ln">194</span><span class="c-pre">1:</span>  <span class="c-kw">lbu</span>  <span class="c-reg">t0</span>, <span class="c-num">0</span>(<span class="c-reg">s9</span>)                  <span class="c-com">// the character: '1', '2', '3' or '.'</span>
+<span class="ln">195</span>    <span class="c-kw">addi</span> <span class="c-reg">a0</span>, <span class="c-reg">s8</span>, <span class="c-cst">FIRST_BRICK</span>
+<span class="ln">196</span>    <span class="c-kw">li</span>   <span class="c-reg">t1</span>, <span class="c-str">'.'</span>
+<span class="ln">197</span>    <span class="c-kw">beq</span>  <span class="c-reg">t0</span>, <span class="c-reg">t1</span>, <span class="c-num">2f</span>
+<span class="ln">198</span>    <span class="c-kw">li</span>   <span class="c-reg">t1</span>, <span class="c-cst">COLUMNS</span>
+<span class="ln">199</span>    <span class="c-kw">rem</span>  <span class="c-reg">a1</span>, <span class="c-reg">s8</span>, <span class="c-reg">t1</span>                 <span class="c-com">// column = number % COLUMNS</span>
+<span class="ln">200</span>    <span class="c-kw">slli</span> <span class="c-reg">a1</span>, <span class="c-reg">a1</span>, <span class="c-num">4</span>                  <span class="c-com">// times 16 pixels</span>
+<span class="ln">201</span>    <span class="c-kw">addi</span> <span class="c-reg">a1</span>, <span class="c-reg">a1</span>, <span class="c-num">16</span>
+<span class="ln">202</span>    <span class="c-kw">div</span>  <span class="c-reg">a2</span>, <span class="c-reg">s8</span>, <span class="c-reg">t1</span>                 <span class="c-com">// row = number / COLUMNS</span>
+<span class="ln">203</span>    <span class="c-kw">slli</span> <span class="c-reg">a2</span>, <span class="c-reg">a2</span>, <span class="c-num">4</span>
+<span class="ln">204</span>    <span class="c-kw">addi</span> <span class="c-reg">a2</span>, <span class="c-reg">a2</span>, <span class="c-num">40</span>
+<span class="ln">205</span>    <span class="c-kw">addi</span> <span class="c-reg">a3</span>, <span class="c-reg">t0</span>, <span class="c-cst">BRICK</span> - <span class="c-str">'1'</span>        <span class="c-com">// '1' gives the first colour</span>
+<span class="ln">206</span>    <span class="c-kw">call</span> sprite
+<span class="ln">207</span>    <span class="c-kw">addi</span> <span class="c-reg">s5</span>, <span class="c-reg">s5</span>, <span class="c-num">1</span>
+<span class="ln">208</span>    <span class="c-kw">j</span>    <span class="c-num">3f</span>
+<span class="ln">209</span><span class="c-pre">2:</span>  <span class="c-kw">call</span> hide_sprite                <span class="c-com">// '.' : no brick</span>
+<span class="ln">210</span><span class="c-pre">3:</span>  <span class="c-kw">addi</span> <span class="c-reg">s8</span>, <span class="c-reg">s8</span>, <span class="c-num">1</span>
+<span class="ln">211</span>    <span class="c-kw">addi</span> <span class="c-reg">s9</span>, <span class="c-reg">s9</span>, <span class="c-num">1</span>
+<span class="ln">212</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-cst">BRICKS</span>
+<span class="ln">213</span>    <span class="c-kw">blt</span>  <span class="c-reg">s8</span>, <span class="c-reg">t0</span>, <span class="c-num">1b</span>
+<span class="ln">214</span>    <span class="c-kw">pop</span>  <span class="c-reg">ra</span>, <span class="c-reg">s8</span>, <span class="c-reg">s9</span>
+<span class="ln">215</span>    <span class="c-kw">ret</span>
+<span class="ln">216</span> 
+<span class="ln">217</span><span class="c-com">// ------------------------- score and lives, on the first row</span>
+<span class="ln">218</span><span class="c-pre">show_score:</span>
+<span class="ln">219</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>
+<span class="ln">220</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>
+<span class="ln">221</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">0</span>
+<span class="ln">222</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, text_score
+<span class="ln">223</span>    <span class="c-kw">call</span> print
+<span class="ln">224</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">7</span>
+<span class="ln">225</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">0</span>
+<span class="ln">226</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s6</span>
+<span class="ln">227</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">5</span>
+<span class="ln">228</span>    <span class="c-kw">li</span>   <span class="c-reg">a4</span>, <span class="c-num">1</span>
+<span class="ln">229</span>    <span class="c-kw">call</span> print_num
+<span class="ln">230</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">38</span>
+<span class="ln">231</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">0</span>
+<span class="ln">232</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s7</span>
+<span class="ln">233</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">1</span>
+<span class="ln">234</span>    <span class="c-kw">li</span>   <span class="c-reg">a4</span>, <span class="c-num">1</span>
+<span class="ln">235</span>    <span class="c-kw">call</span> print_num
+<span class="ln">236</span>    <span class="c-kw">pop</span>  <span class="c-reg">ra</span>
+<span class="ln">237</span>    <span class="c-kw">ret</span>
+<span class="ln">238</span> 
+<span class="ln">239</span><span class="c-com">// ------------------------- data: constant, it stays in the ROM</span>
+<span class="ln">240</span>    <span class="c-pre">.section</span> .rodata
+<span class="ln">241</span><span class="c-pre">wall:</span>                               <span class="c-com">// ROWS lines of COLUMNS characters: draw your own!</span>
+<span class="ln">242</span>    <span class="c-pre">.ascii</span> <span class="c-str">"111111111111111111"</span>
+<span class="ln">243</span>    <span class="c-pre">.ascii</span> <span class="c-str">"22222.222222.22222"</span>
+<span class="ln">244</span>    <span class="c-pre">.ascii</span> <span class="c-str">"333..3333333..333."</span>
+<span class="ln">245</span><span class="c-pre">text_title:</span>  <span class="c-pre">.asciz</span> <span class="c-str">"CASSE-BRIQUES"</span>
+<span class="ln">246</span><span class="c-pre">text_start:</span>  <span class="c-pre">.asciz</span> <span class="c-str">"APPUYEZ SUR START"</span>
+<span class="ln">247</span><span class="c-pre">text_over:</span>   <span class="c-pre">.asciz</span> <span class="c-str">"PARTIE FINIE"</span>
+<span class="ln">248</span><span class="c-pre">text_score:</span>  <span class="c-pre">.asciz</span> <span class="c-str">"SCORE                          VIES"</span></pre></div>
+<h2>Pour aller plus loin</h2>
+<ol><li>Dessinez votre mur dans la table <code>wall</code> : le jeu compte les briques tout seul.</li><li>Accélérez la balle à chaque nouveau mur.</li><li>Donnez plus de points aux briques rouges : gardez la couleur de chaque brique dans un tableau d'octets.</li><li>Ajoutez un record, dans une variable <code>.word</code>.</li><li>Ajoutez une musique avec <code>play</code> : la mélodie est un simple <code>.asciz</code>.</li></ol>
 <section class="chap-open c1"><div class="chap-num">A</div><div class="chap-band"></div><h1 id="chA">La bibliothèque easy</h1><p class="lead">Toutes les fonctions, d'un coup d'oeil, avec la traduction de leur nom.</p></section>
 <table class="ref"><thead><tr><th>Fonction</th><th>Traduction</th><th>Description</th></tr></thead><tbody><tr><td><code>init()</code></td><td>initialiser</td><td>prépare la console : à appeler une fois, au début</td></tr><tr><td><code>wait_frame()</code></td><td>attendre l'image</td><td>attend l'image suivante (1/60 de seconde), lit les manettes, fait avancer les mélodies</td></tr><tr><td><code>frame_count</code></td><td>nombre d'images</td><td>variable : images depuis le démarrage</td></tr><tr><td><code>random(n)</code></td><td>au hasard</td><td>nombre au hasard de 0 à n - 1</td></tr><tr><td><code>background(r, g, b)</code></td><td>fond</td><td>couleur du fond (rouge, vert, bleu de 0 à 255)</td></tr><tr><td><code>ink(n, r, g, b)</code></td><td>encre</td><td>couleur de l'encre de texte n (0 à 7)</td></tr><tr><td><code>load_palette(n, pal)</code></td><td>charger une palette</td><td>range les couleurs d'une image en palette n (0 à 7), par exemple <code>load_palette(3, hero_pal)</code></td></tr><tr><td><code>cls()</code></td><td>effacer l'écran</td><td>efface tout le texte (de <i>CLear Screen</i>)</td></tr><tr><td><code>print(col, row, text)</code></td><td>imprimer</td><td>écrit en blanc, colonne <i>col</i>, ligne <i>row</i></td></tr><tr><td><code>print_ink(col, row, text, ink)</code></td><td>imprimer en couleur</td><td>écrit avec l'encre choisie</td></tr><tr><td><code>print_num(col, row, n, digits, ink)</code></td><td>imprimer un nombre</td><td>écrit un nombre sur <i>digits</i> chiffres, complété par des zéros</td></tr><tr><td><code>held(player, button)</code></td><td>tenu</td><td>vrai si le bouton du joueur (1 à 4) est enfoncé</td></tr><tr><td><code>pressed(player, button)</code></td><td>appuyé</td><td>vrai si le bouton du joueur (1 à 4) vient d'être enfoncé</td></tr><tr><td><code>sprite(n, x, y, picture)</code></td><td>sprite</td><td>affiche le sprite n (0 à 63) avec le dessin <i>picture</i></td></tr><tr><td><code>hide_sprite(n)</code></td><td>cacher</td><td>cache le sprite n</td></tr><tr><td><code>flip_sprite(n, h, v)</code></td><td>retourner</td><td>retourne le sprite n</td></tr><tr><td><code>scale_sprite(n, percent)</code></td><td>mettre à l'échelle</td><td>agrandit ou réduit le sprite n</td></tr><tr><td><code>sprite_palette(n, palette)</code></td><td>palette du sprite</td><td>change la palette du sprite n (-1 : celle de sa planche)</td></tr><tr><td><code>collide(a, b)</code></td><td>se heurter</td><td>vrai si les sprites a et b se touchent</td></tr><tr><td><code>load_layer(n, map)</code></td><td>charger un plan</td><td>affiche un décor sur le plan n (1 devant, 3 au fond) ; <code>init()</code> met le premier sur le plan 1</td></tr><tr><td><code>scroll_layer(n, x, y)</code></td><td>faire défiler un plan</td><td>fait défiler le plan n (1 à 3)</td></tr><tr><td><code>hide_layer(n)</code></td><td>cacher un plan</td><td>éteint le plan n (1 à 3)</td></tr><tr><td><code>tone(channel, freq, volume)</code></td><td>note</td><td>son carré sur un canal</td></tr><tr><td><code>noise(channel, volume)</code></td><td>bruit</td><td>bruit sur un canal</td></tr><tr><td><code>quiet(channel)</code></td><td>silence</td><td>fait taire un canal</td></tr><tr><td><code>play(channel, tune, frames, volume)</code></td><td>jouer</td><td>joue une mélodie en boucle</td></tr><tr><td><code>stop(channel)</code></td><td>arrêter</td><td>arrête la mélodie du canal</td></tr><tr><td><code>play_sample(voice, sound, volume)</code></td><td>jouer un échantillon</td><td>joue un son enregistré</td></tr></tbody></table>
 <p>Boutons : <code>PAD_UP</code> (haut), <code>PAD_DOWN</code> (bas), <code>PAD_LEFT</code> (gauche), <code>PAD_RIGHT</code> (droite), <code>PAD_B1</code> à <code>PAD_B6</code>, <code>PAD_START</code>, <code>PAD_COIN</code> (pièce). Notes pour <code>tone()</code> : <code>NOTE_C2</code> à <code>NOTE_B7</code> (<code>NOTE_A4</code> = 440 Hz, <code>NOTE_CS4</code> = DO dièse, <code>NOTE_Db4</code> = RÉ bémol). Encres par défaut : 0 blanc, 1 jaune, 2 cyan, 3 vert, 4 rouge, 5 violet, 6 orange, 7 gris.</p>
 <h3>Le fichier project.txt</h3>
-<table class="ref"><thead><tr><th>Réglage</th><th>Contenu</th><th>Noms créés pour le programme</th></tr></thead><tbody><tr><td><code>name</code></td><td>nom du fichier produit (<code>build/name.mnc</code>)</td><td></td></tr><tr><td><code>title</code></td><td>titre inscrit dans la ROM</td><td></td></tr><tr><td><code>sources</code></td><td>fichiers C du programme</td><td></td></tr><tr><td><code>sprites</code></td><td>planches de sprites (PNG de 16, 32 ou 64 pixels de large)</td><td><code>x</code> : numéro de son premier dessin</td></tr><tr><td><code>maps</code></td><td>décors (PNG, tuiles de 16 x 16)</td><td><code>x</code> : le décor, pour <code>load_layer</code></td></tr><tr><td><code>sounds</code></td><td>sons (WAV)</td><td><code>x</code> : le son, pour <code>play_sample</code></td></tr><tr><td><code>origin</code></td><td>origine inscrite dans la ROM (facultatif)</td><td></td></tr><tr><td><code>rotation</code></td><td>orientation de l'écran au démarrage : 0 à 3 quarts de tour (facultatif)</td><td></td></tr><tr><td><code>dip</code></td><td>DIP switches par défaut, par exemple <code>0x01</code> (facultatif)</td><td></td></tr></tbody></table>
+<table class="ref"><thead><tr><th>Réglage</th><th>Contenu</th><th>Noms créés pour le programme</th></tr></thead><tbody><tr><td><code>name</code></td><td>nom du fichier produit (<code>build/name.mnc</code>)</td><td></td></tr><tr><td><code>title</code></td><td>titre inscrit dans la ROM</td><td></td></tr><tr><td><code>sources</code></td><td>fichiers du programme : C (<code>.c</code>) ou assembleur (<code>.S</code>, chapitre 14)</td><td></td></tr><tr><td><code>sprites</code></td><td>planches de sprites (PNG de 16, 32 ou 64 pixels de large)</td><td><code>x</code> : numéro de son premier dessin</td></tr><tr><td><code>maps</code></td><td>décors (PNG, tuiles de 16 x 16)</td><td><code>x</code> : le décor, pour <code>load_layer</code></td></tr><tr><td><code>sounds</code></td><td>sons (WAV)</td><td><code>x</code> : le son, pour <code>play_sample</code></td></tr><tr><td><code>origin</code></td><td>origine inscrite dans la ROM (facultatif)</td><td></td></tr><tr><td><code>rotation</code></td><td>orientation de l'écran au démarrage : 0 à 3 quarts de tour (facultatif)</td><td></td></tr><tr><td><code>dip</code></td><td>DIP switches par défaut, par exemple <code>0x01</code> (facultatif)</td><td></td></tr></tbody></table>
 <p><code>x</code> est le nom du fichier sans son extension : <code>sheet.png</code> donne <code>sheet</code>. Les planches puis les décors reçoivent chacun une palette de couleurs, dans l'ordre de <code>project.txt</code> (0, 1, 2…). Les données brutes existent aussi sous les noms <code>x_chr</code>, <code>x_pal</code>, <code>x_map</code>, <code>x_data</code>… (utiles avec <code>load_palette</code> ou le SDK <b>mc</b>).</p>
 <section class="chap-open c2"><div class="chap-num">B</div><div class="chap-band"></div><h1 id="chB">Carte mémoire et registres</h1><p class="lead">Pour programmer la console directement (monocore.h).</p></section>
 <table class="ref"><thead><tr><th>Adresse</th><th>Taille</th><th>Contenu</th></tr></thead><tbody><tr><td><code>0x0000_0000</code></td><td>32 Mo max</td><td>ROM : programme, dessins, sons (lecture seule)</td></tr><tr><td><code>0x1000_0000</code></td><td>128 Ko</td><td>mémoire de travail : variables, pile</td></tr><tr><td><code>0x1800_0000</code></td><td>32 Ko</td><td>mémoire sauvegardée (scores, réglages)</td></tr><tr><td><code>0x2000_0000</code></td><td>4 Ko</td><td>registres vidéo</td></tr><tr><td><code>0x2001_0000</code></td><td>8 Ko</td><td>palette : 4096 couleurs RGB555</td></tr><tr><td><code>0x2002_0000</code></td><td>8 Ko</td><td>table des 512 sprites, 16 octets chacun</td></tr><tr><td><code>0x2004_0000</code></td><td>64 Ko</td><td>cartes des 4 plans, 16 Ko chacune</td></tr><tr><td><code>0x2008_0000</code></td><td>8 Ko</td><td>défilement par ligne des 4 plans</td></tr><tr><td><code>0x200C_0000</code></td><td>128 Ko</td><td>CHR RAM : dessins modifiables</td></tr><tr><td><code>0x3000_0000</code></td><td>4 Ko</td><td>registres son</td></tr><tr><td><code>0x4000_0000</code></td><td>4 Ko</td><td>manettes, interruptions, timers, DMA</td></tr></tbody></table>
@@ -1597,7 +2076,7 @@ sources = main.c</pre></div>
 <section class="chap-open c3"><div class="chap-num">C</div><div class="chap-band"></div><h1 id="chC">Limites et dépannage</h1><p class="lead">Ce que la console ne peut pas faire, et que faire quand rien ne marche.</p></section>
 <table class=""><thead><tr><th>Limite</th><th>Valeur</th></tr></thead><tbody><tr><td>Sprites par ligne</td><td>64, et 1280 pixels de sprites</td></tr><tr><td>Couleurs</td><td>15 par planche ou par décor (4 bits par pixel), 255 en mode 8 bits</td></tr><tr><td>Décor</td><td>1024 x 1024 pixels (64 x 64 tuiles de 16)</td></tr><tr><td>Mémoire de travail</td><td>128 Ko pour les variables et la pile</td></tr><tr><td>ROM</td><td>32 Mo</td></tr><tr><td>Son</td><td>8 voix d'échantillons + 8 canaux de notes</td></tr></tbody></table>
 <h3>Messages et problèmes fréquents</h3>
-<table class=""><thead><tr><th>Symptôme</th><th>Cause probable et remède</th></tr></thead><tbody><tr><td><code>error: expected ';'</code></td><td>il manque un point-virgule à la fin de la ligne indiquée (ou de la précédente)</td></tr><tr><td><code>use of undeclared identifier 'sheet'</code></td><td>l'image n'est pas nommée dans <code>project.txt</code>, ou porte un autre nom</td></tr><tr><td><code>ERROR: … 8 at most</code></td><td>plus de 8 planches et décors : regroupez des dessins dans une même planche</td></tr><tr><td><code>ERROR: tool not found: clang</code></td><td>LLVM n'est pas installé ou pas dans le chemin (chapitre 2)</td></tr><tr><td><code>ERROR: no project.txt file</code></td><td>la commande n'est pas lancée dans le dossier du programme</td></tr><tr><td>écran noir</td><td><code>init()</code> oublié, ou le programme n'appelle jamais <code>wait_frame()</code></td></tr><tr><td>sprite invisible</td><td>numéro de dessin au-delà du dernier, sprite hors de l'écran, ou plus de 64 sprites sur la ligne</td></tr><tr><td>couleurs bizarres</td><td>plus de 15 couleurs dans l'image : réduisez la palette</td></tr><tr><td>le jeu ralentit</td><td>trop de calculs par image : regardez la charge dans le moniteur</td></tr><tr><td>rien sur le MiSTer</td><td>barrette SDRAM absente, ou essayer l'option « Lecture SDRAM : Retardée »</td></tr></tbody></table>
+<table class=""><thead><tr><th>Symptôme</th><th>Cause probable et remède</th></tr></thead><tbody><tr><td><code>error: expected ';'</code></td><td>il manque un point-virgule à la fin de la ligne indiquée (ou de la précédente)</td></tr><tr><td><code>use of undeclared identifier 'sheet'</code></td><td>l'image n'est pas nommée dans <code>project.txt</code>, ou porte un autre nom</td></tr><tr><td><code>ERROR: … 8 at most</code></td><td>plus de 8 planches et décors : regroupez des dessins dans une même planche</td></tr><tr><td><code>ERROR: tool not found: clang</code></td><td>LLVM n'est pas installé ou pas dans le chemin (chapitre 2)</td></tr><tr><td><code>ERROR: no project.txt file</code></td><td>la commande n'est pas lancée dans le dossier du programme</td></tr><tr><td><code>unrecognized instruction mnemonic</code></td><td>en assembleur : instruction mal écrite ; la ligne est indiquée, souvent avec une suggestion</td></tr><tr><td><code>operand must be … in the range [-2048, 2047]</code></td><td>en assembleur : nombre trop grand pour <code>addi</code> et ses semblables ; mettez-le d'abord dans un registre avec <code>li</code></td></tr><tr><td><code>undefined symbol: a1</code></td><td>en assembleur : parenthèses oubliées, <code>lw a0, a1</code> au lieu de <code>lw a0, 0(a1)</code></td></tr><tr><td><code>undefined symbol: main</code></td><td>en assembleur : <code>.globl main</code> oublié</td></tr><tr><td>le programme en assembleur se fige</td><td><code>push ra</code> / <code>pop ra</code> oublié dans une fonction qui en appelle une autre, ou <code>lw</code> à une adresse qui n'est pas un multiple de 4 (chapitre 14)</td></tr><tr><td>écran noir</td><td><code>init()</code> oublié, ou le programme n'appelle jamais <code>wait_frame()</code></td></tr><tr><td>sprite invisible</td><td>numéro de dessin au-delà du dernier, sprite hors de l'écran, ou plus de 64 sprites sur la ligne</td></tr><tr><td>couleurs bizarres</td><td>plus de 15 couleurs dans l'image : réduisez la palette</td></tr><tr><td>le jeu ralentit</td><td>trop de calculs par image : regardez la charge dans le moniteur</td></tr><tr><td>rien sur le MiSTer</td><td>barrette SDRAM absente, ou essayer l'option « Lecture SDRAM : Retardée »</td></tr></tbody></table>
 <section class="chap-open c4"><div class="chap-num">D</div><div class="chap-band"></div><h1 id="chD">Le SDK mc</h1><p class="lead">Toutes les fonctions du SDK bas niveau et tous leurs paramètres (mc.h).</p></section>
 <p>Chaque fonction est donnée telle que <code>mc.h</code> la déclare, puis chacun de ses paramètres est expliqué. Le premier mot est le type du résultat : <code>void</code> veut dire que la fonction ne rend rien.</p>
 <div class="box know"><div class="box-t">Conventions</div><ul><li><b>Plans</b> : <code>n</code> va de 0 à 3. <b>Sprites</b> : <code>n</code> va de 0 à 511.</li><li><b>Palettes</b> : <code>pal</code> va de 0 à 255. La palette <code>pal</code> commence à la couleur <code>pal * 16</code>.</li><li><b>Priorités</b> : 0 à 3 pour un plan, 0 à 7 pour un sprite. Un plan de priorité <code>p</code> vaut <code>2 * p</code> face aux sprites (plus 1 pour une tuile <code>T_PRIO</code>) ; le plus grand passe devant, et à égalité c'est le sprite.</li><li><b>Volumes</b> : 0 (silence) à 255. <b>Joueurs</b> : 1 à 4.</li><li><b>Dessins</b> (<code>chr</code>) : une adresse en ROM (<code>x_chr</code>, créée par <code>build.py</code>) ou en CHR RAM (<code>MC_CHR(offset)</code>). La mémoire de travail ne convient pas : le circuit vidéo ne la lit pas.</li></ul></div>
@@ -1719,4 +2198,22 @@ mc_map_show(<span class="c-num">1</span>, level_chr, level_map, level_width, lev
 <div class="fn"><div class="fn-sig">void mc_debug_putc(char c)</div><p>Écrit un seul caractère.</p><div class="fn-par"><div><b>c</b><span>le caractère</span></div></div></div>
 <h3>Le fichier project.txt</h3>
 <table class="ref"><thead><tr><th>Réglage</th><th>Contenu</th><th>Noms créés pour le programme</th></tr></thead><tbody><tr><td><code>library = mc</code></td><td>choisit le SDK mc (par défaut : easy)</td><td></td></tr><tr><td><code>data</code></td><td>fichiers bruts, copiés tels quels dans la ROM</td><td><code>x_file</code> <code>x_size</code></td></tr><tr><td><code>maps8</code></td><td>décors en 256 couleurs (8 bits par pixel, tuiles de 16 x 16)</td><td><code>x_chr</code> <code>x_pal</code> <code>x_map</code>…</td></tr><tr><td><code>cflags</code></td><td>options de compilation en plus pour les fichiers du programme (chemins d'inclusion, avertissements)</td><td></td></tr></tbody></table>
+<section class="chap-open c5"><div class="chap-num">E</div><div class="chap-band"></div><h1 id="chE">L'assembleur</h1><p class="lead">Les instructions utiles, les directives et les outils du SDK.</p></section>
+<p>Le processeur est un RISC-V 32 bits, jeu d'instructions <b>RV32IM</b>. Dans ces tableaux, <code>d</code> est le registre de destination, <code>a</code> et <code>b</code> des registres, <code>n</code> un nombre, <code>x</code> une étiquette. Un <code>n</code> écrit dans <code>addi</code>, <code>andi</code>, <code>lw</code>… va de -2048 à 2047 ; <code>li</code> accepte tout nombre de 32 bits.</p>
+<h3>Copier et calculer</h3>
+<table class="ref"><thead><tr><th>Instruction</th><th>Effet</th></tr></thead><tbody><tr><td><code>li d, n</code></td><td><code>d = n</code></td></tr><tr><td><code>la d, x</code></td><td><code>d</code> = adresse de <code>x</code></td></tr><tr><td><code>mv d, a</code></td><td><code>d = a</code></td></tr><tr><td><code>add d, a, b</code> · <code>addi d, a, n</code></td><td>addition ; pour soustraire un nombre : <code>addi d, a, -n</code></td></tr><tr><td><code>sub d, a, b</code> · <code>neg d, a</code></td><td>soustraction ; changement de signe</td></tr><tr><td><code>mul d, a, b</code></td><td>multiplication (32 bits de poids faible)</td></tr><tr><td><code>div d, a, b</code> · <code>rem d, a, b</code></td><td>quotient et reste de la division, avec signe (<code>divu</code>, <code>remu</code> : sans signe)</td></tr><tr><td><code>and</code> · <code>or</code> · <code>xor</code> · <code>andi</code> · <code>ori</code> · <code>xori</code></td><td>opérations sur les bits, avec un registre ou un nombre</td></tr><tr><td><code>slli d, a, n</code></td><td>décale à gauche de <code>n</code> bits : multiplie par 2, 4, 8… (<code>sll</code> avec un registre)</td></tr><tr><td><code>srai d, a, n</code> · <code>srli d, a, n</code></td><td>décale à droite : divise par 2, 4, 8…, avec signe ou sans signe</td></tr><tr><td><code>slt d, a, b</code></td><td><code>d</code> = 1 si <code>a &lt; b</code>, sinon 0</td></tr></tbody></table>
+<h3>Lire et écrire la mémoire</h3>
+<table class="ref"><thead><tr><th>Instruction</th><th>Effet</th></tr></thead><tbody><tr><td><code>lw d, n(a)</code> · <code>sw b, n(a)</code></td><td>lit ou écrit 32 bits à l'adresse <code>a + n</code> (multiple de 4)</td></tr><tr><td><code>lh</code> · <code>lhu</code> · <code>sh</code></td><td>16 bits (adresse paire) ; <code>lh</code> avec signe, <code>lhu</code> sans signe</td></tr><tr><td><code>lb</code> · <code>lbu</code> · <code>sb</code></td><td>8 bits ; <code>lb</code> avec signe, <code>lbu</code> sans signe</td></tr></tbody></table>
+<h3>Sauter</h3>
+<table class="ref"><thead><tr><th>Instruction</th><th>Effet</th></tr></thead><tbody><tr><td><code>j x</code></td><td>saute à <code>x</code></td></tr><tr><td><code>beq a, b, x</code> · <code>bne a, b, x</code></td><td>saute si <code>a</code> et <code>b</code> sont égaux · différents</td></tr><tr><td><code>blt</code> · <code>ble</code> · <code>bgt</code> · <code>bge</code></td><td>saute si <code>a</code> est inférieur · inférieur ou égal · supérieur · supérieur ou égal à <code>b</code> (avec signe)</td></tr><tr><td><code>beqz a, x</code> · <code>bnez a, x</code> · <code>bltz a, x</code> · <code>bgez a, x</code></td><td>compare à zéro : égal · différent · négatif · positif ou nul</td></tr><tr><td><code>call x</code> · <code>ret</code></td><td>appelle la fonction <code>x</code> · revient de la fonction</td></tr></tbody></table>
+<h3>Directives</h3>
+<table class="ref"><thead><tr><th>Directive</th><th>Rôle</th></tr></thead><tbody><tr><td><code>.globl x</code></td><td>rend l'étiquette <code>x</code> visible des autres fichiers (obligatoire pour <code>main</code>)</td></tr><tr><td><code>.text</code> · <code>.data</code> · <code>.section .rodata</code></td><td>la suite est du programme · des variables · des constantes en ROM</td></tr><tr><td><code>.word</code> · <code>.half</code> · <code>.byte</code></td><td>range des nombres de 32, 16, 8 bits, séparés par des virgules</td></tr><tr><td><code>.asciz "…"</code> · <code>.ascii "…"</code></td><td>range un texte, avec ou sans le zéro final qu'attendent <code>print</code> et <code>play</code></td></tr><tr><td><code>.space n</code></td><td>réserve <code>n</code> octets à zéro</td></tr><tr><td><code>.balign 4</code></td><td>avance jusqu'à la prochaine adresse multiple de 4</td></tr><tr><td><code>#define NAME value</code></td><td>donne un nom à une valeur, comme en C</td></tr></tbody></table>
+<h3>Les outils du SDK</h3>
+<table class="ref"><thead><tr><th>Écriture</th><th>Rôle</th></tr></thead><tbody><tr><td><code>push ra, s0</code> · <code>pop ra, s0</code></td><td>sauve des registres sur la pile · les reprend (même liste, même ordre)</td></tr><tr><td><code>show_regs row</code></td><td>affiche tous les registres en hexadécimal sur 11 lignes de texte, à partir de la ligne <code>row</code>, sans en modifier aucun (bibliothèque <code>easy</code>)</td></tr><tr><td><code>PAD_…</code> · <code>NOTE_…</code></td><td>les boutons et les notes de l'annexe A</td></tr><tr><td>registres du matériel</td><td>les noms de l'annexe B désignent ici des adresses : <code>li t0, SCREEN_W</code> puis <code>sw t1, 0(t0)</code>. Champs des structures : <code>SPRITE_X</code>, <code>PSG_FREQ</code>… (<code>sdk/monocore.inc</code>)</td></tr><tr><td>fichiers de <code>project.txt</code></td><td>une planche est un nombre (<code>li a3, sheet + 1</code>) ; un décor ou un son, une adresse (<code>la a1, boom</code>)</td></tr></tbody></table>
+<p>Toutes les fonctions de l'annexe A s'appellent ainsi, paramètres dans <code>a0</code>, <code>a1</code>, <code>a2</code>… Par exemple, <code>play_sample(0, boom, 200)</code> :</p>
+<div class="listing nonum"><pre>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">0</span>
+    <span class="c-kw">la</span>   <span class="c-reg">a1</span>, boom
+    <span class="c-kw">li</span>   <span class="c-reg">a2</span>, <span class="c-num">200</span>
+    <span class="c-kw">call</span> play_sample</pre></div>
+<p>La variable <code>frame_count</code> se lit en mémoire : <code>la t0, frame_count</code>, puis <code>lw t1, 0(t0)</code>. Avec <code>library = mc</code>, on appelle de la même façon les fonctions de l'annexe D ; les noms du matériel, <code>push</code> et <code>pop</code> sont disponibles, mais pas <code>show_regs</code> ni les constantes propres à <code>mc.h</code>, <code>PAD_</code> et <code>NOTE_</code>.</p>
 <section class="colophon"><p>MONOCORE-1 · Manuel du programmeur · édition 3, octobre 2026.</p><p>Titres en Press Start 2P (Cody Boisclair), texte en Archivo (Omnibus-Type), listings en IBM Plex Mono : polices sous licence SIL Open Font License.</p><p>Les exemples se trouvent dans <code>manual/examples</code>. Ce manuel se régénère avec <code>python3 manual/tools/manual.py</code>.</p></section></body></html>

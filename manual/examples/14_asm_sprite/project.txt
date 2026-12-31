@@ -1,0 +1,4 @@
+name    = asm_sprite
+title   = SPRITE ASM
+sources = main.S
+sprites = sheet.png

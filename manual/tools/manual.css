@@ -89,6 +89,7 @@ h3 { font: 700 11pt 'Archivo', sans-serif; text-transform: uppercase; letter-spa
 .c-num { color: #8a3fb0; }
 .c-pre { color: #2f7d3a; }
 .c-cst { color: #8a5a00; }
+.c-reg { color: #0f7a80; }
 .terminal { background: #0f1a12; border-radius: 3mm; margin-top: 2mm; margin-bottom: 4mm; box-shadow: inset 0 0 6mm rgba(0,0,0,.6); break-inside: avoid; }
 .terminal pre { margin: 0; padding: 3mm 4mm; font: 13pt/1.15 'VT323', monospace; color: #7dff8a; white-space: pre-wrap; text-shadow: 0 0 2px rgba(125,255,138,.6); }
 .lst-cap.sh { background: #1d3022; border-radius: 3mm 3mm 0 0; }

@@ -2150,7 +2150,7 @@ v-&gt;ctrl = 1;                            // lance la voix
 <li><strong>Compiler en RV32IM</strong> (<code>-march=rv32im -mabi=ilp32</code>), sans extension C (instructions compressées) ni F (flottants). Pour des calculs fractionnaires, utilise la virgule fixe.</li>
 </ol>
 <h2>7. Aller plus loin : le SDK bas niveau « mc »</h2>
-<p>Ce guide accède au matériel par ses registres, et le manuel du programmeur utilise la bibliothèque <code>easy</code>, volontairement simple (un plan de texte, une carte, 64 sprites de 16 × 16, 32 × 32 ou 64 × 64). Entre les deux, le SDK <strong>mc</strong> donne accès à toute la console en C, sans assembleur, pour les jeux complexes et les portages. Il suffit d'ajouter une ligne dans <code>project.txt</code> :</p>
+<p>Ce guide accède au matériel par ses registres, et le manuel du programmeur utilise la bibliothèque <code>easy</code>, volontairement simple (un plan de texte, trois plans de décor, 64 sprites de 16 × 16, 32 × 32 ou 64 × 64). Entre les deux, le SDK <strong>mc</strong> donne accès à toute la console en C, sans assembleur, pour les jeux complexes et les portages. Il suffit d'ajouter une ligne dans <code>project.txt</code> :</p>
 <pre><code>library = mc
 </code></pre>
 <p>puis d'inclure <code>mc.h</code>. On obtient alors :</p>
@@ -2204,7 +2204,27 @@ int main(void) {
 </tr>
 </tbody>
 </table>
-<h2>8. Sur le MiSTer</h2>
+<h2>8. En assembleur</h2>
+<p>Un fichier <code>.S</code> nommé dans <code>sources</code> est assemblé (RISC-V, RV32IM), seul ou à côté de fichiers C :</p>
+<pre><code>sources = main.S
+</code></pre>
+<pre><code class="language-asm">    .globl main
+main:
+    call init
+    li   a0, 15             // print(15, 14, message);
+    li   a1, 14
+    la   a2, message
+    call print
+forever:
+    call wait_frame
+    j    forever
+
+    .data
+message:
+    .asciz &quot;BONJOUR !&quot;
+</code></pre>
+<p>Toutes les fonctions de <code>easy</code> s'appellent avec leurs paramètres dans <code>a0</code>, <code>a1</code>, <code>a2</code>… Les boutons, les notes, les registres du matériel (<code>sdk/easy.inc</code>, <code>sdk/monocore.inc</code>) et les noms de <code>project.txt</code> sont connus d'office. <code>push</code> et <code>pop</code> sauvent des registres sur la pile, et <code>show_regs 8</code> affiche tous les registres à l'écran sans en modifier aucun. Les chapitres 14 et 15 du manuel du programmeur sont une initiation, avec un casse-briques complet (<code>manual/examples/15_asm_bricks</code>).</p>
+<h2>9. Sur le MiSTer</h2>
 <p>Copie le core dans <code>_Console</code> et tes fichiers <code>.mnc</code> dans <code>games/MONOCORE</code> sur la carte SD du MiSTer, lance le core MONOCORE-1, puis choisis la ROM dans le menu OSD (F12 → Charger une ROM). Le framework MiSTer charge la ROM en SDRAM ; le bitstream ne change pas.</p>
 <p>Un fichier nommé exactement <strong><code>games/MONOCORE/boot.rom</code></strong> est chargé automatiquement au lancement du core (c'est ainsi que démarre l'écran d'accueil, <code>examples/boot</code>). Pour que la console démarre directement sur le core, ajoute <code>bootcore=lastexactcore</code> dans <code>MiSTer.ini</code>, en mettant <code>bootcore_timeout</code> en commentaire.</p></article>
       <article class="doc" data-lang="en" lang="en"><h1>Making your own MONOCORE-1 ROM</h1>
@@ -2354,7 +2374,7 @@ v-&gt;ctrl = 1;                            // starts the voice
 <li><strong>Compile for RV32IM</strong> (<code>-march=rv32im -mabi=ilp32</code>), without the C (compressed instructions) or F (floating point) extensions. For fractional computations, use fixed point.</li>
 </ol>
 <h2>7. Going further: the low-level "mc" SDK</h2>
-<p>This guide reaches the hardware through its registers, and the programmer's manual uses the <code>easy</code> library, which is deliberately simple (a text layer, a map, 64 sprites of 16 × 16, 32 × 32 or 64 × 64). In between, the <strong>mc</strong> SDK gives access to the whole console in C, without assembly, for complex games and ports. Just add a line to <code>project.txt</code>:</p>
+<p>This guide reaches the hardware through its registers, and the programmer's manual uses the <code>easy</code> library, which is deliberately simple (a text layer, three map layers, 64 sprites of 16 × 16, 32 × 32 or 64 × 64). In between, the <strong>mc</strong> SDK gives access to the whole console in C, without assembly, for complex games and ports. Just add a line to <code>project.txt</code>:</p>
 <pre><code>library = mc
 </code></pre>
 <p>then include <code>mc.h</code>. You then get:</p>
@@ -2408,7 +2428,27 @@ int main(void) {
 </tr>
 </tbody>
 </table>
-<h2>8. On the MiSTer</h2>
+<h2>8. In assembly</h2>
+<p>A <code>.S</code> file named in <code>sources</code> is assembled (RISC-V, RV32IM), alone or next to C files:</p>
+<pre><code>sources = main.S
+</code></pre>
+<pre><code class="language-asm">    .globl main
+main:
+    call init
+    li   a0, 15             // print(15, 14, message);
+    li   a1, 14
+    la   a2, message
+    call print
+forever:
+    call wait_frame
+    j    forever
+
+    .data
+message:
+    .asciz &quot;HELLO!&quot;
+</code></pre>
+<p>All the <code>easy</code> functions are called with their parameters in <code>a0</code>, <code>a1</code>, <code>a2</code>… The buttons, the notes, the hardware registers (<code>sdk/easy.inc</code>, <code>sdk/monocore.inc</code>) and the names of <code>project.txt</code> are known from the start. <code>push</code> and <code>pop</code> save registers on the stack, and <code>show_regs 8</code> shows all the registers on the screen without changing any of them. Chapters 14 and 15 of the programmer's manual (in French) are an introduction, with a complete brick-breaking game (<code>manual/examples/15_asm_bricks</code>).</p>
+<h2>9. On the MiSTer</h2>
 <p>Copy the core into <code>_Console</code> and your <code>.mnc</code> files into <code>games/MONOCORE</code> on the MiSTer's SD card, start the MONOCORE-1 core, then choose the ROM in the OSD menu (F12 → Load a ROM). The MiSTer framework loads the ROM into SDRAM; the bitstream does not change.</p>
 <p>A file named exactly <strong><code>games/MONOCORE/boot.rom</code></strong> is loaded automatically when the core starts (this is how the welcome screen, <code>examples/boot</code>, starts). To make the console boot straight into the core, add <code>bootcore=lastexactcore</code> to <code>MiSTer.ini</code>, commenting out <code>bootcore_timeout</code>.</p></article>
     </div>
