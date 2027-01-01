@@ -27,7 +27,7 @@ roms = {
 }
 # assembly examples of the manual, with their labels and sources for the debugger (sdk/tools/dbginfo.py)
 info = {}
-for key, folder in (('asm_hello', '14_asm_hello'), ('asm_registers', '14_asm_registers'), ('asm_sprite', '14_asm_sprite'), ('bricks', '15_asm_bricks')):
+for key, folder in (('asm_tour', '14_asm_tour'), ('asm_hello', '14_asm_hello'), ('asm_registers', '14_asm_registers'), ('asm_sprite', '14_asm_sprite'), ('bricks', '15_asm_bricks')):
     base = os.path.join(ROOT, 'manual/examples', folder, 'build', key)
     roms[key] = base64.b64encode(open(base + '.mnc', 'rb').read()).decode()
     info[key] = json.load(open(base + '.dbg', encoding='utf-8'))

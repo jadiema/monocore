@@ -337,7 +337,7 @@
         case 0x17: {
           // la, call, or a load: the next instruction adds the low part to this register
           const next = this.fetch(pc + 4), op2 = next & 0x7f, high = (pc + (i & 0xfffff000)) | 0;
-          if (((next >> 15) & 31) === nd && (op2 === 0x67 || op2 === 0x03 || (op2 === 0x13 && !(next & 0x7000)))) return say('half', rd, this.address(high + (next >> 20)), hex(high));
+          if (((next >> 15) & 31) === nd && (op2 === 0x67 || op2 === 0x03 || (op2 === 0x13 && !(next & 0x7000)))) return say('half', rd, this.address(high + (next >> 20)), (high >>> 0) < 0x1000000 ? hex(high) : hex(high, 8));
           return say('auipc', rd, hex(i & 0xfffff000), hex(high));
         }
         case 0x6f: case 0x67: {
@@ -353,10 +353,10 @@
         }
         case 0x03: case 0x23: {
           const { addr, size, write } = this.access(pc), what = say(size === 4 ? 'w' : size === 2 ? 'h' : 'b');
-          if (write) return say('store', what + (n2 ? ' ' + (m.constructor.lang === 'en' ? 'of ' : 'de ') + REG[n2] : ''), num(size === 4 ? b : b & (size === 2 ? 0xffff : 0xff)), this.address(addr));
+          if (write) return say('store', what + (n2 ? ' ' + (m.constructor.lang === 'en' ? 'of ' : 'de ') + REG[n2] : ''), n2 === 1 && size === 4 ? this.address(b >>> 0) : num(size === 4 ? b : b & (size === 2 ? 0xffff : 0xff)), this.address(addr));
           let v = m.read(addr, size);
           if (f3 === 0) v = (v << 24) >> 24; else if (f3 === 1) v = (v << 16) >> 16;
-          return say('load', rd, what, this.address(addr), num(v));
+          return say('load', rd, what, this.address(addr), nd === 1 ? this.address(v >>> 0) : num(v));
         }
         case 0x13:
           if (i === 0x13) return say('nop');

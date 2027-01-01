@@ -211,7 +211,7 @@ The **Step by step** button of the simulator stops the console and shows the pro
 
 **Comments** go with each step. On the left, the instruction to come: your own comment, what it is for (parameter of which function, turn of a loop, stack, hardware register), its values in binary and what its name means. On the right, the journal “What has just happened” keeps the last 300 steps, with their results. At full speed nothing is commented: to watch the comments scroll by, use Play slowly. The **Comments** button hides them.
 
-`build.py` writes, next to the ROM, a file `build/<name>.dbg` with the labels and the source of the program: load both together (“Load a ROM…” accepts several files, and so does drag and drop). It works for C as well as assembly. It holds your source: do not hand it out with the ROM if you want to keep that to yourself. The list of built-in ROMs has four assembly examples ready to step through.
+`build.py` writes, next to the ROM, a file `build/<name>.dbg` with the labels and the source of the program: load both together (“Load a ROM…” accepts several files, and so does drag and drop). It works for C as well as assembly. It holds your source: do not hand it out with the ROM if you want to keep that to yourself. The list of built-in ROMs has five assembly examples ready to step through. Start with “Assembly: the guided tour”: chapter 14 of the manual (in French) says, step by step, what to do and what to look at.
 
 ## 9. On the MiSTer
 

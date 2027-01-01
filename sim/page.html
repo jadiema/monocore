@@ -368,6 +368,7 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
               <option value="aube" data-i18n="optAube">AUBE (démarrage)</option>
               <option value="test" data-i18n="optTest">ROM de test</option>
               <option value="hello" data-i18n="optHello">Exemple « Bonjour »</option>
+              <option value="asm_tour" data-i18n="optAsmTour">ASM : la visite guidée</option>
               <option value="asm_hello" data-i18n="optAsmHello">ASM : BONJOUR</option>
               <option value="asm_registers" data-i18n="optAsmRegisters">ASM : les registres</option>
               <option value="asm_sprite" data-i18n="optAsmSprite">ASM : le vaisseau</option>
@@ -737,6 +738,7 @@ __NARRATOR_JS__
     sprLine: ['Sprites sur la ligne la plus chargée', 'Sprites on the busiest line'],
     sound: ['Son · 48 kHz stéréo', 'Sound · 48 kHz stereo'], pcm: ['Voix PCM', 'PCM voices'], psg: ['Canaux PSG', 'PSG channels'],
     debug: ['Console de debug', 'Debug console'],
+    optAsmTour: ['Assembleur : la visite guidée', 'Assembly: the guided tour'],
     optAsmHello: ['Assembleur : BONJOUR', 'Assembly: BONJOUR'], optAsmRegisters: ['Assembleur : les registres', 'Assembly: the registers'],
     optAsmSprite: ['Assembleur : le vaisseau', 'Assembly: the ship'], optBricks: ['Assembleur : CASSE-BRIQUES', 'Assembly: brick breaker'],
     debugger: ['Pas à pas', 'Step by step'],
@@ -757,7 +759,7 @@ __NARRATOR_JS__
     dbgComments: ['Commentaires', 'Comments'], dbgCommentsTitle: ['Affiche ou cache les explications détaillées et le journal', 'Shows or hides the detailed explanations and the journal'],
     dbgJournal: ['Ce qui vient de se passer', 'What has just happened'], dbgClear: ['Effacer', 'Clear'],
     dbgJournalEmpty: ['Chaque instruction exécutée sera racontée ici.', 'Each instruction run will be told here.'],
-    dbgRan: ['%1 instructions exécutées sans commentaire (%2 images)', '%1 instructions run without comments (%2 frames)'],
+    dbgRan: ['%1 instructions exécutées sans commentaire', '%1 instructions run without comments'], dbgRanFrames: [' (images : %1)', ' (frames: %1)'],
     dbgProgram: ['Programme', 'Program'], dbgHere: ['Voir pc', 'Show pc'], dbgGoto: ['Aller à…', 'Go to…'],
     dbgMine: ['Mon programme', 'My program'], dbgSdk: ['Bibliothèque', 'Library'],
     dbgLibrary: ['entrer dans la bibliothèque', 'enter the library'],
@@ -1974,7 +1976,7 @@ void main() {
   function runFrom() { ranFrom = [m.instret, m.frame]; }
   function tellRun() {             // part of the program has run at full speed
     narrator.forget(true);
-    if (m.instret > ranFrom[0]) addEntry(el('div', 'run', '… ' + fmt('dbgRan', num(m.instret - ranFrom[0]), m.frame - ranFrom[1])));
+    if (m.instret > ranFrom[0]) addEntry(el('div', 'run', '… ' + fmt('dbgRan', num(m.instret - ranFrom[0])) + (m.frame > ranFrom[1] ? fmt('dbgRanFrames', num(m.frame - ranFrom[1])) : '')));
   }
   function showNotes(live) {
     $('dbgNotes').replaceChildren(...(live || $('dbgTalk').classList.contains('brief') ? [] : narrator.notes()).map((n) => {

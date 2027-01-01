@@ -179,6 +179,7 @@
     irqEnter: ['interruption : le processeur saute à %1', 'interrupt: the processor jumps to %1'],
     // journal
     became: ['%1 : %2 → %3', '%1: %2 → %3'],
+    already: ['%1 contenait déjà %2', '%1 already held %2'],
     touched: ['registres modifiés par la fonction : %1', 'registers changed by the function: %1'],
   };
   // labels of the kinds of notes
@@ -397,7 +398,7 @@
         } else if (d.info) {
           add('why', this.say(f.own ? 'callOwn' : 'callLib', f.name));
           const c = f.own && this.functionComment(to);
-          if (c) add('source', this.say('fnDoc', f.name, c));
+          if (c) add('why', this.say('fnDoc', f.name, c));
         }
         return;
       }
@@ -453,7 +454,7 @@
     // { pc, code, text, notes, results }. In the notes of the journal, each lesson is given only once.
     before() {
       const d = this.d, m = d.m, i = d.fetch(m.pc), pc = m.pc;
-      const e = { pc, code: '', text: '', notes: [], results: [], regs: Int32Array.from(m.regs), call: null, back: false, irq: false };
+      const e = { pc, code: '', text: '', notes: [], results: [], regs: Int32Array.from(m.regs), call: null, rd: 0, back: false, irq: false };
       if (m.wfi) e.code = 'wfi'; else e.code = (d.disassemble(i, pc) || hex(i, 8)).replace(/ +/, ' ');
       if (d.interrupt()) { e.irq = true; e.code = '⚡'; return e; }
       e.text = d.explain();
@@ -463,6 +464,8 @@
         e.notes.push(n);
       }
       if (d.isCall(i) && !m.wfi) e.call = this.fn(d.jumpTarget(i, pc));
+      const o = i & 0x7f;
+      if (!m.wfi && o !== 0x63 && o !== 0x23 && o !== 0x0f && o !== 0x73 && !e.call) e.rd = (i >> 7) & 31;
       e.back = !m.wfi && (i === 0x00008067 || i === 0x30200073);
       if (!m.wfi) this.count(i, pc);
       return e;
@@ -476,7 +479,8 @@
         if (e.call.easy && e.call.easy[3]) e.results.push(this.answer(e.call));
         const l = changed.filter((n) => n !== 1);
         if (l.length) e.results.push(this.say('touched', l.map((n) => REG[n]).join(', ')));
-      } else for (const n of changed) e.results.push(this.say('became', REG[n], show(n, e.regs[n]), show(n, m.regs[n])));
+      } else if (!changed.length && e.rd) e.results.push(this.say('already', REG[e.rd], show(e.rd, m.regs[e.rd])));
+      else for (const n of changed) e.results.push(this.say('became', REG[n], show(n, e.regs[n]), show(n, m.regs[n])));
       e.regs = null;
       return e;
     }

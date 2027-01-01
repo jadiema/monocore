@@ -125,6 +125,9 @@ tbody tr:nth-child(even) td { background: rgba(0,0,0,.035); }
 table.specs td:first-child { font-weight: 700; white-space: nowrap; width: 28mm; }
 table.ref td:first-child { white-space: nowrap; }
 table.ref code { font-size: 8pt; }
+table.tour td:first-child { white-space: nowrap; font-weight: 600; }
+table.tour td:nth-child(2) { width: 28%; }
+table.tour tr { break-inside: avoid; }
 /* ---------------- function reference (appendix D) */
 .fn { margin: 0 20mm 3.2mm; break-inside: avoid; }
 .fn-sig { font: 600 8.6pt/1.45 'IBM Plex Mono', monospace; background: #ece3cc; border-left: 3px solid var(--green); padding: 1mm 2.5mm; margin-bottom: 1.2mm; }

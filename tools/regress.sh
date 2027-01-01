@@ -42,6 +42,7 @@ for r in rom/build/testrom.mnc tools/vidfuzz/vidfuzz_hr.mnc examples/monotracker
 done
 echo "== Pas a pas du simulateur (memes images et meme son que l'execution normale)"
 for a in "rom/build/testrom.mnc 40" "examples/graviton/build/graviton.mnc 12" "manual/examples/15_asm_bricks/build/bricks.mnc 60"; do node tools/debug_test.js $a & done; wait
+python3 tools/tour_page_test.py
 for a in "rom/build/testrom.mnc 3" "manual/examples/14_asm_sprite/build/asm_sprite.mnc 40" "manual/examples/15_asm_bricks/build/bricks.mnc 40"; do node tools/narrator_test.js $a & done; wait
 echo "== Son"
 # register write logs (tools/apu/logs: sessions of the test ROM and random writes), replayed by the

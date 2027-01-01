@@ -21,6 +21,8 @@
 !manual/examples/14_asm_hello/build/asm_hello.mnc
 !manual/examples/14_asm_hello/build/asm_hello.dbg
 !manual/examples/14_asm_registers/build/asm_registers.mnc
+!manual/examples/14_asm_tour/build/asm_tour.mnc
+!manual/examples/14_asm_tour/build/asm_tour.dbg
 !manual/examples/14_asm_registers/build/asm_registers.dbg
 !manual/examples/14_asm_sprite/build/asm_sprite.mnc
 !manual/examples/14_asm_sprite/build/asm_sprite.dbg

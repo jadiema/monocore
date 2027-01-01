@@ -126,6 +126,9 @@ tbody tr:nth-child(even) td { background: rgba(0,0,0,.035); }
 table.specs td:first-child { font-weight: 700; white-space: nowrap; width: 28mm; }
 table.ref td:first-child { white-space: nowrap; }
 table.ref code { font-size: 8pt; }
+table.tour td:first-child { white-space: nowrap; font-weight: 600; }
+table.tour td:nth-child(2) { width: 28%; }
+table.tour tr { break-inside: avoid; }
 /* ---------------- function reference (appendix D) */
 .fn { margin: 0 20mm 3.2mm; break-inside: avoid; }
 .fn-sig { font: 600 8.6pt/1.45 'IBM Plex Mono', monospace; background: #ece3cc; border-left: 3px solid var(--green); padding: 1mm 2.5mm; margin-bottom: 1.2mm; }
@@ -168,12 +171,12 @@ figure.simshot figcaption { font-size: 8.5pt; margin-top: 1.5mm; }
 <li><a href="#ch12"><span class="tn">12</span><span class="tt">Projet : NEBULA</span><span class="tp"></span><span class="pg">36</span></a></li>
 <li><a href="#ch13"><span class="tn">13</span><span class="tt">La haute résolution</span><span class="tp"></span><span class="pg">47</span></a></li>
 <li><a href="#ch14"><span class="tn">14</span><span class="tt">L'assembleur en douceur</span><span class="tp"></span><span class="pg">53</span></a></li>
-<li><a href="#ch15"><span class="tn">15</span><span class="tt">Projet : CASSE-BRIQUES</span><span class="tp"></span><span class="pg">62</span></a></li>
-<li><a href="#chA"><span class="tn">A</span><span class="tt">La bibliothèque easy</span><span class="tp"></span><span class="pg">67</span></a></li>
-<li><a href="#chB"><span class="tn">B</span><span class="tt">Carte mémoire et registres</span><span class="tp"></span><span class="pg">70</span></a></li>
-<li><a href="#chC"><span class="tn">C</span><span class="tt">Limites et dépannage</span><span class="tp"></span><span class="pg">72</span></a></li>
-<li><a href="#chD"><span class="tn">D</span><span class="tt">Le SDK mc</span><span class="tp"></span><span class="pg">74</span></a></li>
-<li><a href="#chE"><span class="tn">E</span><span class="tt">L'assembleur</span><span class="tp"></span><span class="pg">87</span></a></li>
+<li><a href="#ch15"><span class="tn">15</span><span class="tt">Projet : CASSE-BRIQUES</span><span class="tp"></span><span class="pg">65</span></a></li>
+<li><a href="#chA"><span class="tn">A</span><span class="tt">La bibliothèque easy</span><span class="tp"></span><span class="pg">70</span></a></li>
+<li><a href="#chB"><span class="tn">B</span><span class="tt">Carte mémoire et registres</span><span class="tp"></span><span class="pg">73</span></a></li>
+<li><a href="#chC"><span class="tn">C</span><span class="tt">Limites et dépannage</span><span class="tp"></span><span class="pg">75</span></a></li>
+<li><a href="#chD"><span class="tn">D</span><span class="tt">Le SDK mc</span><span class="tp"></span><span class="pg">77</span></a></li>
+<li><a href="#chE"><span class="tn">E</span><span class="tt">L'assembleur</span><span class="tp"></span><span class="pg">90</span></a></li>
 </ol></section>
 <section class="foreword"><h2>Avant-propos</h2><p>Bienvenue ! Vous avez entre les mains le manuel de la <b>MONOCORE-1</b>, une console de jeu qui n'a jamais existé dans le commerce : elle vit dans le circuit programmable (FPGA) de votre MiSTer. Elle a été conçue pour accueillir des adaptations de jeux d'arcade des années 1978 à 1995, mais aussi, et surtout, <b>vos propres jeux</b>.</p><p>Comme les ordinateurs familiaux de notre enfance, elle s'allume et attend qu'on lui dise quoi faire. Ce manuel vous apprend à le lui dire. <b>Aucune connaissance préalable n'est nécessaire</b> : nous partirons d'un écran vide pour arriver, au chapitre 9, à un jeu complet avec un titre, un score, des vies, de la musique et des explosions.</p><p>Chaque exemple de ce manuel est un vrai programme, fourni dans le dossier <code>manual/examples</code>. Les images d'écran ont été prises en le faisant tourner : ce que vous voyez est ce que vous obtiendrez.</p><div class="box know"><div class="box-t">Une langue pour le code</div><p>Comme dans presque tous les langages de programmation, les noms utilisés dans le code (fonctions, variables, fichiers, réglages) sont en <b>anglais</b> : <code>print</code> pour écrire, <code>wait_frame</code> pour attendre l'image suivante… Chaque nom est expliqué la première fois qu'il apparaît, et l'annexe A les traduit tous. Les textes affichés à l'écran, eux, sont en français.</p></div><div class="box tip"><div class="box-t">Comment lire ce manuel</div><ul><li>Les chapitres 1 à 3 installent l'atelier et font tourner un premier programme. Lisez-les dans l'ordre.</li><li>Les chapitres 4 à 8 présentent une notion chacun : le langage C, la manette, les sprites, le son, le décor.</li><li>Le chapitre 9 assemble tout dans un jeu. Le chapitre 10 ouvre le capot pour les curieux.</li><li>Les chapitres 11 et 12 présentent le SDK bas niveau mc, pour les jeux plus ambitieux, avec un shoot'em up complet.</li><li>Les chapitres 14 et 15 sont une initiation en douceur à l'assembleur, le langage du processeur, avec un casse-briques complet. On peut les lire dès la fin du chapitre 6.</li><li>Les annexes servent de référence : gardez-les sous la main pendant que vous programmez.</li></ul></div><p>Bon courage, et amusez-vous bien !</p></section>
 <section class="chap-open c1"><div class="chap-num">1</div><div class="chap-band"></div><h1 id="ch1">La MONOCORE-1 en un coup d'oeil</h1><p class="lead">Ce qu'il y a dans la boîte, et comment l'image et le son sont fabriqués.</p></section>
@@ -1771,6 +1774,96 @@ python3 ../../../sdk/build.py</pre></div>
 <p><code>count_press</code> est une fonction : une étiquette, des instructions, et <code>ret</code> pour revenir. <code>call</code> note l'endroit du retour dans <code>ra</code>, et <code>ret</code> y saute. Mais <code>count_press</code> appelle à son tour <code>print_num</code>, ce qui remplace <code>ra</code> ! Il faut donc le mettre à l'abri sur la <b>pile</b>, une zone de la mémoire faite pour cela : <code>push ra</code> à l'entrée, <code>pop ra</code> à la sortie. Sans eux, <code>ret</code> tournerait en rond et le jeu se figerait.</p>
 <p>Une fonction qui se sert de registres <code>s</code> doit aussi les rendre comme elle les a trouvés : <code>push ra, s0, s1</code>, puis <code>pop ra, s0, s1</code>, avec la même liste dans le même ordre.</p>
 <div class="box know"><div class="box-t">Raccourcis</div><p><code>push</code> et <code>pop</code> sont des <b>macros</b> du SDK : des noms qui remplacent plusieurs instructions. <code>push ra</code> devient <code>addi sp, sp, -16</code> puis <code>sw ra, 0(sp)</code>. L'assembleur en a aussi : <code>li</code>, <code>la</code>, <code>call</code> ou <code>mv</code> se traduisent en une ou deux instructions plus simples. <code>mv a1, s0</code> est en réalité <code>addi a1, s0, 0</code>.</p></div>
+<h2>Visite guidée : un programme à dérouler</h2>
+<p>Ce programme ne fait presque rien, mais il le fait avec tout ce que vous venez d'apprendre : des nombres, des bits, une décision, une boucle, la mémoire, une fonction et la pile. Il est écrit pour être regardé. Choisissez « Assembleur : la visite guidée » dans la liste des ROM du simulateur, cliquez sur <b>Pas à pas</b>, et suivez le tableau en gardant le listing sous les yeux.</p>
+<div class="listing "><div class="lst-cap"><span>LISTING</span> 14_asm_tour/main.S</div><pre><span class="ln">  1</span><span class="c-com">// Chapter 14: the guided tour, a program made to be run step by step</span>
+<span class="ln">  2</span><span class="c-com">// s0: the coins. Its value after each line is given in the comments.</span>
+<span class="ln">  3</span>    <span class="c-pre">.globl</span> main
+<span class="ln">  4</span><span class="c-pre">main:</span>
+<span class="ln">  5</span>    <span class="c-kw">call</span> init
+<span class="ln">  6</span> 
+<span class="ln">  7</span><span class="c-pre">numbers:</span>
+<span class="ln">  8</span>    <span class="c-kw">li</span>   <span class="c-reg">s0</span>, <span class="c-num">3</span>              <span class="c-com">// 3 coins in the purse</span>
+<span class="ln">  9</span>    <span class="c-kw">li</span>   <span class="c-reg">s1</span>, <span class="c-num">5</span>              <span class="c-com">// 5 coins found</span>
+<span class="ln"> 10</span>    <span class="c-kw">add</span>  <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-reg">s1</span>         <span class="c-com">// s0 = 8</span>
+<span class="ln"> 11</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, -<span class="c-num">1</span>         <span class="c-com">// one is lost: s0 = 7</span>
+<span class="ln"> 12</span> 
+<span class="ln"> 13</span><span class="c-pre">bits:</span>
+<span class="ln"> 14</span>    <span class="c-kw">slli</span> <span class="c-reg">t0</span>, <span class="c-reg">s0</span>, <span class="c-num">1</span>          <span class="c-com">// one shift to the left: t0 = 14, twice 7</span>
+<span class="ln"> 15</span>    <span class="c-kw">andi</span> <span class="c-reg">t1</span>, <span class="c-reg">s0</span>, <span class="c-num">1</span>          <span class="c-com">// keeps the last bit: t1 = 1, 7 is odd</span>
+<span class="ln"> 16</span> 
+<span class="ln"> 17</span><span class="c-pre">decision:</span>
+<span class="ln"> 18</span>    <span class="c-kw">li</span>   <span class="c-reg">t0</span>, <span class="c-num">5</span>              <span class="c-com">// if (coins &gt;= 5) coins = coins + 10;</span>
+<span class="ln"> 19</span>    <span class="c-kw">blt</span>  <span class="c-reg">s0</span>, <span class="c-reg">t0</span>, poor       <span class="c-com">// less than 5: skip the next line</span>
+<span class="ln"> 20</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-num">10</span>         <span class="c-com">// s0 = 17</span>
+<span class="ln"> 21</span><span class="c-pre">poor:</span>
+<span class="ln"> 22</span> 
+<span class="ln"> 23</span>    <span class="c-kw">li</span>   <span class="c-reg">s2</span>, <span class="c-num">3</span>              <span class="c-com">// three turns</span>
+<span class="ln"> 24</span><span class="c-pre">turn:</span>
+<span class="ln"> 25</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-num">2</span>          <span class="c-com">// 2 coins at each turn: 19, 21, 23</span>
+<span class="ln"> 26</span>    <span class="c-kw">addi</span> <span class="c-reg">s2</span>, <span class="c-reg">s2</span>, -<span class="c-num">1</span>         <span class="c-com">// one turn less to do</span>
+<span class="ln"> 27</span>    <span class="c-kw">bnez</span> <span class="c-reg">s2</span>, turn           <span class="c-com">// again while s2 is not 0</span>
+<span class="ln"> 28</span> 
+<span class="ln"> 29</span><span class="c-pre">memory:</span>
+<span class="ln"> 30</span>    <span class="c-kw">la</span>   <span class="c-reg">t0</span>, purse          <span class="c-com">// t0: address of the variable</span>
+<span class="ln"> 31</span>    <span class="c-kw">sw</span>   <span class="c-reg">s0</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)          <span class="c-com">// purse = coins;</span>
+<span class="ln"> 32</span>    <span class="c-kw">lw</span>   <span class="c-reg">t1</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)          <span class="c-com">// read it back: t1 = 23</span>
+<span class="ln"> 33</span>    <span class="c-kw">la</span>   <span class="c-reg">t2</span>, word_points
+<span class="ln"> 34</span>    <span class="c-kw">lbu</span>  <span class="c-reg">t3</span>, <span class="c-num">0</span>(<span class="c-reg">t2</span>)          <span class="c-com">// the first letter of the text</span>
+<span class="ln"> 35</span> 
+<span class="ln"> 36</span><span class="c-pre">function:</span>
+<span class="ln"> 37</span>    <span class="c-kw">mv</span>   <span class="c-reg">a0</span>, <span class="c-reg">s0</span>             <span class="c-com">// show_points(coins);</span>
+<span class="ln"> 38</span>    <span class="c-kw">call</span> show_points
+<span class="ln"> 39</span> 
+<span class="ln"> 40</span><span class="c-pre">ready:</span>
+<span class="ln"> 41</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">6</span>              <span class="c-com">// print(6, 18, help);</span>
+<span class="ln"> 42</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">18</span>
+<span class="ln"> 43</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, help
+<span class="ln"> 44</span>    <span class="c-kw">call</span> print
+<span class="ln"> 45</span><span class="c-pre">play:</span>
+<span class="ln"> 46</span>    <span class="c-kw">call</span> wait_frame
+<span class="ln"> 47</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">1</span>              <span class="c-com">// if (!pressed(1, PAD_B1)) goto play;</span>
+<span class="ln"> 48</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-cst">PAD_B1</span>
+<span class="ln"> 49</span>    <span class="c-kw">call</span> pressed
+<span class="ln"> 50</span>    <span class="c-kw">beqz</span> <span class="c-reg">a0</span>, play
+<span class="ln"> 51</span>    <span class="c-kw">addi</span> <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-num">1</span>          <span class="c-com">// one more coin</span>
+<span class="ln"> 52</span>    <span class="c-kw">la</span>   <span class="c-reg">t0</span>, purse
+<span class="ln"> 53</span>    <span class="c-kw">sw</span>   <span class="c-reg">s0</span>, <span class="c-num">0</span>(<span class="c-reg">t0</span>)
+<span class="ln"> 54</span>    <span class="c-kw">mv</span>   <span class="c-reg">a0</span>, <span class="c-reg">s0</span>
+<span class="ln"> 55</span>    <span class="c-kw">call</span> show_points
+<span class="ln"> 56</span>    <span class="c-kw">j</span>    play
+<span class="ln"> 57</span> 
+<span class="ln"> 58</span><span class="c-com">// shows the points: 10 for each coin (a0: number of coins)</span>
+<span class="ln"> 59</span><span class="c-pre">show_points:</span>
+<span class="ln"> 60</span>    <span class="c-kw">push</span> <span class="c-reg">ra</span>, <span class="c-reg">s0</span>             <span class="c-com">// s0 belongs to the caller: keep it</span>
+<span class="ln"> 61</span>    <span class="c-kw">li</span>   <span class="c-reg">s0</span>, <span class="c-num">10</span>
+<span class="ln"> 62</span>    <span class="c-kw">mul</span>  <span class="c-reg">s0</span>, <span class="c-reg">s0</span>, <span class="c-reg">a0</span>         <span class="c-com">// here, s0 is the number of points</span>
+<span class="ln"> 63</span> 
+<span class="ln"> 64</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">12</span>             <span class="c-com">// print(12, 12, word_points);</span>
+<span class="ln"> 65</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">12</span>
+<span class="ln"> 66</span>    <span class="c-kw">la</span>   <span class="c-reg">a2</span>, word_points
+<span class="ln"> 67</span>    <span class="c-kw">call</span> print
+<span class="ln"> 68</span>    <span class="c-kw">li</span>   <span class="c-reg">a0</span>, <span class="c-num">20</span>             <span class="c-com">// print_num(20, 12, points, 5, 1);</span>
+<span class="ln"> 69</span>    <span class="c-kw">li</span>   <span class="c-reg">a1</span>, <span class="c-num">12</span>
+<span class="ln"> 70</span>    <span class="c-kw">mv</span>   <span class="c-reg">a2</span>, <span class="c-reg">s0</span>
+<span class="ln"> 71</span>    <span class="c-kw">li</span>   <span class="c-reg">a3</span>, <span class="c-num">5</span>
+<span class="ln"> 72</span>    <span class="c-kw">li</span>   <span class="c-reg">a4</span>, <span class="c-num">1</span>
+<span class="ln"> 73</span>    <span class="c-kw">call</span> print_num
+<span class="ln"> 74</span> 
+<span class="ln"> 75</span>    <span class="c-kw">pop</span>  <span class="c-reg">ra</span>, <span class="c-reg">s0</span>             <span class="c-com">// s0 is the number of coins again</span>
+<span class="ln"> 76</span>    <span class="c-kw">ret</span>
+<span class="ln"> 77</span> 
+<span class="ln"> 78</span>    <span class="c-pre">.data</span>
+<span class="ln"> 79</span><span class="c-pre">purse:</span>
+<span class="ln"> 80</span>    <span class="c-pre">.word</span> <span class="c-num">0</span>
+<span class="ln"> 81</span><span class="c-pre">word_points:</span>
+<span class="ln"> 82</span>    <span class="c-pre">.asciz</span> <span class="c-str">"POINTS"</span>
+<span class="ln"> 83</span><span class="c-pre">help:</span>
+<span class="ln"> 84</span>    <span class="c-pre">.asciz</span> <span class="c-str">"BOUTON 1 : UNE PIÈCE DE PLUS"</span></pre></div>
+<table class="tour"><thead><tr><th>Étape</th><th>À faire</th><th>À voir</th></tr></thead><tbody><tr><td>1. Départ</td><td>clic sur <b>Pas à pas</b></td><td>Le programme attend devant sa première instruction. Rien n'est encore exécuté : à gauche, ce qui <b>va</b> se passer.</td></tr><tr><td>2. Les nombres</td><td><b>F7</b> x 6</td><td>Deux pas pour <code>call init</code>, puis un par ligne. Dans le journal, <code>s0</code> passe de 3 à 8, puis à 7.</td></tr><tr><td>3. Les bits</td><td><b>F7</b> x 2</td><td>Le journal écrit le calcul en binaire. Décaler 7 d'un cran vers la gauche donne 14 ; son dernier bit vaut 1, donc 7 est impair.</td></tr><tr><td>4. La décision</td><td><b>F7</b> x 3</td><td>7 est-il plus petit que 5 ? Faux : on ne saute pas, et le bonus de 10 est ajouté. <code>s0</code> vaut 17.</td></tr><tr><td>5. La boucle</td><td><b>F7</b> x 10</td><td>La ligne surlignée remonte deux fois. Le journal compte les tours ; au troisième, <code>s2</code> vaut 0 et le programme continue. <code>s0</code> vaut 23.</td></tr><tr><td>6. La mémoire</td><td><b>F7</b> x 7</td><td>Sous le programme, la variable <code>purse</code> passe de 0 à 23. Puis <code>lbu</code> lit 80 : c'est la lettre P, la première de POINTS.</td></tr><tr><td>7. L'appel</td><td><b>F7</b> x 3</td><td>Nous voilà dans <code>show_points</code>. Le paramètre est dans <code>a0</code>, l'adresse du retour dans <code>ra</code>.</td></tr><tr><td>8. La pile</td><td><b>F7</b> x 5</td><td>Trois pas pour <code>push</code>. Ensuite la fonction se sert de <code>s0</code> pour elle-même : il vaut 230.</td></tr><tr><td>9. Le retour</td><td><b>Maj+F8</b></td><td>La fonction se termine d'un coup, et <code>s0</code> vaut de nouveau 23 : voilà à quoi servent <code>push</code> et <code>pop</code>. L'écran est encore noir, car l'image n'est pas finie.</td></tr><tr><td>10. Le jeu</td><td>un clic dans la marge de <code>addi s0, s0, 1</code>, puis <b>F10</b>, puis bouton 1 (touche W)</td><td>Le jeu tourne à pleine vitesse et affiche 00230, puis s'arrête net dès que vous appuyez : <code>a0</code> vaut 1, la réponse de <code>pressed</code>.</td></tr><tr><td>11. Une pièce de plus</td><td><b>F7</b> x 4</td><td><code>s0</code> puis <code>purse</code> passent à 24. Retirez le point d'arrêt d'un autre clic, F10, et jouez : chaque appui vaut 10 points.</td></tr></tbody></table>
+<p>Un pas de trop ? <b>Depuis le début</b> recommence la visite. Pour la revoir sans rien toucher, choisissez 1 ou 2 pas par seconde et cliquez sur <b>Dérouler</b>.</p>
+<figure class="simshot"><img src="images/debugger_tour.png"><figcaption>Étape 5, la boucle vient de finir : le journal, à droite, a compté les tours.</figcaption></figure>
+<div class="box tip"><div class="box-t">Changez une valeur</div><p>Dans <code>main.S</code>, mettez 1 pièce au départ au lieu de 3, et reconstruisez. Avant de dérouler, devinez : le bonus sera-t-il donné ? Que vaudra <code>s0</code> après la boucle ? Puis vérifiez, pas après pas.</p></div>
 <h2>Mélanger C et assembleur</h2>
 <p>On peut n'écrire qu'une fonction en assembleur et garder le reste en C. C'est souvent le meilleur usage, et une façon agréable de s'exercer. Il suffit de nommer les deux fichiers :</p>
 <div class="listing nonum"><div class="lst-cap"><span>LISTING</span> 14_asm_mixed/project.txt</div><pre>name    = asm_mixed

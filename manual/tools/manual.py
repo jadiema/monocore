@@ -5,7 +5,7 @@ usage: python3 manual/tools/manual.py      -> manual/MONOCORE-1_Manuel_du_progra
 Listings are read from manual/examples/*/main.c, so the manual always shows the code that runs.
 The prose is in French; code, file and setting names are in English.
 """
-import html, os, re, sys
+import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX = os.path.join(ROOT, 'examples')
@@ -654,6 +654,23 @@ A(screen('screen_14_sprite.png', "Le bouton 1 compte les appuis et laisse une é
 A(p("<code>count_press</code> est une fonction : une étiquette, des instructions, et <code>ret</code> pour revenir. <code>call</code> note l'endroit du retour dans <code>ra</code>, et <code>ret</code> y saute. Mais <code>count_press</code> appelle à son tour <code>print_num</code>, ce qui remplace <code>ra</code> ! Il faut donc le mettre à l'abri sur la <b>pile</b>, une zone de la mémoire faite pour cela : <code>push ra</code> à l'entrée, <code>pop ra</code> à la sortie. Sans eux, <code>ret</code> tournerait en rond et le jeu se figerait."))
 A(p("Une fonction qui se sert de registres <code>s</code> doit aussi les rendre comme elle les a trouvés : <code>push ra, s0, s1</code>, puis <code>pop ra, s0, s1</code>, avec la même liste dans le même ordre."))
 A(box('know', 'Raccourcis', p("<code>push</code> et <code>pop</code> sont des <b>macros</b> du SDK : des noms qui remplacent plusieurs instructions. <code>push ra</code> devient <code>addi sp, sp, -16</code> puis <code>sw ra, 0(sp)</code>. L'assembleur en a aussi : <code>li</code>, <code>la</code>, <code>call</code> ou <code>mv</code> se traduisent en une ou deux instructions plus simples. <code>mv a1, s0</code> est en réalité <code>addi a1, s0, 0</code>.")))
+A(h2('Visite guidée : un programme à dérouler'))
+A(p("Ce programme ne fait presque rien, mais il le fait avec tout ce que vous venez d'apprendre : des nombres, des bits, une décision, une boucle, la mémoire, une fonction et la pile. Il est écrit pour être regardé. Choisissez « Assembleur : la visite guidée » dans la liste des ROM du simulateur, cliquez sur <b>Pas à pas</b>, et suivez le tableau en gardant le listing sous les yeux."))
+A(listing(source('14_asm_tour', 'main.S'), '14_asm_tour/main.S', lang='asm'))
+# the steps are those that tools/tour_page_test.py follows and checks in the simulator
+def tour_keys(step):
+    out = []
+    for what, arg in step['do']:
+        if what == 'break': out.append('un clic dans la marge de <code>%s</code>' % arg)
+        elif what == 'B1': out.append('bouton 1 (touche W)')
+        else: out.append('<b>%s</b>%s' % (what.replace('Shift', 'Maj'), ' x %d' % arg if arg > 1 else ''))
+    return ', puis '.join(out) or 'clic sur <b>Pas à pas</b>'
+A(table(['Étape', 'À faire', 'À voir'], [
+  ['%d. %s' % (n, step['title']), tour_keys(step), step['see']]
+  for n, step in enumerate(json.loads(source('14_asm_tour', 'tour.json')), 1)], 'tour'))
+A(p("Un pas de trop ? <b>Depuis le début</b> recommence la visite. Pour la revoir sans rien toucher, choisissez 1 ou 2 pas par seconde et cliquez sur <b>Dérouler</b>."))
+A('<figure class="simshot"><img src="images/debugger_tour.png"><figcaption>Étape 5, la boucle vient de finir : le journal, à droite, a compté les tours.</figcaption></figure>')
+A(box('tip', 'Changez une valeur', p("Dans <code>main.S</code>, mettez 1 pièce au départ au lieu de 3, et reconstruisez. Avant de dérouler, devinez : le bonus sera-t-il donné ? Que vaudra <code>s0</code> après la boucle ? Puis vérifiez, pas après pas.")))
 A(h2('Mélanger C et assembleur'))
 A(p("On peut n'écrire qu'une fonction en assembleur et garder le reste en C. C'est souvent le meilleur usage, et une façon agréable de s'exercer. Il suffit de nommer les deux fichiers :"))
 A(listing(source('14_asm_mixed', 'project.txt'), '14_asm_mixed/project.txt', numbers=False, lang='txt'))
