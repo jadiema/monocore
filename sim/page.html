@@ -213,9 +213,31 @@ body.debugging .keys section.sys .keymap { grid-template-columns: auto 1fr; }
 .debugger .btn { padding: 7px 10px; font-size: 12px; }
 .debugger .btn small { font: 500 11px var(--f-mono); opacity: .75; text-transform: none; }
 .debugger select.btn { text-transform: none; }
-.dbg-explain { margin: 12px 0; padding: 10px 14px; border-left: 3px solid var(--pad); background: var(--board-2); border-radius: 0 6px 6px 0; min-height: 66px; }
+.dbg-talk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 12px 0; }
+.dbg-talk.brief { grid-template-columns: minmax(0, 1fr); }
+.dbg-talk.brief .dbg-journal, .dbg-talk.brief .dbg-notes { display: none; }
+.dbg-talk:not(.brief) > * { height: 264px; box-sizing: border-box; }
+.dbg-notes { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; line-height: 1.4; }
+.dbg-notes li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; padding: 2px 0; overflow-wrap: anywhere; }
+.dbg-notes li > :first-child { color: var(--silk-dim); text-align: right; }
+.dbg-notes li.why > :first-child { color: var(--pad); }
+.dbg-notes li.source > :last-child { color: var(--ok); font-family: var(--f-mono); font-size: 12px; }
+.dbg-notes li.bits > :last-child { font-family: var(--f-mono); font-size: 12px; }
+.dbg-notes li.lesson > :last-child, .dbg-notes li.register > :last-child { color: var(--silk-dim); }
+.dbg-journal { display: flex; flex-direction: column; background: var(--glass); border-radius: 6px; padding: 8px 12px; min-width: 0; }
+.dbg-journal .dbg-bar { margin-bottom: 4px; }
+.dbg-list { flex: 1; min-height: 0; overflow-y: auto; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.dbg-list > div { padding: 4px 0; border-top: 1px solid var(--trace); }
+.dbg-list b { font: 500 12px var(--f-mono); color: #8fd0ff; margin-right: 6px; }
+.dbg-list i { font: 11px var(--f-mono); color: var(--silk-dim); margin-right: 6px; }
+.dbg-list p { margin: 0 0 0 16px; color: var(--silk-dim); }
+.dbg-list p.source { color: var(--ok); font: 12px/1.4 var(--f-mono); }
+.dbg-list p.result { color: #fff; }
+.dbg-list .run { color: var(--pad); }
+.dbg-explain { padding: 10px 14px; overflow-y: auto; border-left: 3px solid var(--pad); background: var(--board-2); border-radius: 0 6px 6px 0; min-height: 66px; }
 .dbg-explain b { display: block; font: 500 14px var(--f-mono); color: var(--pad); white-space: pre-wrap; }
 .dbg-explain span { overflow-wrap: anywhere; }
+@media (max-width: 920px) { .dbg-talk { grid-template-columns: minmax(0, 1fr); } .dbg-talk:not(.brief) > .dbg-explain { height: auto; min-height: 264px; } }
 .dbg-main { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 12px; align-items: start; }
 @media (max-width: 1160px) { .dbg-main { grid-template-columns: minmax(0, 1fr); } }
 .debugger .panel { padding: 10px 12px; margin-bottom: 12px; }
@@ -464,10 +486,17 @@ html:not([lang="en"]) .doc[data-lang="en"], html[lang="en"] .doc[data-lang="fr"]
             <button class="btn" id="dbgAuto" aria-pressed="false" data-i18n="dbgAuto" data-i18n-title="dbgAutoTitle"></button>
             <select class="btn" id="dbgRate" data-i18n-aria="dbgRate" data-i18n-title="dbgRate"></select>
             <button class="btn" id="dbgRun" data-i18n-title="dbgRunTitle"></button>
+            <button class="btn" id="dbgComments" aria-pressed="true" data-i18n="dbgComments" data-i18n-title="dbgCommentsTitle"></button>
             <span class="spacer"></span>
             <span class="pill ok" id="dbgPill"></span>
           </div>
-          <div class="dbg-explain" aria-live="polite"><b id="dbgInstr"></b><span id="dbgText"></span></div>
+          <div class="dbg-talk" id="dbgTalk">
+            <div class="dbg-explain"><div aria-live="polite"><b id="dbgInstr"></b><span id="dbgText"></span></div><ul class="dbg-notes" id="dbgNotes"></ul></div>
+            <div class="dbg-journal">
+              <div class="dbg-bar"><h2 data-i18n="dbgJournal"></h2><button class="btn" id="dbgClear" data-i18n="dbgClear"></button></div>
+              <div class="dbg-list" id="dbgList" tabindex="0" data-i18n-aria="dbgJournal"></div>
+            </div>
+          </div>
           <div class="dbg-main">
             <div class="panel">
               <div class="dbg-bar">
@@ -564,6 +593,7 @@ __CORE_JS__
 </script>
 <script>
 __DEBUG_JS__
+__NARRATOR_JS__
 </script>
 <script>
 (function () {
@@ -724,6 +754,10 @@ __DEBUG_JS__
     dbgRate: ['Vitesse du déroulement', 'Playing speed'], dbgPerSec: ['%1 pas / s', '%1 steps / s'],
     dbgGo: ['Pleine vitesse <small>F10</small>', 'Full speed <small>F10</small>'], dbgStop: ['Arrêter <small>F10</small>', 'Stop <small>F10</small>'],
     dbgRunTitle: ['Fait tourner le programme normalement, jusqu\'à un point d\'arrêt ou jusqu\'à Arrêter', 'Runs the program normally, up to a breakpoint or until Stop'],
+    dbgComments: ['Commentaires', 'Comments'], dbgCommentsTitle: ['Affiche ou cache les explications détaillées et le journal', 'Shows or hides the detailed explanations and the journal'],
+    dbgJournal: ['Ce qui vient de se passer', 'What has just happened'], dbgClear: ['Effacer', 'Clear'],
+    dbgJournalEmpty: ['Chaque instruction exécutée sera racontée ici.', 'Each instruction run will be told here.'],
+    dbgRan: ['%1 instructions exécutées sans commentaire (%2 images)', '%1 instructions run without comments (%2 frames)'],
     dbgProgram: ['Programme', 'Program'], dbgHere: ['Voir pc', 'Show pc'], dbgGoto: ['Aller à…', 'Go to…'],
     dbgMine: ['Mon programme', 'My program'], dbgSdk: ['Bibliothèque', 'Library'],
     dbgLibrary: ['entrer dans la bibliothèque', 'enter the library'],
@@ -806,7 +840,7 @@ __DEBUG_JS__
 
   // ---------------------------------------------------------------- machine
   let m = null, romKey = '', running = false, paused = false;
-  let dbg = null, debugging = false;            // debugger: see below the main loop
+  let narrator = null, dbg = null, debugging = false;            // debugger: see below the main loop
   const breakpoints = new Set();
   function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
 
@@ -833,6 +867,7 @@ __DEBUG_JS__
       m = nm;
       dbg = new MonocoreDebugger(m, null, frameDone);
       dbg.hardware = HARDWARE;
+      narrator = new MonocoreNarrator(dbg);
       breakpoints.clear();
     } catch (e) {
       log(t('romRejected') + ' (' + label + ')' + sep() + e.message + '\n', 'err');
@@ -1842,7 +1877,9 @@ void main() {
     if (on) {
       if (!running) $('startBtn').click();
       why = 'dStopped'; lastAccess = null;
-      if (m.instret === 0) dbg.restart();      // nothing has run yet: go to main
+      const ran = m.instret > 0;
+      if (!ran) dbg.restart();                 // nothing has run yet: go to main
+      clearJournal(); narrator.reset(); narrator.forget(ran);
       setPaused(true); follow();
     } else { resume = true; setPaused(false); }
     layoutScreen(); debugShow(); if (m) draw();
@@ -1862,12 +1899,14 @@ void main() {
   }
   relabel.push(() => { if (dbg) { const d = debugging; debugging = false; debugLoaded(); debugging = d; dbg.breakpoints = d ? breakpoints : new Set(); } debugShow(); });
   function debugRestart() {
-    playing = false; saveNv(); dbg.restart();
+    playing = false; saveNv(); dbg.restart(); clearJournal(); narrator.reset();
     why = 'dStopped'; lastAccess = null; resume = false;
     setPaused(true); follow(); debugShow(); draw(); updateMonitor();
   }
   function debugStopped(reason) {  // run() came to a stop
     setPaused(true);
+    if (telling && reason === 'goal') tell(narrator.after(telling)); else tellRun();
+    telling = null;
     if (reason === 'break' || reason === 'halt') playing = false;
     why = reason === 'break' ? 'dBreak' : 'dStopped';
     m.present(); draw(); updateMonitor(); follow(); debugShow();
@@ -1876,13 +1915,17 @@ void main() {
     if (!m || m.halted) return;
     readInputs();
     lastAccess = dbg.interrupt() ? null : dbg.access(m.pc);
-    why = 'dStopped';
+    why = 'dStopped'; runFrom();
+    telling = name === 'stepOut' ? null : narrator.before();
     if (!dbg[name](arg)) {
       const r = dbg.run(true);     // most functions end within the frame
       if (r === 'frame') { resume = false; setPaused(false); return; }
       lastAccess = null;
+      if (r !== 'goal' || !telling) { tellRun(); telling = null; }
       if (r === 'break') { playing = false; why = 'dBreak'; }
     } else if (breakpoints.has(m.pc) && playing) { playing = false; why = 'dBreak'; }
+    if (telling) tell(narrator.after(telling));
+    telling = null;
     if (m.halted) playing = false;
   }
   function userStep(name, arg) {
@@ -1891,11 +1934,11 @@ void main() {
     command(name, arg);
     m.present(); draw(); if (paused) follow(); debugShow(); updateMonitor();
   }
-  function stopNow() { playing = false; dbg.goal = null; why = 'dStopped'; lastAccess = null; setPaused(true); m.present(); draw(); follow(); debugShow(); }
+  function stopNow() { if (!paused) tellRun(); telling = null; playing = false; dbg.goal = null; why = 'dStopped'; lastAccess = null; setPaused(true); m.present(); draw(); follow(); debugShow(); }
   function runOrStop() {
     if (!m || m.halted) return;
     if (!paused || playing) { stopNow(); return; }
-    resume = true; setPaused(false); debugShow();
+    runFrom(); resume = true; setPaused(false); debugShow();
   }
   function play(ts) {              // a few steps at each screen refresh, at the chosen speed
     const rate = +$('dbgRate').value;
@@ -1909,6 +1952,40 @@ void main() {
     F8: (shift) => userStep(shift ? 'stepOut' : 'stepOver'),
     F10: () => runOrStop(),
   };
+
+  // ---- comments (sim/narrator.js): notes on the instruction to come, journal of the steps
+  let telling = null, ranFrom = [0, 0];        // entry of the step in progress; counters when a run started
+  function clearJournal() { telling = null; $('dbgList').replaceChildren(el('p', '', t('dbgJournalEmpty'))); }
+  function addEntry(row) {
+    const box = $('dbgList'), end = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+    if (box.firstElementChild && box.firstElementChild.tagName === 'P') box.textContent = '';
+    box.appendChild(row);
+    while (box.children.length > 300) box.firstElementChild.remove();
+    if (end) box.scrollTop = box.scrollHeight;
+  }
+  function tell(e) {
+    if ($('dbgTalk').classList.contains('brief')) return;
+    const row = el('div'), at = dbg.lineAt.get(e.pc);
+    row.append(el('i', '', at ? String(at.line) : hex(e.pc)), el('b', '', e.code), el('span', '', e.text));
+    for (const n of e.notes) row.appendChild(el('p', n.kind, (n.kind === 'source' ? '// ' : '') + n.text));
+    for (const r of e.results) row.appendChild(el('p', 'result', '→ ' + r));
+    addEntry(row);
+  }
+  function runFrom() { ranFrom = [m.instret, m.frame]; }
+  function tellRun() {             // part of the program has run at full speed
+    narrator.forget(true);
+    if (m.instret > ranFrom[0]) addEntry(el('div', 'run', '… ' + fmt('dbgRan', num(m.instret - ranFrom[0]), m.frame - ranFrom[1])));
+  }
+  function showNotes(live) {
+    $('dbgNotes').replaceChildren(...(live || $('dbgTalk').classList.contains('brief') ? [] : narrator.notes()).map((n) => {
+      const li = el('li', n.kind); li.append(el('span', '', narrator.kind(n.kind)), el('span', '', n.text)); return li;
+    }));
+  }
+  $('dbgClear').addEventListener('click', () => clearJournal());
+  $('dbgComments').addEventListener('click', () => {
+    const on = !$('dbgTalk').classList.toggle('brief');
+    $('dbgComments').setAttribute('aria-pressed', on); debugShow();
+  });
 
   // ---- program
   function follow() {              // the instruction to come stays in view
@@ -2067,6 +2144,7 @@ void main() {
     const live = !paused, i = dbg.fetch(m.pc);
     $('dbgInstr').textContent = live ? '' : '▶ ' + (m.wfi ? 'wfi' : dbg.disassemble(i, m.pc) || hex(i, 8)).replace(/ +/, ' ');
     $('dbgText').textContent = live ? t('dbgRunning') : dbg.explain();
+    showNotes(live);
     showCode(); showRegs(); showMemory();
     const key = m.halted ? 'halted' : playing ? 'dSlow' : live ? 'running' : why;
     setPill('dbgPill', m.halted ? 'bad' : live || playing ? 'ok' : 'warn', key);
@@ -2083,7 +2161,9 @@ void main() {
     if (!m || m.halted) return;
     if (!paused) { stopNow(); return; }
     playing = false; readInputs(); lastAccess = null; why = 'dStopped';
+    runFrom();
     const r = dbg.run(true);
+    tellRun();
     if (r === 'break') why = 'dBreak';
     m.present(); draw(); follow(); debugShow(); updateMonitor();
   });

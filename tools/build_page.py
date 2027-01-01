@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the single-file simulator page: core + debugger + page template + docs (French and English) + embedded ROMs
+"""Assemble the single-file simulator page: core + debugger + narrator + page template + docs (French and English) + embedded ROMs
 + MiSTer video filter files.
 usage: build_page.py out.html"""
 import base64, json, os, re, sys
@@ -45,7 +45,9 @@ core = open(os.path.join(ROOT, 'sim/core.js'), encoding='utf-8').read()
 assert '</script' not in core
 debug = open(os.path.join(ROOT, 'sim/debug.js'), encoding='utf-8').read()
 assert '</script' not in debug
-page = page.replace('__CORE_JS__', core).replace('__DEBUG_JS__', debug)
+narrator = open(os.path.join(ROOT, 'sim/narrator.js'), encoding='utf-8').read()
+assert '</script' not in narrator
+page = page.replace('__CORE_JS__', core).replace('__DEBUG_JS__', debug).replace('__NARRATOR_JS__', narrator)
 page = page.replace('__ROM_INFO_JSON__', json.dumps(info, ensure_ascii=False).replace('</', '<\\/')).replace('__HARDWARE_JSON__', json.dumps(hardware))
 page = page.replace('__ROMS_JSON__', json.dumps(roms))
 # MiSTer video filters (sim/crt/: Presets, Filters, Gamma, Shadow_Masks, copied from the MiSTer-devel repositories)

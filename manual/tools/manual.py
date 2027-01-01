@@ -622,11 +622,12 @@ A(p("<code>show_regs 8</code> n'est pas une instruction du processeur, mais un o
 A(h2('Voir tourner le programme'))
 A(p("Mieux encore que <code>show_regs</code> : le simulateur peut <b>arrêter le temps</b>. Choisissez « Assembleur : les registres » dans la liste des ROM, puis cliquez sur <b>Pas à pas</b>. Le programme s'arrête à la première instruction de <code>main</code>."))
 A(ul(["<b>Pas</b> (F7) exécute une seule instruction. Ce qui vient de changer, registre ou mémoire, passe en vert.",
+      "Des <b>commentaires</b> accompagnent chaque pas : à quoi sert l'instruction, ce que veut dire son nom, à quel tour de boucle on en est. À droite, un journal raconte <b>ce qui vient de se passer</b>. Le bouton <b>Commentaires</b> les cache.",
       "<b>Dérouler</b> enchaîne les pas tout seul, à la vitesse choisie. <b>Pleine vitesse</b> (F10) fait tourner le programme normalement ; le même bouton l'arrête.",
       "<b>Pas, sans entrer</b> (F8) exécute d'un coup la fonction appelée ; <b>Sortir</b> (Maj+F8) va jusqu'au <code>ret</code> de la fonction en cours. Les fonctions de <code>easy</code> sont toujours faites d'un coup, sauf si vous cochez <b>entrer dans la bibliothèque</b>.",
       "Un clic dans la marge, à gauche d'une adresse, pose un <b>point d'arrêt</b> : le programme s'arrêtera là.",
       "Sous le programme, la <b>mémoire</b> : vos variables par leur nom, puis les octets. La vue suit chaque lecture (cadre bleu) et chaque écriture (cadre rouge). Choisissez « Pile (sp) » pour voir travailler <code>push</code> et <code>pop</code>."]))
-A('<figure class="simshot"><img src="images/debugger.png"><figcaption>La boucle, arrêtée avant une addition : la phrase du haut dit ce que l\'instruction surlignée va faire, avec les vraies valeurs.</figcaption></figure>')
+A('<figure class="simshot"><img src="images/debugger.png"><figcaption>La boucle, arrêtée avant une addition : en haut à gauche, ce que l\'instruction surlignée va faire et pourquoi ; à droite, le journal.</figcaption></figure>')
 A(p("À gauche se trouve ce que le processeur exécute vraiment, à droite la ligne que vous avez écrite. On y voit que <code>call print</code> ou <code>la a2, text</code> font deux instructions : une adresse de 32 bits ne tient pas dans une seule."))
 A(box('tip', 'Pour vos propres programmes', p("<code>build.py</code> écrit deux fichiers dans <code>build</code> : la ROM <code>.mnc</code>, et un fichier <code>.dbg</code> qui contient vos étiquettes et votre source. Avec <b>Charger une ROM…</b>, sélectionnez les deux ensemble. Sans le <code>.dbg</code>, tout fonctionne, mais sans les noms. Cela marche aussi avec un programme en C : on découvre ce que clang en a fait.")))
 A(h2('Décider'))

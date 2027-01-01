@@ -207,6 +207,8 @@ Le bouton **Pas à pas** du simulateur arrête la console et montre le programme
 | Dérouler | des pas automatiques, de 1 à 2000 par seconde |
 | Pleine vitesse / Arrêter (F10) | marche normale, jusqu'à un point d'arrêt (clic dans la marge) ou jusqu'à Arrêter |
 
+Des **commentaires** accompagnent chaque pas. À gauche, l'instruction à venir : ton propre commentaire, à quoi elle sert (paramètre de quelle fonction, tour de boucle, pile, registre du matériel), ses valeurs en binaire et ce que veut dire son nom. À droite, le journal « Ce qui vient de se passer » garde les 300 dernières étapes, avec leurs résultats. À pleine vitesse, rien n'est commenté : pour voir les commentaires défiler, utilise Dérouler. Le bouton **Commentaires** les cache.
+
 `build.py` écrit, à côté de la ROM, un fichier `build/<nom>.dbg` avec les étiquettes et le source du programme : charge les deux ensemble (« Charger une ROM… » accepte plusieurs fichiers, le glisser-déposer aussi). Il marche en C comme en assembleur. Il contient ton source : ne le distribue pas avec la ROM si tu veux garder celui-ci pour toi. La liste des ROM intégrées contient quatre exemples en assembleur prêts à dérouler.
 
 ## 9. Sur le MiSTer

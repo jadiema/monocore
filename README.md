@@ -9,6 +9,7 @@ Console virtuelle pour MiSTer (DE10-Nano) : un core FPGA unique et figé sur leq
 | `SPEC.en.md`, `GUIDE.en.md` | leur traduction anglaise, affichée par le simulateur en anglais |
 | `sim/core.js` | le simulateur (CPU RV32IM, vidéo par lignes, son), utilisable dans le navigateur et dans Node |
 | `sim/debug.js` | le pas à pas du simulateur (instructions, registres, mémoire, points d'arrêt), sans code de page ; `tools/debug_test.js` vérifie qu'il ne change rien à l'exécution |
+| `sim/narrator.js` | les commentaires du pas à pas (à quoi sert l'instruction, journal), en français et en anglais ; `tools/narrator_test.js` les vérifie |
 | `sim/page.html` | la page du simulateur (modèle, en français et en anglais : bouton FR / EN ou `?lang=en`) ; `tools/build_page.py` produit `dist/monocore.html`. Sauvegardes d'état : 4 emplacements par ROM (*Sauver l'état* / *Recharger*, Alt+S / Alt+R, Alt+1 à 4), gardés par le navigateur et exportables en `.mcs`. Filtres vidéo de la MiSTer (préréglages Trinitron, PVM, arcade…, ou fichiers importés de la carte SD ; `sim/crt/`) et manette tactile pour téléphone |
 | `sdk/` | en-têtes, démarrage, script d'édition de liens, outils PNG et WAV, outil `build.py`, et deux bibliothèques : `easy` pour débuter (voir le manuel) et `mc`, le SDK bas niveau avec sa petite libc, pour les jeux complexes et les portages (voir `sdk/SDK_MC.md`) ; les programmes s'écrivent en C ou en assembleur RISC-V (manuel, chapitres 14 et 15) |
 | `rom/` | la ROM de test (mire et résolutions, plans et raster, sprites, son, contrôles, CPU et DMA) |
